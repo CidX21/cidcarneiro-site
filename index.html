@@ -249,6 +249,7 @@
     user-select:none;
     pointer-events:none;
   }
+  .hero-kanji-l{ right:auto; left:-2vw; top:auto; bottom:2vw; }
   .hero-photo{
     position:absolute; inset:0;
     display:flex; align-items:center; justify-content:center;
@@ -786,7 +787,12 @@
   .lang-switch-m{ display:flex; gap:.6rem; margin-top:1.4rem; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
   .lang-switch-m a{ color:#f1ece0; text-decoration:none; opacity:.7; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; }
   .lang-switch-m a.on{ opacity:1; background:rgba(255,255,255,.15); }
-  @media (max-width:900px){ .lang-switch{ display:none; } }
+  .lang-switch{ display:none; }
+  .hero h1 .last-name{ display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1.1rem; }
+  .lang-switch-h{ display:inline-flex; gap:.2rem; font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.04em; text-transform:none; font-weight:500; }
+  .lang-switch-h a{ -webkit-text-fill-color:rgba(244,242,236,.8); color:rgba(244,242,236,.8); text-decoration:none; padding:.3rem .65rem; border:1px solid rgba(244,242,236,.28); border-radius:999px; }
+  .lang-switch-h a:hover{ -webkit-text-fill-color:#fff; color:#fff; }
+  .lang-switch-h a.on{ -webkit-text-fill-color:#1c1410; color:#1c1410; background:#f4f2ec; border-color:#f4f2ec; }
   html[lang="ja"] body, html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] p, html[lang="ja"] .role, html[lang="ja"] .brand, html[lang="ja"] .release-name, html[lang="ja"] a, html[lang="ja"] span, html[lang="ja"] em{ font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif; }
   html[lang="ja"] body{ line-height:1.85; }
   html[lang="ja"] h1, html[lang="ja"] h2{ letter-spacing:.02em; }
@@ -813,7 +819,6 @@
     <a href="#pregacoes">説教</a>
     <a href="#contato">お問い合わせ</a>
   </nav>
-  <span class="lang-switch"><a href="index.html" hreflang="ja" class="on" aria-current="true">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span>
   <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -836,11 +841,11 @@
   <div class="hero-photo">
     <picture><source media="(min-width:900px)" srcset="img/hero-wide.jpg"><img class="hero-portrait" src="img/hero-portrait.jpg" alt="シド・カルネイロ牧師のポートレート" fetchpriority="high"></picture>
   </div>
-  <div class="hero-kanji">祈</div>
+  <div class="hero-kanji hero-kanji-l">牧</div>
   <div class="hero-content">
     <div>
       <div class="eyebrow">MAC豊田 · MatchJesus · 日本</div>
-      <h1>Pastor Cid<span class="last-name">Carneiro</span></h1>
+      <h1>Pastor Cid<span class="last-name">Carneiro<span class="lang-switch-h"><a href="index.html" hreflang="ja" class="on" aria-current="true">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span></span></h1>
       <p class="role">牧師・作曲家</p>
       <p class="role-note">著書： <em>Didaskalos</em> · <em>祈りの福音</em> （準備中）· <em>Mysterion</em> （近日刊行）</p>
     </div>
