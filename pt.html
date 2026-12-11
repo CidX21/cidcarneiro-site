@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastor Cid Carneiro — Pastor, Autor e Cantor</title>
+<meta name="description" content="Pastor, compositor e autor em Toyota, Japão. Ministério trilíngue (português, espanhol e japonês): música, livros e a história da MAC Toyota.">
+<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/">
+<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/pt.html">
+<link rel="alternate" hreflang="en" href="https://cidcarneiro.site/en.html">
+<link rel="alternate" hreflang="es" href="https://cidcarneiro.site/es.html">
+<link rel="alternate" hreflang="x-default" href="https://cidcarneiro.site/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eee4cf;
+    --bg-soft:#f8f2e4;
+    --surface:#f4ecd8;
+    --surface-2:#ece0c8;
+    --text:#1c1712;
+    --text-dim:rgba(28,23,18,0.68);
+    --text-faint:rgba(28,23,18,0.46);
+    --line:rgba(28,23,18,0.14);
+    --accent:#b34430;
+    --accent-soft:rgba(179,68,48,0.12);
+    --accent-2:#1f3d52;
+    --accent-2-soft:rgba(31,61,82,0.10);
+    --gold:#ab8a4d;
+    --radius:20px;
+    --radius-sm:12px;
+    --max:1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope', sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--accent); color:#1a0f0a;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    background:var(--accent-soft);
+    border:1px solid rgba(255,122,77,0.28);
+    padding:0.4rem 0.85rem 0.4rem 0.7rem;
+    border-radius:999px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:0.4rem;
+    height:0.4rem;
+    border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .chamado .eyebrow, .musica .eyebrow, .mobile-nav .eyebrow{
+    color:var(--accent-2);
+    background:var(--accent-2-soft);
+    border-color:rgba(110,231,201,0.3);
+  }
+  .chamado .eyebrow::before, .musica .eyebrow::before, .mobile-nav .eyebrow::before{
+    background:var(--accent-2);
+  }
+  .hero-content .eyebrow{
+    color:var(--gold);
+    background:rgba(227,181,103,0.12);
+    border-color:rgba(227,181,103,0.32);
+  }
+  .hero-content .eyebrow::before{ background:var(--gold); }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--text);
+    letter-spacing:-0.01em;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Thread signature element ---------- */
+  #thread{
+    position:fixed;
+    top:0; left:1.6rem;
+    width:2px;
+    height:100vh;
+    z-index:5;
+    pointer-events:none;
+  }
+  #thread .track{
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 14px);
+  }
+  #thread .fill{
+    position:absolute; top:0; left:0; width:100%;
+    height:0%;
+    background:linear-gradient(to bottom, var(--accent), var(--accent-2));
+    transition:height 80ms linear;
+  }
+  #thread .bead{
+    position:absolute; left:50%;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg), 0 0 14px rgba(255,122,77,0.7);
+    transform:translate(-50%, -50%);
+    top:0%;
+    transition:top 80ms linear;
+  }
+  @media (max-width: 900px){
+    #thread{display:none;}
+  }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:fixed; top:1.1rem; left:1.1rem; right:1.1rem;
+    z-index:20;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.75rem 0.6rem 0.75rem 1.3rem;
+    background:rgba(33,21,16,0.66);
+    border:1px solid var(--line);
+    border-radius:999px;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    max-width:calc(var(--max) + 2.2rem);
+    margin:0 auto;
+  }
+  @media (min-width:900px){
+    header.site{ left:50%; right:auto; transform:translateX(-50%); width:calc(100% - 2.2rem); }
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+    color:#f4f2ec;
+  }
+  nav.site-nav{
+    display:flex; gap:0.3rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  nav.site-nav a{
+    text-decoration:none;
+    color:rgba(244,242,236,0.72);
+    padding:0.5rem 0.85rem;
+    border-radius:999px;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  nav.site-nav a:hover{ color:#f4f2ec; background:rgba(244,242,236,0.12); }
+  @media (max-width:900px){ nav.site-nav{display:none;} }
+
+  /* ---------- Mobile menu ---------- */
+  .menu-btn{
+    display:none;
+    width:2.5rem; height:2.5rem;
+    background:rgba(244,242,236,0.1);
+    border:1px solid rgba(244,242,236,0.3);
+    border-radius:50%;
+    padding:0; cursor:pointer;
+    align-items:center; justify-content:center;
+    flex-direction:column; gap:5px;
+  }
+  .menu-btn span{
+    display:block; width:1.05rem; height:1.5px;
+    background:#f4f2ec;
+    border-radius:2px;
+    transition:transform 0.25s ease, opacity 0.25s ease;
+  }
+  @media (max-width:900px){ .menu-btn{ display:flex; } }
+  body.menu-open .menu-btn span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2){ opacity:0; }
+  body.menu-open .menu-btn span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  body.menu-open{ overflow:hidden; }
+  .mobile-nav{
+    position:fixed; inset:0; z-index:15;
+    background:radial-gradient(circle at 85% 15%, rgba(255,122,77,0.14), transparent 55%), #211510;
+    display:flex; flex-direction:column; justify-content:center;
+    gap:1.5rem;
+    padding:2rem clamp(1.4rem, 8vw, 3rem);
+    opacity:0; visibility:hidden;
+    transform:translateY(-12px);
+    transition:opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  body.menu-open .mobile-nav{
+    opacity:1; visibility:visible; transform:translateY(0);
+  }
+  .mobile-nav a{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 8vw, 2.2rem);
+    color:#f4f2ec;
+    text-decoration:none;
+    border-bottom:1px solid rgba(244,242,236,0.15);
+    padding-bottom:0.9rem;
+    transition:color 0.2s ease;
+  }
+  .mobile-nav a:hover{ color:#ff8a5c; }
+  .mobile-nav .eyebrow{ margin-bottom:0.5rem; align-self:flex-start; color:#6ee7c9; background:rgba(110,231,201,0.14); border-color:rgba(110,231,201,0.32); }
+  .mobile-nav .eyebrow::before{ background:#6ee7c9; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex; align-items:flex-end;
+    background:var(--bg);
+    overflow:hidden;
+    padding:0 clamp(1.2rem, 5vw, 4rem) 0;
+  }
+  .hero-kanji{
+    position:absolute;
+    top:-6vw; right:-2vw;
+    font-family:'Fraunces', serif;
+    font-size:min(46vw, 620px);
+    color:rgba(255,122,77,0.06);
+    line-height:1;
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-photo{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      linear-gradient(180deg, rgba(33,21,16,0.15) 0%, rgba(33,21,16,0.48) 32%, rgba(33,21,16,0.86) 60%, rgba(33,21,16,0.98) 100%);
+  }
+  .photo-slot{
+    border:1px dashed var(--line);
+    color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0.5rem;
+    background:var(--surface);
+    border-radius:var(--radius);
+  }
+  .hero .photo-slot{
+    position:absolute; inset:0;
+    z-index:-1;
+    border-radius:0;
+  }
+  .photo-slot svg{ width:28px; height:28px; opacity:0.7; }
+
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%; max-width:var(--max);
+    margin:0 auto;
+    padding-top:7rem;
+    padding-bottom:clamp(2.4rem, 6vw, 4rem);
+    display:flex; flex-direction:column; gap:clamp(1.6rem, 4vw, 2.6rem);
+  }
+  .hero h1{
+    color:var(--text);
+    font-size:clamp(3.2rem, 10vw, 7rem);
+    line-height:0.94;
+    margin-top:1rem;
+    background:linear-gradient(100deg, var(--text) 40%, var(--gold) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero h1 .last-name{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.28em;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-top:0.5rem;
+    background:none;
+    -webkit-text-fill-color:var(--text-dim);
+    color:var(--text-dim);
+  }
+  .hero .role{
+    margin-top:0.9rem;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-style:normal;
+    color:var(--accent);
+    font-size:clamp(1.35rem, 3vw, 2rem);
+    letter-spacing:0.01em;
+  }
+  .hero .role-note{
+    margin-top:0.6rem;
+    font-family:'Manrope', sans-serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--text-faint);
+    font-size:0.92rem;
+  }
+  .hero-bottom{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:clamp(1.6rem, 4vw, 3rem);
+    align-items:end;
+    border-top:1px solid var(--line);
+    padding-top:clamp(1.4rem, 3vw, 2rem);
+  }
+  @media (max-width:780px){
+    .hero-bottom{ grid-template-columns:1fr; }
+  }
+  .hero .verse{
+    position:relative;
+    margin-top:0;
+    max-width:520px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.1rem;
+    color:var(--text-dim);
+    padding-left:1.4rem;
+    border-left:2px solid var(--accent-2);
+  }
+  .hero-facts{
+    list-style:none;
+    margin:0; padding:0;
+    display:flex; flex-wrap:wrap;
+    gap:0.9rem;
+  }
+  .hero-facts li{
+    min-width:118px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:0.8rem 1rem;
+  }
+  .hero-facts .num{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--text);
+  }
+  .hero-facts .label{
+    display:block;
+    margin-top:0.25rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.6rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+
+  /* O hero fica sempre sobre uma foto escura, então mantém texto claro
+     fixo, independente da paleta geral (clara) do restante do site. */
+  .hero-content .eyebrow{
+    color:#e3b567;
+    background:rgba(227,181,103,0.14);
+    border-color:rgba(227,181,103,0.35);
+  }
+  .hero-content .eyebrow::before{ background:#e3b567; }
+  .hero h1{
+    background:linear-gradient(100deg, #f4f2ec 40%, #e3b567 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero h1 .last-name{
+    -webkit-text-fill-color:rgba(244,242,236,0.72);
+    color:rgba(244,242,236,0.72);
+  }
+  .hero .role{ color:#e2734f; }
+  .hero .role-note{ color:rgba(244,242,236,0.6); }
+  .hero-bottom{ border-top-color:rgba(244,242,236,0.2); }
+  .hero .verse{ color:rgba(244,242,236,0.82); border-left-color:#6ee7c9; }
+  .hero-facts li{ background:rgba(244,242,236,0.09); border-color:rgba(244,242,236,0.18); }
+  .hero-facts .num{ color:#f4f2ec; }
+  .hero-facts .label{ color:rgba(244,242,236,0.58); }
+
+  /* ---------- Sections generic ---------- */
+  section{
+    position:relative;
+    padding:6.5rem clamp(1.2rem, 5vw, 4rem);
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  @media (max-width:600px){
+    section{ padding-top:4.5rem; padding-bottom:4.5rem; }
+  }
+  #sobre, #missao, #galeria, #contato{ background:var(--bg-soft); max-width:none; }
+  #sobre > *, #missao > *, #galeria > *, #contato > *{ max-width:var(--max); margin-left:auto; margin-right:auto; }
+  .section-head{ margin-bottom:2.8rem; max-width:640px; }
+  .section-head h2{ font-size:clamp(2rem, 4vw, 2.7rem); margin-top:1rem; }
+
+  /* ---------- Sobre ---------- */
+  .sobre-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:3.2rem;
+    align-items:start;
+  }
+  .sobre-grid .photo-slot{ aspect-ratio:4/5; border-radius:var(--radius); }
+  @media (max-width:780px){
+    .sobre-grid{ grid-template-columns:1fr; }
+  }
+  .sobre-text p{ margin:0 0 1.1rem; color:var(--text-dim); }
+  .sobre-facts{
+    margin-top:1.8rem;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    border-top:1px solid var(--line);
+    padding-top:1.6rem;
+  }
+  .sobre-facts > div{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:1rem 1.1rem;
+  }
+  .sobre-facts .fact-num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--accent);
+  }
+  .sobre-facts .fact-label{
+    margin-top:0.3rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--text-faint);
+  }
+  @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- Quote block (calling moment) ---------- */
+  .chamado{
+    background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
+    color:var(--text);
+    max-width:none;
+  }
+  .chamado-inner{ max-width:var(--max); margin:0 auto; }
+  .chamado h2{ max-width:680px; margin-top:1rem; }
+  .chamado-quote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,3vw,2.2rem);
+    max-width:760px;
+    margin:2.2rem 0;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent-2);
+    border-radius:var(--radius-sm);
+    padding:1.6rem 1.8rem;
+  }
+  .chamado-body p{ max-width:70ch; color:var(--text-dim); margin:0 0 1.1rem; }
+
+  /* ---------- Timeline (missão no Japão) ---------- */
+  .timeline{ position:relative; padding-left:1.4rem; border-left:2px solid var(--line); }
+  .tl-item{
+    position:relative;
+    display:grid;
+    grid-template-columns:7rem 1fr;
+    gap:1.6rem;
+    padding:0 0 2.2rem;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-1.55rem; top:0.35rem;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg-soft);
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--accent-2);
+    padding-top:0.2rem;
+  }
+  .tl-body h3{ font-size:1.2rem; }
+  .tl-body p{ margin:0.5rem 0 0; color:var(--text-dim); max-width:62ch; }
+  @media (max-width:560px){
+    .tl-item{ grid-template-columns:1fr; gap:0.4rem; }
+    .tl-item::before{ left:-1.5rem; }
+  }
+
+  /* ---------- Vanuza ---------- */
+  .vanuza-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:3.2rem;
+    align-items:start;
+  }
+  .vanuza-grid .photo-slot{ aspect-ratio:4/5; border-radius:var(--radius); }
+  @media (max-width:780px){ .vanuza-grid{ grid-template-columns:1fr; } .vanuza-grid .photo-slot{ order:-1; } }
+  .vanuza-text p{ margin:0 0 1.1rem; color:var(--text-dim); }
+
+  /* ---------- Música (destaque) ---------- */
+  .musica{
+    background:radial-gradient(circle at 88% 10%, rgba(255,122,77,0.12), transparent 45%), var(--bg-soft);
+    color:var(--text); max-width:none;
+  }
+  .musica-inner{ max-width:var(--max); margin:0 auto; }
+  .musica h2{ max-width:680px; margin-top:1rem; }
+  .musica-intro{ max-width:66ch; color:var(--text-dim); margin-top:1.2rem; }
+  .musica-langs{
+    display:flex; gap:0.6rem; flex-wrap:wrap;
+    margin:1.5rem 0 0.6rem;
+  }
+  .musica-langs span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase;
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:0.4rem 0.85rem;
+    border-radius:999px;
+    color:var(--text-dim);
+  }
+  .stream-links{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.8rem; }
+  .stream-links a{
+    display:inline-flex; align-items:center; gap:0.55rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase;
+    text-decoration:none;
+    color:#1a0f0a;
+    background:var(--accent);
+    padding:0.85rem 1.4rem;
+    border-radius:999px;
+    border:1px solid var(--accent);
+    transition:filter 0.2s ease, transform 0.2s ease;
+  }
+  .stream-links a:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .stream-links a.outline{
+    background:transparent; color:var(--text); border:1px solid var(--line);
+  }
+  .stream-links a.outline:hover{ background:var(--surface); border-color:var(--accent-2); }
+
+  .disco-cols{
+    margin-top:3.4rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.4rem;
+  }
+  @media (max-width:780px){ .disco-cols{ grid-template-columns:1fr; gap:1.2rem; } }
+
+  .yt-embed{ margin-top:3.4rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem 1.8rem 0.4rem; }
+  .yt-embed h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent-2); font-weight:500;
+    margin-bottom:0.4rem;
+  }
+  .disco-col{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem 1.8rem; }
+  .disco-col h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); font-weight:500;
+    margin-bottom:1rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:0.8rem;
+  }
+  .release{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+    padding:0.7rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .release:last-child{ border-bottom:none; }
+  .release-name{ font-family:'Fraunces', serif; font-weight:500; font-size:1rem; color:var(--text); }
+  .release-year{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-faint); white-space:nowrap; }
+
+  /* ---------- Livro (discreto) ---------- */
+  .livro-mini{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:2rem;
+    align-items:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:2rem;
+  }
+  .livro-mini img{
+    width:110px; height:auto;
+    border-radius:var(--radius-sm);
+    box-shadow:0 18px 36px -16px rgba(0,0,0,0.6);
+  }
+  .livro-mini-text h3{ font-size:1.2rem; }
+  .livro-mini-text p{ margin:0.5rem 0 0; color:var(--text-dim); font-size:0.94rem; max-width:60ch; }
+  .livro-mini-text .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:0.3rem 0.7rem; border-radius:999px;
+    margin-bottom:0.6rem;
+  }
+
+  .livros-lista{ display:grid; gap:1.2rem; }
+  .livro-mini.sem-capa{ grid-template-columns:1fr; }
+  .livro-mini .tag.ok{ color:#1f3d52; background:rgba(31,61,82,0.12); }
+  .livro-mini-text .autor{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:.04em; opacity:.7; margin-top:.5rem; }
+  @media (max-width:560px){ .livro-mini{ grid-template-columns:1fr; text-align:left; padding:1.6rem; } .livro-mini img{ width:90px; } }
+
+
+  .livros-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.4rem; }
+  .livro-card{ display:grid; grid-template-columns:120px 1fr; gap:1.2rem; align-items:start; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem; }
+  .livro-card img{ width:120px; height:auto; border-radius:6px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); }
+  .livro-card h3{ font-size:1.15rem; margin:.1rem 0 0; }
+  .livro-card .sub{ margin:.25rem 0 0; font-style:italic; color:var(--text-dim); font-size:.92rem; }
+  .livro-card p{ margin:.5rem 0 0; color:var(--text-dim); font-size:.9rem; }
+  .livro-card .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:999px; margin-bottom:.5rem; }
+  .livro-card .tag.ok{ color:#1f3d52; background:rgba(31,61,82,.12); }
+  .livro-video{ margin-top:2rem; }
+  .livro-video h3{ font-size:1.05rem; margin:0 0 .8rem; }
+  .livro-video video{ width:100%; max-width:760px; border-radius:var(--radius); background:#000; display:block; }
+  @media (max-width:860px){ .livros-grid{ grid-template-columns:1fr; } }
+  @media (max-width:420px){ .livro-card{ grid-template-columns:96px 1fr; padding:1.1rem; gap:.9rem; } .livro-card img{ width:96px; } }
+
+  /* ---------- Galeria ---------- */
+  .galeria-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;
+    margin-top:2rem;
+  }
+  .galeria-item{
+    overflow:hidden;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow:0 20px 40px -22px rgba(0,0,0,0.6);
+  }
+  .galeria-item img{
+    width:100%; aspect-ratio:4/5; object-fit:cover; display:block;
+    transition:transform 0.5s ease;
+  }
+  .galeria-item:hover img{ transform:scale(1.05); }
+  .galeria-item p{
+    margin:0; padding:0.9rem 1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem; letter-spacing:0.03em; color:var(--text-faint);
+    background:var(--surface);
+  }
+  @media (max-width:700px){ .galeria-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Contato ---------- */
+  .contato-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.6rem;
+  }
+  .contato-grid-3{
+    grid-template-columns:repeat(3, 1fr);
+  }
+  @media (max-width:900px){ .contato-grid-3{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:700px){ .contato-grid{ grid-template-columns:1fr; } }
+  .livro-card, .igreja-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.7rem;
+    background:var(--surface);
+  }
+  .igreja-card h3{ font-size:1.1rem; }
+  .igreja-card .card-alt{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem; letter-spacing:0.03em;
+    color:var(--accent); text-transform:none;
+  }
+  .igreja-card p{ margin:0.5rem 0 0; color:var(--text-dim); font-size:0.95rem; }
+  .igreja-card p a{
+    display:inline-flex;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--accent-2); text-decoration:none; border-bottom:1px solid transparent;
+  }
+  .igreja-card p a:hover{ border-color:var(--accent-2); }
+  .social-row{
+    display:flex; flex-wrap:wrap; gap:0.7rem;
+    margin-top:1.8rem;
+  }
+  .social-row a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;
+    text-decoration:none;
+    color:var(--text);
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:0.65rem 1.1rem;
+    border-radius:999px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-row a:hover{ border-color:var(--accent); color:var(--accent); }
+
+  footer{
+    padding:2.2rem clamp(1.2rem, 5vw, 4rem);
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
+    background:var(--bg);
+  }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .hero-release{ display:flex; align-items:center; gap:1rem; margin-top:1.6rem; padding:.7rem 1.1rem .7rem .7rem; border:1px solid rgba(244,242,236,.25); border-radius:14px; background:rgba(0,0,0,.28); backdrop-filter:blur(6px); max-width:430px; text-decoration:none; color:#f4f2ec; }
+  .hero-release img{ width:64px; height:64px; border-radius:8px; object-fit:cover; flex:none; }
+  .hero-release .hr-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+  .hero-release .hr-title{ font-family:'Fraunces',serif; font-size:1.2rem; line-height:1.2; }
+  .hero-release .hr-cta{ color:#d9b36a; font-weight:600; font-size:.85rem; }
+  .album-wall{ display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem; margin:1.6rem 0; }
+  .album-wall a{ display:block; text-decoration:none; color:inherit; }
+  .album-wall img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,.25); transition:transform .25s; }
+  .album-wall a:hover img{ transform:translateY(-4px); }
+  .album-wall .aw-label{ display:block; margin-top:.45rem; font-size:.78rem; line-height:1.25; }
+  @media(max-width:780px){ .album-wall{ grid-template-columns:repeat(3,1fr); } }
+  @media(max-width:480px){ .album-wall{ grid-template-columns:repeat(2,1fr); } }
+
+  .hero{ max-width:none; margin:0; background:#0a0807; }
+  .hero-photo{ background:#0a0807 !important; z-index:0; display:block; }
+  .hero-portrait{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+  .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,8,7,.35) 0%, rgba(10,8,7,.1) 30%, rgba(10,8,7,.72) 62%, rgba(10,8,7,.96) 100%); pointer-events:none; }
+  @media (min-width:900px){
+    .hero-portrait{ left:0; right:0; width:100%; object-fit:cover; object-position:78% 30%; }
+    .hero-photo::after{ background:linear-gradient(90deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.25) 40%, rgba(10,8,7,0) 62%), linear-gradient(180deg, rgba(10,8,7,.5) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 72%, rgba(10,8,7,.85) 100%); }
+  }
+
+  @media (max-width:899px){
+    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:50% 0%; -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 45%, rgba(10,8,7,.85) 70%, #0a0807 82%); }
+    .hero-content{ padding-top:min(110vw, 660px); }
+  }
+
+  /* ---------- Pregações ---------- */
+  .pregacoes{ background:var(--bg); }
+  .sermons{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:stretch; }
+  @media (max-width:860px){ .sermons{ grid-template-columns:1fr; } }
+  .sermon{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem 1.4rem 1.8rem; display:flex; flex-direction:column; gap:.9rem; box-shadow:0 20px 40px -26px rgba(0,0,0,.5); }
+  .sermon-thumb{ position:relative; display:block; border-radius:calc(var(--radius) - 4px); overflow:hidden; background:#16100d; aspect-ratio:16/9; }
+  .sermon-thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+  .sermon-thumb:hover img{ transform:scale(1.04); }
+  .sermon-thumb .play{ position:absolute; inset:0; margin:auto; width:3.6rem; height:3.6rem; border-radius:50%; background:rgba(10,8,7,.7); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.2rem; padding-left:.2rem; border:1px solid rgba(255,255,255,.5); }
+  .sermon-meta{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; line-height:1.5; }
+  .sermon h3{ margin:0; font-size:clamp(1.5rem,3vw,1.9rem); }
+  .sermon p{ margin:0; }
+  .sermon ul, .sermon ol{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.55rem; }
+  .sermon li::marker{ color:var(--accent); font-weight:700; }
+  .sermon .stream-links{ margin-top:auto; padding-top:.6rem; }
+  .sermon-note{ margin-top:1.6rem; font-size:.82rem; color:var(--text-faint); }
+  .album-embed{ margin-top:2.4rem; }
+  .album-embed h3{ margin:0 0 .3rem; }
+  .album-embed .album-sub{ margin:0 0 1rem; font-size:.9rem; color:var(--text-faint); }
+  .album-embed iframe{ width:100%; border:0; border-radius:12px; }
+
+  .lang-switch{ display:flex; gap:.15rem; align-items:center; margin-left:.6rem; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.04em; }
+  .lang-switch a{ padding:.28rem .5rem; border-radius:999px; color:#f1ece0; opacity:.7; text-decoration:none; border:1px solid transparent; }
+  .lang-switch a:hover{ opacity:1; }
+  .lang-switch a.on{ opacity:1; border-color:currentColor; }
+  .lang-switch-m{ display:flex; gap:.6rem; margin-top:1.4rem; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
+  .lang-switch-m a{ color:#f1ece0; text-decoration:none; opacity:.7; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; }
+  .lang-switch-m a.on{ opacity:1; background:rgba(255,255,255,.15); }
+  @media (max-width:900px){ .lang-switch{ display:none; } }
+  html[lang="ja"] body, html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] p, html[lang="ja"] .role, html[lang="ja"] .brand, html[lang="ja"] .release-name, html[lang="ja"] a, html[lang="ja"] span, html[lang="ja"] em{ font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif; }
+  html[lang="ja"] body{ line-height:1.85; }
+  html[lang="ja"] h1, html[lang="ja"] h2{ letter-spacing:.02em; }
+</style>
+
+</head>
+<body>
+
+<div id="thread" aria-hidden="true">
+  <div class="track"></div>
+  <div class="fill"></div>
+  <div class="bead"></div>
+</div>
+
+<header class="site">
+  <span class="brand">Pastor Cid</span>
+  <nav class="site-nav">
+    <a href="#musica">Música</a>
+  <a href="#sobre">Sobre</a>
+    <a href="#chamado">Chamado</a>
+    <a href="#missao">Missão</a>
+    <a href="#vanuza">Pra. Vanuza</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#pregacoes">Pregações</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <span class="lang-switch"><a href="index.html" hreflang="ja">日本語</a> <a href="pt.html" hreflang="pt-BR" class="on" aria-current="true">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <div class="eyebrow">Menu</div>
+  <a href="#musica">Música</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#chamado">Chamado</a>
+  <a href="#missao">Missão</a>
+  <a href="#vanuza">Pra. Vanuza</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#pregacoes">Pregações</a>
+  <a href="#contato">Contato</a>
+  <span class="lang-switch-m"><a href="index.html" hreflang="ja">日本語</a> <a href="pt.html" hreflang="pt-BR" class="on" aria-current="true">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span>
+</nav>
+
+<section class="hero">
+  <div class="hero-photo">
+    <picture><source media="(min-width:900px)" srcset="img/hero-wide.jpg"><img class="hero-portrait" src="img/hero-portrait.jpg" alt="Pr. Cid Carneiro, retrato" fetchpriority="high"></picture>
+  </div>
+  <div class="hero-kanji">祈</div>
+  <div class="hero-content">
+    <div>
+      <div class="eyebrow">MAC Toyota · MatchJesus · Japão</div>
+      <h1>Pastor Cid<span class="last-name">Carneiro</span></h1>
+      <p class="role">Pastor e Compositor</p>
+      <p class="role-note">Autor de <em>Didaskalos</em> · <em>O Evangelho da Oração</em> em preparação · <em>Mysterion</em> em breve</p>
+    </div>
+    <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Capa Ani Ledodi"><span><span class="hr-eyebrow">Em destaque</span><br><span class="hr-title">Ani Ledodi — Cantares 6</span><br><span class="hr-cta">Ouvir agora →</span></span></a>
+<div class="hero-bottom">
+      <p class="verse">"Cid, tu me amas? Então, apascenta minhas ovelhas."</p>
+      <ul class="hero-facts">
+        <li><span class="num">1997</span><span class="label">No Japão desde</span></li>
+        <li><span class="num">PT · ES · JP</span><span class="label">Ministério trilíngue</span></li>
+        <li><span class="num">Toyota</span><span class="label">MAC · MatchJesus</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="photo-slot has-img">
+      <img src="img/sobre-cid.jpg" alt="Pr. Cid Carneiro">
+    </div>
+    <div class="sobre-text">
+      <div class="section-head" style="margin-bottom:1.4rem;">
+        <div class="eyebrow">Sobre</div>
+        <h2>De São Vicente à missão entre os nipo-descendentes</h2>
+      </div>
+      <p>Natural de Santos-SP, o pastor Cid Carneiro cresceu na cidade vizinha de São Vicente, célula mater da nacionalidade brasileira. Ali deu os seus primeiros passos rumo ao evangelho, ainda menino, assistindo às reuniões na igrejinha improvisada apelidada carinhosamente de "Manjedoura", pelo animado pastor negro José dos Santos.</p>
+      <p>Em 1978, aos 12 anos de idade, recebeu convite do mesmo pastor para congregar em sua nova igreja, em outro bairro. Com o batismo, seu interesse pelas Escrituras Sagradas se renovou, e passou a lê-las diariamente. Muito cedo começou a lecionar na Escola Dominical para a classe de jovens, onde aprendeu a transmitir a Palavra de forma sincera e apaixonada.</p>
+      <p>Cinco anos depois, ingressou no Instituto Bíblico e Faculdade das Assembleias de Deus para aperfeiçoar seus conhecimentos, transferindo-se mais tarde para aquela denominação. Durante os dez anos seguintes, atuou em diversas áreas de liderança: líder de mocidade, de evangelismo, de novos convertidos, secretário da igreja, regente de conjunto, conselheiro de jovens e dirigente de congregação.</p>
+      <div class="sobre-facts">
+        <div>
+          <div class="fact-num">1978</div>
+          <div class="fact-label">Conversão e batismo, aos 12 anos</div>
+        </div>
+        <div>
+          <div class="fact-num">1997</div>
+          <div class="fact-label">Chegada ao Japão, em Toyota</div>
+        </div>
+        <div>
+          <div class="fact-num">PT/ES/JP</div>
+          <div class="fact-label">Ministério trilíngue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chamado" class="chamado">
+  <div class="chamado-inner">
+    <div class="eyebrow">O chamado</div>
+    <h2>De uma carreira na Polícia Militar ao ministério em tempo integral</h2>
+    <div class="chamado-body">
+      <p>Pr. Cid dividia seu tempo ministerial com a carreira militar, até que, em um dia de trabalho, estava pensativo e olhando para o céu quando ouviu do Senhor:</p>
+    </div>
+    <div class="chamado-quote">"Cid, tu me amas? Então, apascenta minhas ovelhas."</div>
+    <div class="chamado-body">
+      <p>Nunca mais foi o mesmo. Imediatamente deixou um emprego promissor na Secretaria da Fazenda do Estado de São Paulo, onde coordenava a escala dos policiais da Companhia de Guarda, e pediu baixa da Polícia Militar.</p>
+      <p>Com sua esposa Vanuza e um bebê, ingressaram em Jovens Com Uma Missão (JOCUM), percorrendo diferentes partes do Brasil e ajudando a fortalecer igrejas. Em 1996, retornou à sua cidade, sendo enviado como missionário para os Estados Unidos, onde auxiliou na implantação de trabalhos em espanhol, inglês e português. Dali, foi cedido por sua missão para atender ao campo missionário entre os descendentes de japoneses.</p>
+    </div>
+  </div>
+</section>
+
+<section id="missao">
+  <div class="section-head">
+    <div class="eyebrow">Missão no Japão</div>
+    <h2>Como tudo começou em Toyota</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">12 ago 1997</div>
+      <div class="tl-body">
+        <h3>Chegada dos missionários Cid e Vanuza</h3>
+        <p>Uma família de missionários chegou dos Estados Unidos para atender a necessidade da igreja em Toyota. Com Cid e Vanuza Carneiro, o trabalho ganhou novo impulso — mas a estadia prevista era de apenas três meses, e eles teriam que deixar o país.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Semanas depois</div>
+      <div class="tl-body">
+        <h3>Um pedido de fé — e o visto para toda a família</h3>
+        <p>Diante da despedida, marcada por lágrimas e sofrimento, o pequeno grupo declarou que, se o Senhor estivesse naquele negócio, o visto missionário seria concedido para toda a família, e eles retornariam. O que parecia burocraticamente complicado aconteceu em semanas: saiu o visto para toda a família Carneiro.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">4 meses depois</div>
+      <div class="tl-body">
+        <h3>Retorno ao Japão</h3>
+        <p>Enquanto isso, no Brasil, os pastores ainda pregavam de igreja em igreja para levantar os recursos das passagens. Quatro meses depois, os queridos pastores retornavam ao Japão.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Na chegada</div>
+      <div class="tl-body">
+        <h3>Novas perdas, novo recomeço</h3>
+        <p>Ao chegarem, o grupo havia sofrido novas perdas. Para complicar, precisavam sair da Hope Chapel, porque os irmãos japoneses iriam reconstruir o prédio. Embora o novo local fosse escondido e desconhecido dos estrangeiros, ali a igreja cresceu velozmente e, em pouco mais de um ano, eram mais de cem — não cabendo mais naquele lugar.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">—</div>
+      <div class="tl-body">
+        <h3>Um novo prédio em Terabe</h3>
+        <p>Resolveram então alugar um prédio. Foi quando o Senhor facilitou toda a negociação para as instalações em Terabe — dando origem ao lema que passou a marcar o trabalho: "Toyota — conquistando a cidade para a glória de Deus!"</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1998</div>
+      <div class="tl-body">
+        <h3>A visão celular</h3>
+        <p>Após uma visita à igreja do pastor Young Cho, na Coreia, decidiu-se implantar a visão celular na igreja. A cidade foi dividida em 3 setores, com obreiros escalados para as células iniciais. O primeiro projeto foi abortado em razão do despreparo dos obreiros — o que levou ao início da primeira Escola de Obreiros, essencial para a implantação das células dentro de um novo modelo, com base na paixão pelos perdidos.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">19 dez 1999</div>
+      <div class="tl-body">
+        <h3>Inauguração do novo templo</h3>
+        <p>O novo templo foi inaugurado com o versículo: <em>"Passamos pelo fogo e pelas águas, mas o Senhor nos trouxe a um lugar de abundância"</em> (Salmos 66.12). E a igreja seguiu crescendo, enfrentando outros desafios, mas confiando na promessa: <em>"O menor virá a ser mil, e o mínimo uma nação forte; eu, o SENHOR, ao seu tempo o farei prontamente"</em> (Isaías 60.22).</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Hoje</div>
+      <div class="tl-body">
+        <h3>MAC Toyota</h3>
+        <p>Pr. Cid segue à frente do trabalho pastoral em Toyota, coordenando também o ministério junto a outras congregações da região.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vanuza">
+  <div class="vanuza-grid">
+    <div class="vanuza-text">
+      <div class="section-head" style="margin-bottom:1.4rem;">
+        <div class="eyebrow">Ao seu lado</div>
+        <h2>Pastora Vanuza</h2>
+      </div>
+      <p>Nascida em São Vicente, em uma família de 4 filhos e 7 filhas, Vanuza aprendeu cedo a viver entre muita gente e sem a presença constante dos pais, que na maior parte do tempo estavam fora para suprir as necessidades da família.</p>
+      <p>Ainda adolescente, aos 14 anos, atendeu ao convite da salvação, recebendo a Cristo como Senhor e Salvador pessoal. Passou a assistir os cultos junto com sua mãe e irmãs e, à medida que ouvia a Palavra de Deus, também aprendia a servir. Em 1987, ingressou no Instituto Bíblico, onde mais tarde se especializou em Evangelismo Infantil.</p>
+      <p>Ao lado de Pr. Cid, atravessou o chamado ministerial, a mudança para os Estados Unidos e, depois, para o Japão — construindo junto com ele o trabalho pastoral entre a comunidade brasileira e nipo-descendente.</p>
+    </div>
+    <div class="photo-slot has-img">
+      <img src="img/a6d92ed4.jpg" alt="Pra. Vanuza Carneiro">
+    </div>
+  </div>
+</section>
+
+
+<section id="galeria" class="galeria">
+  <div class="section-head">
+    <div class="eyebrow">Ao longo do caminho</div>
+    <h2>Quase três décadas juntos, no Brasil, nos EUA e no Japão</h2>
+  </div>
+  <div class="galeria-grid">
+    <div class="galeria-item">
+      <img src="img/gal-sorriso.jpg" alt="Pr. Cid sorrindo">
+      <p>Entre o povo</p>
+    </div>
+    <div class="galeria-item">
+      <img src="img/gal-biblia.jpg" alt="Pr. Cid com a Bíblia">
+      <p>Na Palavra</p>
+    </div>
+    <div class="galeria-item">
+      <img src="img/gal-casal.jpg" alt="Pr. Cid e Pra. Vanuza, hoje">
+      <p>Com a Pra. Vanuza, hoje</p>
+    </div>
+  </div>
+</section>
+
+<section id="musica" class="musica">
+  <div class="musica-inner">
+    <div class="eyebrow">Música</div>
+    <h2>Pastor Cid — cantor e compositor</h2>
+    <p class="musica-intro">A música de Pr. Cid nasce do encontro entre fé, a Palavra e experiências reais de vida — transitando entre o worship contemporâneo, o gospel brasileiro e a música pentecostal, com influências da MPB e do sertanejo. Mais do que estilo, a missão é levar a mensagem de Cristo além de fronteiras culturais e linguísticas, do Japão para as nações.</p>
+    <div class="musica-langs">
+      <span>Português</span><span>Español</span><span>English</span><span>日本語</span>
+    </div>
+    <div class="album-wall"><a href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi"><span class="aw-label">Ani Ledodi</span></a><a href="#musica"><img src="img/2b8b575b.jpg" alt="舞え、美しき踊り子"><span class="aw-label">舞え、美しき踊り子</span></a><a href="#musica"><img src="img/85ab8eb5.jpg" alt="Pescador Pescador"><span class="aw-label">Pescador Pescador</span></a><a href="#musica"><img src="img/5c200e66.jpg" alt="Preocupado por quê?"><span class="aw-label">Preocupado por quê?</span></a><a href="#musica"><img src="img/b13afef3.jpg" alt="Cuento Ligero"><span class="aw-label">Cuento Ligero</span></a></div>
+    <div class="stream-links">
+      <a href="https://open.spotify.com/artist/0ngpaHxI7NRQQQQvbm7o7a" target="_blank" rel="noopener">Ouvir no Spotify →</a>
+      <a class="outline" href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">Canal · Pastor Cid →</a>
+      <a class="outline" href="https://youtube.com/@cid347" target="_blank" rel="noopener">Canal · Pastor Cid &amp; Levi Luz →</a>
+    </div>
+
+    <div class="album-embed">
+      <h3>Novo álbum</h3>
+      <p class="album-sub">¿Adónde me iré? · 10 faixas · outubro de 2026</p>
+      <iframe title="Álbum ¿Adónde me iré? no Spotify" src="https://open.spotify.com/embed/album/1GueH2iTmTjAdqSnc3jYDo?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <div class="yt-embed">
+      <h3>Últimos lançamentos</h3>
+      <div class="release"><span class="release-name">¿Adónde me iré? (em espanhol)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Só Jesus Pode Curar</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Ani Ledodi — אֲנִי לְדוֹדִי (Cantares 6)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Celebrando o Batismo nas Águas</span><span class="release-year">2026</span></div>
+    </div>
+
+    <div class="disco-cols">
+      <div class="disco-col">
+        <h3>Álbuns</h3>
+        <div class="release"><span class="release-name">¿Adónde me iré?</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Só Jesus Pode Curar</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Ani Ledodi (Cantares 6)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Celebrando o Batismo nas Águas</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Revoada</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Pescador, Pescador</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Preocupado por quê?</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Do Not Be Anxious</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Do Not Worry</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">A Conquista</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Cuento Ligero</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 3</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 2</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 1</span><span class="release-year">2025</span></div>
+      </div>
+      <div class="disco-col">
+        <h3>Singles &amp; EPs</h3>
+        <div class="release"><span class="release-name">P-BASE ドパダッシュ</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Heart's Delight</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Dopa Dash (EP)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Lugar de Comunhão</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Marcha DP (Live)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Espectro Solar</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Menina Moça</span><span class="release-year">2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="livro">
+  <div class="section-head">
+    <div class="eyebrow">Livros</div>
+    <h2>Palavra escrita</h2>
+  </div>
+  <div class="livros-grid">
+    <article class="livro-card">
+      <img src="img/c4160089.jpg" alt="Capa: Didaskalos">
+      <div class="livro-card-text">
+        <span class="tag ok">Publicado</span>
+        <h3>Didaskalos</h3>
+        <p class="sub">Jesus e a formação dos Doze</p>
+        <p>Estudo psicossocial dos temperamentos dos apóstolos para a formação de líderes. Apoio Editorial. À venda na Amazon Japan.</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/09902517.jpg" alt="Capa: O Evangelho da Oração">
+      <div class="livro-card-text">
+        <span class="tag ">Em preparação</span>
+        <h3>O Evangelho da Oração</h3>
+        <p class="sub">21 devocionais no Evangelho de Lucas</p>
+        <p>Devocionais baseados no Evangelho de Lucas, escritos por Pr. Cid Carneiro. Publicação em andamento.</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/7fbb3c44.jpg" alt="Capa: Mystērion">
+      <div class="livro-card-text">
+        <span class="tag ">Em breve</span>
+        <h3>Mystērion</h3>
+        <p class="sub">O segredo revelado</p>
+        <p>O plano que Deus guardou em silêncio desde os tempos eternos — e decidiu contar. (Romanos 16:25)</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/a9401335.jpg" alt="Capa: Entre Uma Prosa e Outra">
+      <div class="livro-card-text">
+        <span class="tag ">Crônicas</span>
+        <h3>Entre Uma Prosa e Outra</h3>
+        <p class="sub">Histórias de fé e saudade de um pastor brasileiro no Japão</p>
+        <p>Crônicas da coluna “De Bem com a Vida”.</p>
+      </div>
+    </article>
+  </div>
+  <div class="livro-video">
+    <h3>Didaskalos — anúncio na Amazon Japan</h3>
+    <video controls playsinline preload="none" poster="img/f98f647d.jpg">
+      <source src="didaskalos-anuncio.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section id="pregacoes" class="pregacoes">
+  <div class="section-head">
+    <div class="eyebrow">Pregações</div>
+    <h2>Para ler e para assistir</h2>
+    <p>Mensagens do Pr. Cid, resumidas para quem prefere ler e com o link do vídeo para quem prefere assistir.</p>
+  </div>
+  <div class="sermons">
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/6O9WDF-Twvg/hqdefault.jpg" alt="Vídeo: Vaso de Honra" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">2 Timóteo 2.20-21 · MAC Toyota (Match Jesus) · 24 de maio de 2015</div>
+      <h3>Vaso de Honra</h3>
+      <p>Numa grande casa há vasos de ouro, de prata, de madeira e de barro. O que faz alguém ser um vaso de honra não é o material de que é feito, mas o que carrega dentro, a santificação e a disposição de ser usado pelo seu Dono.</p>
+      <ul><li>O oleiro seleciona, amassa, modela e leva ao fogo. As dificuldades da vida fazem parte desse processo e dão firmeza ao vaso.</li><li>O revestimento dá durabilidade. Quem não está revestido de fé racha ao primeiro golpe.</li><li>Somos vasos de barro com um tesouro dentro (2 Coríntios 4.7): a excelência do poder é de Deus, não nossa. Paulo, perseguidor da Igreja, foi chamado de "vaso escolhido".</li><li>O vaso de honra é santificado, separado para o seu Dono, útil e preparado para toda boa obra. Só o Dono conhece o valor do vaso: não deixe o mundo colocar o rótulo em você.</li><li>Estamos no mundo para influenciar, não para ser influenciados.</li><li>Os manuscritos mais antigos da Bíblia foram guardados em vasos de barro. Deus quer que conservemos o Evangelho, mas também que o distribuamos.</li><li>O convite final: deixar que Deus purifique o coração e o revista de sua glória.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener">Assistir no YouTube · 41 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9-PoDqp_1XQ/hqdefault.jpg" alt="Vídeo: A Fé que é Vista" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Hebreus 11.1 · MAC Toyota (Match Jesus) · 10 de janeiro de 2016</div>
+      <h3>A Fé que é Vista</h3>
+      <p>Hebreus 11.1 define a fé como a certeza do que se espera e a prova do que não se vê. Se a fé enxerga o invisível, ela também precisa ser vista: nas palavras e nas obras de quem crê.</p>
+      <ul><li>A fé funciona como óculos: cada um precisa usar o seu, não dá para usar o do vizinho. E como um telescópio, ela enxerga o que os olhos não alcançam.</li><li>Em Mateus 8, Jesus se admira da fé do centurião, que reconhece a sua autoridade e pede só uma palavra. Os discípulos, mesmo tendo visto milagres, são chamados de "homens de pouca fé". Jesus sofre quando não encontra fé (Mateus 17).</li><li>A fé se vê nas palavras: "Eu cri, por isso falei". Um homem sem teto ligou pedindo apenas uma oração e, no dia seguinte, foi acolhido e recebeu casa, comida e emprego.</li><li>A fé se vê nas obras (Tiago 2.14-18). Somos salvos pela graça, não por obras, mas uma vida transformada se mostra. Há crentes que dizem ter fé e agem como ateus.</li><li>Fazer o bem não é para se sentir bem, mas para que o outro se sinta melhor.</li><li>A fé pode crescer. A mulher que clamou, se humilhou, argumentou e insistiu ouviu: "Grande é a tua fé". O ônibus das bênçãos passa, mas é preciso entrar nele. Por isso, peça: "Aumenta a nossa fé".</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener">Assistir no YouTube · 36 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/7pgAN0YSvqE/hqdefault.jpg" alt="Vídeo: Perdas e Ganhos" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Marcos 5.14-20 · MAC Toyota (Match Jesus) · 7 de fevereiro de 2016</div>
+      <h3>Perdas e Ganhos</h3>
+      <p>Todo mundo faz as contas do que ganha e do que perde. Com o endemoninhado de Marcos 5, o Pr. Cid pergunta: o que Jesus tem sido na sua história, prejuízo ou ganho?</p>
+      <ul><li>O homem de Marcos 5 só tinha perdas: dominado por uma "legião", vivia entre os sepulcros e preso por correntes. Jesus saiu do barco para encontrá-lo, e a Legião teve de se submeter à sua ordem.</li><li>A opressão existe em qualquer país e só o poder de Jesus liberta. Nenhum poder, no céu ou na terra, está acima dele.</li><li>Os donos dos porcos fizeram as contas: viram o prejuízo, não o homem restaurado, e pediram que Jesus fosse embora.</li><li>Seguir Jesus pode custar algo (Mateus 16.25; Filipenses 3.7-8), mas nada se compara a ganhar a Cristo. Uma vida vale mais que o mundo inteiro, e o Cordeiro de Deus foi sacrificado por nós.</li><li>Jesus mandou o homem voltar para casa e contar o que o Senhor fez. Ele anunciou por toda a Decápolis, e a sua história continua sendo contada 2000 anos depois.</li><li>Dois desafios finais: deixar Jesus governar o lar, as finanças, as emoções e a vida pessoal; e contar a outros o que ele fez, como nas Casas de Paz.</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener">Assistir no YouTube · 37 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/sqIgglnhqQA/hqdefault.jpg" alt="Vídeo: Sete marcas de um genuíno avivamento" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Habacuque 3.2 · 23º aniversário da Missão Apoio Toyohashi · 2016</div>
+      <h3>Sete marcas de um genuíno avivamento</h3>
+      <p>Quem convive com o dinheiro verdadeiro reconhece uma nota falsa de 10 mil ienes só pelo toque. Com base em Habacuque 3.2, o Pr. Cid aponta sete marcas que mostram se Deus está de fato presente em uma igreja.</p>
+      <ol><li><strong>Oração.</strong> Ouvir a Deus. O culto começa meia hora antes, com oração e adoração. Orar é também receber o peso do coração de Deus.</li><li><strong>Valorização da Palavra.</strong> Ouvir e praticar: o justo viverá da fé (Habacuque 2.4). Às vezes oramos pela boca de alguém, quando o que ele precisa é que seus ouvidos se abram.</li><li><strong>Temor de Deus.</strong> Reverência não é silêncio nem estilo musical: é reconhecer a santidade de Deus. Onde o pecado é tolerado, pode haver luz e som, mas a nota é falsa.</li><li><strong>Ação de Deus.</strong> "Aviva, Senhor, a tua obra": o avivamento não nasce de métodos nem de instituições. Deus tem compromisso com pessoas.</li><li><strong>Louvor espontâneo e verdadeiro.</strong> O louvor não precisa ser novo, precisa ser sincero.</li><li><strong>Divulgação calorosa.</strong> A terra se encherá do conhecimento da glória do Senhor (Habacuque 2.14): o que Deus faz na igreja deve ser ouvido por toda a cidade.</li><li><strong>Misericórdia e gratidão.</strong> "Todavia eu me alegrarei no Senhor" (Habacuque 3.18). Tudo é fruto da misericórdia de Deus, e a obra é dele, não do pastor.</li></ol>
+      <div class="stream-links"><a href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener">Assistir no YouTube · 56 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/DymeSXyE8Zk/hqdefault.jpg" alt="Vídeo: Dons Espirituais" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">1 Tessalonicenses 4.13-18 · MAC Toyota (Match Jesus) · 28 de julho de 2013</div>
+      <h3>Dons Espirituais</h3>
+      <p>Paulo diz duas vezes "não quero que sejais ignorantes": sobre os dons espirituais e sobre os que já dormem em Cristo. A mensagem se detém no segundo ponto, a esperança da ressurreição e da volta de Jesus.</p>
+      <ul><li>Quem morre em Cristo "dorme": não fica inconsciente, descansa. Jesus disse ao ladrão na cruz: "Hoje estarás comigo no paraíso". Moisés aparece conversando com Jesus, e estar com Cristo é "incomparavelmente melhor".</li><li>A esperança é questão de fé: se cremos que Jesus morreu e ressuscitou, Deus também trará com ele os que dormem. Outros ressuscitaram e voltaram a morrer; só Jesus ressuscitou e vive para sempre.</li><li>A ordem dos acontecimentos: o Senhor descerá com alarido, voz de arcanjo e trombeta de Deus; os mortos em Cristo ressuscitam primeiro e, depois, os vivos são arrebatados e transformados "num abrir e fechar de olhos".</li><li>A Bíblia, e não relatos de experiências, é a base dessa certeza. Com ela, a morte deixa de ser desespero e passa a ser apenas uma porta para estar para sempre com o Senhor.</li><li>"Consolai-vos uns aos outros": quase tudo que nos faz brigar é passageiro. O pastor lembra o velório de um pastor japonês em Nagano, com seus livros e sua máquina de escrever, e pergunta o que realmente importa na vida.</li><li>O convite final: viver com piedade e com os olhos no céu, em expectativa da volta de Jesus, um tema que hoje poucos pastores pregam.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener">Assistir no YouTube · 47 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-wwMGEq3Q1A/hqdefault.jpg" alt="Vídeo: Uma causa pela qual lutar" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">João 20.19-30 · MAC Toyota (Match Jesus) · 1 de setembro de 2013</div>
+      <h3>Uma causa pela qual lutar</h3>
+      <p>Há quem dedique a vida aos animais, às baleias, aos meninos de rua. O Pr. Cid pergunta qual é a sua causa e a procura na história de Tomé, o discípulo que passou do ceticismo ao "Senhor meu e Deus meu".</p>
+      <ul><li>Tomé, o "gêmeo" (dídimo), é lembrado como o discípulo incrédulo, mas há um pouco dele em cada um. Era um cético, alguém que busca a verdade e não descansa sem resposta, e Jesus o chamou assim mesmo.</li><li>Em João 11.16 ele é o pessimista leal: "Vamos nós também, para morrermos com ele". Nem o negativismo o afasta do Mestre.</li><li>Em João 14.5 ele é o duvidoso: "Não sabemos para onde vais; como saber o caminho?" Jesus responde com paciência: "Eu sou o caminho, a verdade e a vida".</li><li>Na noite da ressurreição ele não estava com os dez. O luto do pessimista é maior, porque ele viu seus sonhos pregados na cruz. "Se eu não vir as marcas dos cravos, não crerei."</li><li>Oito dias depois, de portas fechadas, Jesus vem: "Paz seja convosco". Convida Tomé a tocar suas mãos e seu lado, e ele se ajoelha: "Senhor meu e Deus meu!" "Bem-aventurados os que não viram e creram."</li><li>Não seguimos Jesus por causa de um pastor ou de uma bela história, mas por um encontro real com ele. A tradição conta que Tomé levou o Evangelho à Índia e deu a vida por essa causa. O apelo é por uma decisão pessoal de render-se a Jesus.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener">Assistir no YouTube · 37 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/deRKm6koXkg/hqdefault.jpg" alt="Vídeo: Nós nos gloriamos" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Romanos 5.1-11 · MAC Toyota (Match Jesus) · 19 de janeiro de 2014</div>
+      <h3>Nós nos gloriamos</h3>
+      <p>As pessoas se gloriam no que são, no que têm e no que fazem. Romanos 5 mostra três coisas nas quais Deus permite que nos gloriemos: a esperança da glória, as tribulações e o próprio Deus que nos reconciliou.</p>
+      <ul><li>A glória humana é vã. Quem se orgulha da roupa nova pode vê-la manchada por um carro na chuva. "Nenhuma carne se glorie diante dele" (Jeremias 9.23; 1 Coríntios 1.26-29).</li><li>Para se gloriar é preciso lembrar de onde viemos: éramos fracos, ímpios e inimigos de Deus. Fomos justificados pela fé e reconciliados, e Deus prova seu amor porque Cristo morreu por nós quando ainda éramos pecadores.</li><li>Primeiro, nos gloriamos na esperança da glória de Deus, não na casa em que moramos nem na força ou na sabedoria que temos. A esperança é ver a face do nosso Rei.</li><li>Segundo, nos gloriamos nas tribulações, a "linha de produção" do Espírito Santo: tribulação produz paciência, paciência produz experiência e experiência produz esperança. "Não saia da linha" quando doer. Quem prova a bondade de Deus, como as maçãs doces que um vendedor japonês trouxe à casa do pastor, quer mais.</li><li>No fim da linha, o Espírito dá um "banho de amor": o amor de Deus é derramado em nossos corações (Romanos 5.5). O pastor lembra um missionário que só viu fruto ao pedir o batismo no Espírito Santo.</li><li>Terceiro, nos gloriamos em Deus, por quem recebemos a reconciliação. Dois irmãos brigaram e um deles pediu uma cerca ao carpinteiro, que construiu uma ponte. A reconciliação é uma obra contínua de construir pontes.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener">Assistir no YouTube · 35 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Sb_FMQk8Oww/hqdefault.jpg" alt="Vídeo: Gemidos do Silêncio" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Romanos 8.18-28 · MAC Toyota (Match Jesus) · 16 de fevereiro de 2014</div>
+      <h3>Gemidos do Silêncio</h3>
+      <p>O gemido expressa uma dor prolongada. Romanos 8 mostra três gemidos que se completam como uma sinfonia de lamento e esperança: o da criação, o dos filhos de Deus e o do Espírito Santo.</p>
+      <ul><li>O primeiro gemido é o da criação (v. 22), sujeita à corrupção por causa do pecado. O pastor contrasta um leopardo que protege um filhote de babuíno com assaltantes que roubam bombeiros e uma ambulância em um incêndio numa favela. Um dia o Messias reinará e o lobo morará com o cordeiro (Isaías 11).</li><li>O segundo é o gemido dos filhos de Deus (v. 23), que têm as primícias do Espírito e anseiam pela redenção do corpo. Deus tem poder para curar, mas sua vontade é soberana, e há santos que gemem no leito sem receber a cura.</li><li>Quem tem as primícias do Espírito não se conforma com o mundo. Nossa esperança não é que o mundo melhore, mas Cristo, o Conselheiro Maravilhoso, o Deus forte, o Príncipe da Paz. "A esperança que se vê não é esperança."</li><li>O terceiro é o gemido do Espírito Santo (v. 26), que nos ajuda na fraqueza e intercede "com gemidos inexprimíveis" quando não sabemos como orar. Lá fora pode continuar a tormenta, mas dentro de nós o Espírito nos sustenta.</li><li>Por isso "todas as coisas cooperam para o bem" dos que amam a Deus (v. 28): até a dor nos faz ansiar mais por Jesus.</li><li>O convite final é unir o gemido da igreja ao do Espírito, e interceder pelas pessoas difíceis, pelos parentes que parecem não mudar e pelo mundo que sofre.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener">Assistir no YouTube · 30 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/eFFIPeCIXGM/hqdefault.jpg" alt="Vídeo: A Cultura de Deus" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Mateus 5.21-26 · MAC Toyota (Match Jesus) · 23 de março de 2014</div>
+      <h3>A Cultura de Deus</h3>
+      <p>O evangelho é a contracultura de Deus, o jeito de Deus pensar, diferente do jeito do mundo. No Sermão do Monte, Jesus ensina que a ira e o desprezo ao irmão pesam como homicídio, e que reconciliar-se vem antes da oferta.</p>
+      <ul><li>As bem-aventuranças soam estranhas pelo critério do mundo; é a cultura do Reino. Em Mateus 5.21-26, "raca" e "louco" são julgados como o ato de matar, porque o problema nasce no coração.</li><li>Antes de levar a oferta ao altar, vá primeiro reconciliar-se com o irmão. Não há adoração aceita com rancor guardado.</li><li>Em Mateus 18.32-35, o servo perdoado que não perdoa é entregue aos atormentadores. Quem não perdoa fica preso, e o ressentimento pode adoecer o corpo e a alma.</li><li>Testemunhos de perdão: um empresário que perdoou, na prisão, os que sequestraram e mataram seu filho de oito anos, e uma mãe viúva que visitou a esposa do assassino do filho e se ofereceu para ajudar seus filhos.</li><li>Diante da ofensa há três respostas: agressão, amargura ou perdão. Perdoar é decisão e dever, não sentimento, e o exemplo é Jesus na cruz: "Pai, perdoa-lhes".</li><li>A mensagem termina em oração por libertação da amargura e com o chamado para ser parte de um exército de libertadores, ministros da reconciliação.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener">Assistir no YouTube · 40 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/yZgPvgnNeEA/hqdefault.jpg" alt="Vídeo: Salvação pelo Sangue" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Hebreus 9.22 · Culto geral de Páscoa · Toyota · 5 de abril de 2015</div>
+      <h3>Salvação pelo Sangue</h3>
+      <p>Mensagem do culto geral de Páscoa em Toyota, a partir de Hebreus 9.22, em versão bilíngue (japonês e português).</p>
+      
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener">Assistir no YouTube · 60 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/h6wrNJeiXO4/hqdefault.jpg" alt="Vídeo: Chuva Temporã e Serôdia" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Tiago 5.7-8 · MAC Toyota (Match Jesus) · 8 de junho de 2014</div>
+      <h3>Chuva Temporã e Serôdia</h3>
+      <p>Em um culto em três línguas, o pastor fala da paciência do lavrador que espera as primeiras e as últimas chuvas, e do que Deus quer derramar sobre a igreja antes da volta de Jesus.</p>
+      <ul><li>Tiago escreve a irmãos comprados pelo sangue de Jesus e repete a palavra "paciência": esperar sem perder a fé, como o lavrador que aguarda o precioso fruto da terra.</li><li>A lavoura exige fé: geada, praga e solo infértil podem frustrar a colheita, e o mais difícil é a seca. Em Deuteronômio 11.13-14, Deus promete a chuva a seu tempo a quem o ouve e obedece.</li><li>A chuva temporã vem antes da semeadura, amolece a terra e dá condições de plantar. É a chuva que nos capacita a trabalhar para o Senhor, como pedia o velho hino "Chuvas de bênçãos".</li><li>Há tempos em que a alma fica seca. A vida é feita de ciclos: é tempo de plantar, de esperar o fruto brotar e de colher. Muitos perdem a bênção por impaciência.</li><li>A chuva serôdia cai antes da colheita. Em Oseias 6.3 e Joel 2.23-29, é o derramar do Espírito sobre toda a carne, a grande bênção para a igreja nos últimos dias.</li><li>Dois quadros dos últimos dias: a igreja institucional que esfria e se desvia da fé, e a igreja que aguarda e depende da chuva do Senhor. O culto termina em oração pedindo chuva abundante sobre a igreja, os jovens e as crianças.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener">Assistir no YouTube · 34 min →</a></div>
+    </article>
+  </div>
+  <p class="sermon-note">Resumos elaborados a partir da transcrição do áudio de cada vídeo.</p>
+</section>
+
+<section id="contato" class="contato">
+  <div class="section-head">
+    <div class="eyebrow">Contato</div>
+    <h2>Fale com Pr. Cid e Pra. Vanuza</h2>
+  </div>
+  <div class="contato-grid contato-grid-3">
+    <div class="igreja-card">
+      <h3>MAC Toyota <span class="card-alt">· também MatchJesus</span></h3>
+      <p>〒471-0017 愛知県豊田市寺部町5丁目30-2</p>
+      <p><a href="tel:+81565871341">(0565) 87-1341</a></p>
+      <p><a href="https://www.facebook.com/share/1cnXTy7Gug/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+    <div class="igreja-card">
+      <h3>Match Jesus House</h3>
+      <p><a href="https://www.facebook.com/share/19NNChY7o8/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+    <div class="igreja-card">
+      <h3>MAC Toyota Hispana <span class="card-alt">· en español</span></h3>
+      <p><a href="https://www.facebook.com/share/1AwSet83dj/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+  </div>
+  <div class="social-row">
+    <a href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">YouTube</a>
+    <a href="mailto:cidcarneiro@mac.com">E-mail</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Cid Carneiro · MAC Toyota</span>
+  <span>Toyota-shi, Aichi · Japão</span>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if(menuBtn && mobileNav){
+    menuBtn.addEventListener('click', () => {
+      const isOpen = document.body.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const fill = document.querySelector('#thread .fill');
+  const bead = document.querySelector('#thread .bead');
+  function updateThread(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    if(fill){ fill.style.height = pct + '%'; }
+    if(bead){ bead.style.top = pct + '%'; }
+  }
+  window.addEventListener('scroll', updateThread, { passive: true });
+  updateThread();
+
+  const revealTargets = document.querySelectorAll('.sobre-grid, .tl-item, .livro-mini, .disco-col, .igreja-card, .vanuza-grid, .chamado-inner');
+
+  const showAllReveals = () => {
+    revealTargets.forEach(el => el.classList.add('in'));
+  };
+
+  if('IntersectionObserver' in window){
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    try{
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      revealTargets.forEach(el => io.observe(el));
+    }catch(e){
+      showAllReveals();
+    }
+    // Rede de segurança: garante que nenhum texto fique invisível
+    // caso o observer não dispare (comum em telas pequenas com seções altas).
+    setTimeout(showAllReveals, 2500);
+  }
+  // Se o navegador não suporta IntersectionObserver, o conteúdo
+  // permanece visível normalmente (sem a classe .reveal).
+
+</script>
+
+</body>
+</html>

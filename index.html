@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pastor Cid Carneiro — Pastor, Autor e Cantor</title>
-<meta name="description" content="Pastor, compositor e autor em Toyota, Japão. Ministério trilíngue (português, espanhol e japonês): música, livros e a história da MAC Toyota.">
-<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/">
+<title>シド・カルネイロ牧師 — 牧師・著者・歌い手</title>
+<meta name="description" content="日本・豊田市の牧師、作曲家、著者。ポルトガル語・スペイン語・日本語の三言語での働き。音楽、書籍、MAC豊田の歩み。">
+<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/">
+<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/pt.html">
 <link rel="alternate" hreflang="en" href="https://cidcarneiro.site/en.html">
 <link rel="alternate" hreflang="es" href="https://cidcarneiro.site/es.html">
-<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/ja.html">
 <link rel="alternate" hreflang="x-default" href="https://cidcarneiro.site/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eee4cf;
@@ -743,19 +743,41 @@
   @media(max-width:780px){ .album-wall{ grid-template-columns:repeat(3,1fr); } }
   @media(max-width:480px){ .album-wall{ grid-template-columns:repeat(2,1fr); } }
 
+  .hero{ max-width:none; margin:0; background:#0a0807; }
   .hero-photo{ background:#0a0807 !important; z-index:0; display:block; }
   .hero-portrait{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
   .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,8,7,.35) 0%, rgba(10,8,7,.1) 30%, rgba(10,8,7,.72) 62%, rgba(10,8,7,.96) 100%); pointer-events:none; }
   @media (min-width:900px){
-    .hero-portrait{ left:auto; right:0; width:58%; object-fit:cover; object-position:50% 20%; }
-    .hero-photo::after{ background:linear-gradient(90deg, #0a0807 0%, #0a0807 36%, rgba(10,8,7,.55) 52%, rgba(10,8,7,0) 72%), linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 70%, rgba(10,8,7,.9) 100%); }
+    .hero-portrait{ left:0; right:0; width:100%; object-fit:cover; object-position:78% 30%; }
+    .hero-photo::after{ background:linear-gradient(90deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.25) 40%, rgba(10,8,7,0) 62%), linear-gradient(180deg, rgba(10,8,7,.5) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 72%, rgba(10,8,7,.85) 100%); }
   }
 
   @media (max-width:899px){
-    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; object-position:50% 8%; }
-    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 38%, rgba(10,8,7,.85) 58%, #0a0807 72%); }
-    .hero-content{ padding-top:min(86vw, 520px); }
+    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:50% 0%; -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 45%, rgba(10,8,7,.85) 70%, #0a0807 82%); }
+    .hero-content{ padding-top:min(110vw, 660px); }
   }
+
+  /* ---------- Pregações ---------- */
+  .pregacoes{ background:var(--bg); }
+  .sermons{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:stretch; }
+  @media (max-width:860px){ .sermons{ grid-template-columns:1fr; } }
+  .sermon{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem 1.4rem 1.8rem; display:flex; flex-direction:column; gap:.9rem; box-shadow:0 20px 40px -26px rgba(0,0,0,.5); }
+  .sermon-thumb{ position:relative; display:block; border-radius:calc(var(--radius) - 4px); overflow:hidden; background:#16100d; aspect-ratio:16/9; }
+  .sermon-thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+  .sermon-thumb:hover img{ transform:scale(1.04); }
+  .sermon-thumb .play{ position:absolute; inset:0; margin:auto; width:3.6rem; height:3.6rem; border-radius:50%; background:rgba(10,8,7,.7); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.2rem; padding-left:.2rem; border:1px solid rgba(255,255,255,.5); }
+  .sermon-meta{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; line-height:1.5; }
+  .sermon h3{ margin:0; font-size:clamp(1.5rem,3vw,1.9rem); }
+  .sermon p{ margin:0; }
+  .sermon ul, .sermon ol{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.55rem; }
+  .sermon li::marker{ color:var(--accent); font-weight:700; }
+  .sermon .stream-links{ margin-top:auto; padding-top:.6rem; }
+  .sermon-note{ margin-top:1.6rem; font-size:.82rem; color:var(--text-faint); }
+  .album-embed{ margin-top:2.4rem; }
+  .album-embed h3{ margin:0 0 .3rem; }
+  .album-embed .album-sub{ margin:0 0 1rem; font-size:.9rem; color:var(--text-faint); }
+  .album-embed iframe{ width:100%; border:0; border-radius:12px; }
 
   .lang-switch{ display:flex; gap:.15rem; align-items:center; margin-left:.6rem; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.04em; }
   .lang-switch a{ padding:.28rem .5rem; border-radius:999px; color:#f1ece0; opacity:.7; text-decoration:none; border:1px solid transparent; }
@@ -782,50 +804,52 @@
 <header class="site">
   <span class="brand">Pastor Cid</span>
   <nav class="site-nav">
-    <a href="#musica">Música</a>
-  <a href="#sobre">Sobre</a>
-    <a href="#chamado">Chamado</a>
-    <a href="#missao">Missão</a>
-    <a href="#vanuza">Pra. Vanuza</a>
-    <a href="#galeria">Galeria</a>
-    <a href="#contato">Contato</a>
+    <a href="#musica">音楽</a>
+  <a href="#sobre">プロフィール</a>
+    <a href="#chamado">召命</a>
+    <a href="#missao">宣教</a>
+    <a href="#vanuza">ヴァヌーザ牧師夫人</a>
+    <a href="#galeria">ギャラリー</a>
+    <a href="#pregacoes">説教</a>
+    <a href="#contato">お問い合わせ</a>
   </nav>
-  <span class="lang-switch"><a href="index.html" hreflang="pt-BR" class="on" aria-current="true">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
-  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+  <span class="lang-switch"><a href="index.html" hreflang="ja" class="on" aria-current="true">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <nav class="mobile-nav" id="mobileNav">
-  <div class="eyebrow">Menu</div>
-  <a href="#musica">Música</a>
-  <a href="#sobre">Sobre</a>
-  <a href="#chamado">Chamado</a>
-  <a href="#missao">Missão</a>
-  <a href="#vanuza">Pra. Vanuza</a>
-  <a href="#galeria">Galeria</a>
-  <a href="#contato">Contato</a>
-  <span class="lang-switch-m"><a href="index.html" hreflang="pt-BR" class="on" aria-current="true">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
+  <div class="eyebrow">メニュー</div>
+  <a href="#musica">音楽</a>
+  <a href="#sobre">プロフィール</a>
+  <a href="#chamado">召命</a>
+  <a href="#missao">宣教</a>
+  <a href="#vanuza">ヴァヌーザ牧師夫人</a>
+  <a href="#galeria">ギャラリー</a>
+  <a href="#pregacoes">説教</a>
+  <a href="#contato">お問い合わせ</a>
+  <span class="lang-switch-m"><a href="index.html" hreflang="ja" class="on" aria-current="true">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span>
 </nav>
 
 <section class="hero">
   <div class="hero-photo">
-    <img class="hero-portrait" src="img/hero-portrait.jpg" alt="Pr. Cid Carneiro, retrato" fetchpriority="high">
+    <picture><source media="(min-width:900px)" srcset="img/hero-wide.jpg"><img class="hero-portrait" src="img/hero-portrait.jpg" alt="シド・カルネイロ牧師のポートレート" fetchpriority="high"></picture>
   </div>
   <div class="hero-kanji">祈</div>
   <div class="hero-content">
     <div>
-      <div class="eyebrow">MAC Toyota · MatchJesus · Japão</div>
+      <div class="eyebrow">MAC豊田 · MatchJesus · 日本</div>
       <h1>Pastor Cid<span class="last-name">Carneiro</span></h1>
-      <p class="role">Pastor e Compositor</p>
-      <p class="role-note">Autor de <em>Didaskalos</em> · <em>O Evangelho da Oração</em> em preparação · <em>Mysterion</em> em breve</p>
+      <p class="role">牧師・作曲家</p>
+      <p class="role-note">著書： <em>Didaskalos</em> · <em>祈りの福音</em> （準備中）· <em>Mysterion</em> （近日刊行）</p>
     </div>
-    <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Capa Ani Ledodi"><span><span class="hr-eyebrow">Em destaque</span><br><span class="hr-title">Ani Ledodi — Cantares 6</span><br><span class="hr-cta">Ouvir agora →</span></span></a>
+    <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi ジャケット"><span><span class="hr-eyebrow">注目の作品</span><br><span class="hr-title">Ani Ledodi — 雅歌6章</span><br><span class="hr-cta">今すぐ聴く →</span></span></a>
 <div class="hero-bottom">
-      <p class="verse">"Cid, tu me amas? Então, apascenta minhas ovelhas."</p>
+      <p class="verse">「シド、あなたはわたしを愛しますか。ならば、わたしの羊を飼いなさい。」</p>
       <ul class="hero-facts">
-        <li><span class="num">1997</span><span class="label">No Japão desde</span></li>
-        <li><span class="num">PT · ES · JP</span><span class="label">Ministério trilíngue</span></li>
+        <li><span class="num">1997</span><span class="label">来日</span></li>
+        <li><span class="num">PT · ES · JP</span><span class="label">三言語での働き</span></li>
         <li><span class="num">Toyota</span><span class="label">MAC · MatchJesus</span></li>
       </ul>
     </div>
@@ -835,28 +859,28 @@
 <section id="sobre">
   <div class="sobre-grid">
     <div class="photo-slot has-img">
-      <img src="img/sobre-cid.jpg" alt="Pr. Cid Carneiro">
+      <img src="img/sobre-cid.jpg" alt="シド・カルネイロ牧師">
     </div>
     <div class="sobre-text">
       <div class="section-head" style="margin-bottom:1.4rem;">
-        <div class="eyebrow">Sobre</div>
-        <h2>De São Vicente à missão entre os nipo-descendentes</h2>
+        <div class="eyebrow">プロフィール</div>
+        <h2>サンヴィセンテから日系人への宣教へ</h2>
       </div>
-      <p>Natural de Santos-SP, o pastor Cid Carneiro cresceu na cidade vizinha de São Vicente, célula mater da nacionalidade brasileira. Ali deu os seus primeiros passos rumo ao evangelho, ainda menino, assistindo às reuniões na igrejinha improvisada apelidada carinhosamente de "Manjedoura", pelo animado pastor negro José dos Santos.</p>
-      <p>Em 1978, aos 12 anos de idade, recebeu convite do mesmo pastor para congregar em sua nova igreja, em outro bairro. Com o batismo, seu interesse pelas Escrituras Sagradas se renovou, e passou a lê-las diariamente. Muito cedo começou a lecionar na Escola Dominical para a classe de jovens, onde aprendeu a transmitir a Palavra de forma sincera e apaixonada.</p>
-      <p>Cinco anos depois, ingressou no Instituto Bíblico e Faculdade das Assembleias de Deus para aperfeiçoar seus conhecimentos, transferindo-se mais tarde para aquela denominação. Durante os dez anos seguintes, atuou em diversas áreas de liderança: líder de mocidade, de evangelismo, de novos convertidos, secretário da igreja, regente de conjunto, conselheiro de jovens e dirigente de congregação.</p>
+      <p>ブラジル・サンパウロ州サントス生まれのシド・カルネイロ牧師は、ブラジル発祥の地とされる隣町サンヴィセンテで育ちました。幼い頃、陽気なジョゼ・ドス・サントス牧師が愛情を込めて「馬小屋」と呼んだ手作りの小さな教会の集会に通い、福音への第一歩を踏み出しました。</p>
+      <p>1978年、12歳のとき、同じ牧師から別の地区にある新しい教会へ招かれました。洗礼を受けて聖書への関心があらたまり、毎日読むようになります。ごく若いうちから日曜学校の青年クラスで教え、みことばを誠実に、情熱をもって伝えることを学びました。</p>
+      <p>その5年後、知識を深めるためアッセンブリーズ・オブ・ゴッドの聖書学院・神学校に入学し、のちにその教団に移りました。続く10年間、青年部リーダー、伝道リーダー、新信者リーダー、教会書記、バンド指揮者、青年カウンセラー、教会堂責任者など、さまざまな奉仕を担いました。</p>
       <div class="sobre-facts">
         <div>
           <div class="fact-num">1978</div>
-          <div class="fact-label">Conversão e batismo, aos 12 anos</div>
+          <div class="fact-label">12歳で回心・受洗</div>
         </div>
         <div>
           <div class="fact-num">1997</div>
-          <div class="fact-label">Chegada ao Japão, em Toyota</div>
+          <div class="fact-label">来日、豊田市へ</div>
         </div>
         <div>
           <div class="fact-num">PT/ES/JP</div>
-          <div class="fact-label">Ministério trilíngue</div>
+          <div class="fact-label">三言語での働き</div>
         </div>
       </div>
     </div>
@@ -865,79 +889,79 @@
 
 <section id="chamado" class="chamado">
   <div class="chamado-inner">
-    <div class="eyebrow">O chamado</div>
-    <h2>De uma carreira na Polícia Militar ao ministério em tempo integral</h2>
+    <div class="eyebrow">召命</div>
+    <h2>軍警察のキャリアから専任の牧会へ</h2>
     <div class="chamado-body">
-      <p>Pr. Cid dividia seu tempo ministerial com a carreira militar, até que, em um dia de trabalho, estava pensativo e olhando para o céu quando ouviu do Senhor:</p>
+      <p>シド牧師は牧会と軍警察の仕事を両立していましたが、ある勤務中、物思いに沈んで空を見上げていたとき、主の声を聞きました。</p>
     </div>
-    <div class="chamado-quote">"Cid, tu me amas? Então, apascenta minhas ovelhas."</div>
+    <div class="chamado-quote">「シド、あなたはわたしを愛しますか。ならば、わたしの羊を飼いなさい。」</div>
     <div class="chamado-body">
-      <p>Nunca mais foi o mesmo. Imediatamente deixou um emprego promissor na Secretaria da Fazenda do Estado de São Paulo, onde coordenava a escala dos policiais da Companhia de Guarda, e pediu baixa da Polícia Militar.</p>
-      <p>Com sua esposa Vanuza e um bebê, ingressaram em Jovens Com Uma Missão (JOCUM), percorrendo diferentes partes do Brasil e ajudando a fortalecer igrejas. Em 1996, retornou à sua cidade, sendo enviado como missionário para os Estados Unidos, onde auxiliou na implantação de trabalhos em espanhol, inglês e português. Dali, foi cedido por sua missão para atender ao campo missionário entre os descendentes de japoneses.</p>
+      <p>それ以来、彼は以前の彼ではなくなりました。サンパウロ州財務局での将来有望な職、警備中隊の警察官の勤務割を担当していた仕事をすぐに辞し、軍警察からも退職しました。</p>
+      <p>妻ヴァヌーザと赤ん坊とともに、ヨース・ウィズ・ア・ミッション（YWAM）に加わり、ブラジル各地を巡って教会の強化を助けました。1996年に故郷へ戻り、宣教師としてアメリカに派遣され、スペイン語・英語・ポルトガル語の働きの開拓を助けました。その後、所属宣教団体から、日系人への宣教の現場に遣わされました。</p>
     </div>
   </div>
 </section>
 
 <section id="missao">
   <div class="section-head">
-    <div class="eyebrow">Missão no Japão</div>
-    <h2>Como tudo começou em Toyota</h2>
+    <div class="eyebrow">日本での宣教</div>
+    <h2>豊田での始まり</h2>
   </div>
   <div class="timeline">
     <div class="tl-item">
-      <div class="tl-year">12 ago 1997</div>
+      <div class="tl-year">1997年8月12日</div>
       <div class="tl-body">
-        <h3>Chegada dos missionários Cid e Vanuza</h3>
-        <p>Uma família de missionários chegou dos Estados Unidos para atender a necessidade da igreja em Toyota. Com Cid e Vanuza Carneiro, o trabalho ganhou novo impulso — mas a estadia prevista era de apenas três meses, e eles teriam que deixar o país.</p>
+        <h3>宣教師シドとヴァヌーザの到着</h3>
+        <p>アメリカから宣教師の家族が、豊田の教会の必要に応えるためにやって来ました。シドとヴァヌーザ・カルネイロ夫妻を迎えて働きは新たな勢いを得ましたが、滞在予定はわずか3か月で、出国しなければなりませんでした。</p>
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year">Semanas depois</div>
+      <div class="tl-year">数週間後</div>
       <div class="tl-body">
-        <h3>Um pedido de fé — e o visto para toda a família</h3>
-        <p>Diante da despedida, marcada por lágrimas e sofrimento, o pequeno grupo declarou que, se o Senhor estivesse naquele negócio, o visto missionário seria concedido para toda a família, e eles retornariam. O que parecia burocraticamente complicado aconteceu em semanas: saiu o visto para toda a família Carneiro.</p>
+        <h3>信仰の願い――そして家族全員のビザ</h3>
+        <p>涙と苦しみに包まれた別れを前に、小さな群れは「もし主がこの件におられるなら、宣教師ビザは家族全員に与えられ、必ず戻って来られる」と宣言しました。手続き上は難しそうに見えたことが、数週間のうちに実現し、カルネイロ家全員のビザが下りたのです。</p>
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year">4 meses depois</div>
+      <div class="tl-year">4か月後</div>
       <div class="tl-body">
-        <h3>Retorno ao Japão</h3>
-        <p>Enquanto isso, no Brasil, os pastores ainda pregavam de igreja em igreja para levantar os recursos das passagens. Quatro meses depois, os queridos pastores retornavam ao Japão.</p>
+        <h3>日本への帰還</h3>
+        <p>その間ブラジルでは、牧師たちは航空券の費用を集めるため、教会から教会へとメッセージを語り続けました。4か月後、愛する牧師夫妻は日本へ戻りました。</p>
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year">Na chegada</div>
+      <div class="tl-year">到着後</div>
       <div class="tl-body">
-        <h3>Novas perdas, novo recomeço</h3>
-        <p>Ao chegarem, o grupo havia sofrido novas perdas. Para complicar, precisavam sair da Hope Chapel, porque os irmãos japoneses iriam reconstruir o prédio. Embora o novo local fosse escondido e desconhecido dos estrangeiros, ali a igreja cresceu velozmente e, em pouco mais de um ano, eram mais de cem — não cabendo mais naquele lugar.</p>
+        <h3>新たな喪失、新たな再出発</h3>
+        <p>到着すると、群れは新たな喪失を経験していました。さらに、日本人の兄弟姉妹が建物を建て替えることになり、ホープ・チャペルを出なければなりませんでした。新しい場所は外国人には分かりにくい隠れた場所でしたが、教会は急速に成長し、1年あまりで100人を超え、その場所には収まりきらなくなりました。</p>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-year">—</div>
       <div class="tl-body">
-        <h3>Um novo prédio em Terabe</h3>
-        <p>Resolveram então alugar um prédio. Foi quando o Senhor facilitou toda a negociação para as instalações em Terabe — dando origem ao lema que passou a marcar o trabalho: "Toyota — conquistando a cidade para a glória de Deus!"</p>
+        <h3>寺部の新しい建物</h3>
+        <p>そこで建物を借りることにしました。主が寺部の物件の交渉をすべて整えてくださり、働きを象徴する標語が生まれました。「豊田――この町を神の栄光のために勝ち取ろう！」</p>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-year">1998</div>
       <div class="tl-body">
-        <h3>A visão celular</h3>
-        <p>Após uma visita à igreja do pastor Young Cho, na Coreia, decidiu-se implantar a visão celular na igreja. A cidade foi dividida em 3 setores, com obreiros escalados para as células iniciais. O primeiro projeto foi abortado em razão do despreparo dos obreiros — o que levou ao início da primeira Escola de Obreiros, essencial para a implantação das células dentro de um novo modelo, com base na paixão pelos perdidos.</p>
+        <h3>セル（小グループ）のビジョン</h3>
+        <p>韓国のチョ・ヨンギ牧師の教会を訪問したのち、教会にセルのビジョンを導入することが決まりました。町を3つの地区に分け、最初のセルに働き人を配置しました。しかし働き人の準備不足から最初の計画は頓挫し、それが最初の「働き人学校」の開始につながりました。失われた魂への情熱を土台とする新しいモデルでセルを根づかせるために、不可欠な学びでした。</p>
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year">19 dez 1999</div>
+      <div class="tl-year">1999年12月19日</div>
       <div class="tl-body">
-        <h3>Inauguração do novo templo</h3>
-        <p>O novo templo foi inaugurado com o versículo: <em>"Passamos pelo fogo e pelas águas, mas o Senhor nos trouxe a um lugar de abundância"</em> (Salmos 66.12). E a igreja seguiu crescendo, enfrentando outros desafios, mas confiando na promessa: <em>"O menor virá a ser mil, e o mínimo uma nação forte; eu, o SENHOR, ao seu tempo o farei prontamente"</em> (Isaías 60.22).</p>
+        <h3>新会堂の献堂</h3>
+        <p>新会堂は次のみことばとともに献堂されました。 <em>「私たちは火の中、水の中を通ったが、あなたは私たちを豊かな所へ連れ出された。」</em> （詩篇66:12）。教会は他の試練に直面しながらも成長を続け、次の約束に信頼しました。 <em>「最も小さい者が千となり、最も弱い者が強い国となる。わたし、主は、時が来れば、すみやかにこれをする。」</em> （イザヤ60:22）</p>
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year">Hoje</div>
+      <div class="tl-year">現在</div>
       <div class="tl-body">
         <h3>MAC Toyota</h3>
-        <p>Pr. Cid segue à frente do trabalho pastoral em Toyota, coordenando também o ministério junto a outras congregações da região.</p>
+        <p>シド牧師は引き続き豊田で牧会を率い、地域の他の教会との協力も担っています。</p>
       </div>
     </div>
   </div>
@@ -947,15 +971,15 @@
   <div class="vanuza-grid">
     <div class="vanuza-text">
       <div class="section-head" style="margin-bottom:1.4rem;">
-        <div class="eyebrow">Ao seu lado</div>
-        <h2>Pastora Vanuza</h2>
+        <div class="eyebrow">よき伴侶</div>
+        <h2>ヴァヌーザ牧師夫人</h2>
       </div>
-      <p>Nascida em São Vicente, em uma família de 4 filhos e 7 filhas, Vanuza aprendeu cedo a viver entre muita gente e sem a presença constante dos pais, que na maior parte do tempo estavam fora para suprir as necessidades da família.</p>
-      <p>Ainda adolescente, aos 14 anos, atendeu ao convite da salvação, recebendo a Cristo como Senhor e Salvador pessoal. Passou a assistir os cultos junto com sua mãe e irmãs e, à medida que ouvia a Palavra de Deus, também aprendia a servir. Em 1987, ingressou no Instituto Bíblico, onde mais tarde se especializou em Evangelismo Infantil.</p>
-      <p>Ao lado de Pr. Cid, atravessou o chamado ministerial, a mudança para os Estados Unidos e, depois, para o Japão — construindo junto com ele o trabalho pastoral entre a comunidade brasileira e nipo-descendente.</p>
+      <p>サンヴィセンテで、4人の息子と7人の娘のいる家庭に生まれたヴァヌーザは、大勢の中で暮らし、家族を養うため両親がたいてい家を空けているという環境で、幼いうちから自立することを学びました。</p>
+      <p>14歳のとき、救いへの招きに応え、キリストを個人的な主・救い主として受け入れました。母や姉妹と礼拝に通い、神のみことばを聞くうちに、仕えることも学んでいきました。1987年に聖書学院に入り、のちに児童伝道を専門的に学びました。</p>
+      <p>シド牧師とともに、召命、アメリカへの移住、そして日本への移住という道を歩み、ブラジル人・日系人コミュニティの中での牧会を、夫とともに築いてきました。</p>
     </div>
     <div class="photo-slot has-img">
-      <img src="img/a6d92ed4.jpg" alt="Pra. Vanuza Carneiro">
+      <img src="img/a6d92ed4.jpg" alt="ヴァヌーザ・カルネイロ牧師夫人">
     </div>
   </div>
 </section>
@@ -963,77 +987,83 @@
 
 <section id="galeria" class="galeria">
   <div class="section-head">
-    <div class="eyebrow">Ao longo do caminho</div>
-    <h2>Quase três décadas juntos, no Brasil, nos EUA e no Japão</h2>
+    <div class="eyebrow">歩んできた道</div>
+    <h2>ブラジル、アメリカ、日本で、ともに歩んだ三十年近く</h2>
   </div>
   <div class="galeria-grid">
     <div class="galeria-item">
       <img src="img/gal-sorriso.jpg" alt="Pr. Cid sorrindo">
-      <p>Entre o povo</p>
+      <p>人々のただ中で</p>
     </div>
     <div class="galeria-item">
       <img src="img/gal-biblia.jpg" alt="Pr. Cid com a Bíblia">
-      <p>Na Palavra</p>
+      <p>みことばのうちに</p>
     </div>
     <div class="galeria-item">
       <img src="img/gal-casal.jpg" alt="Pr. Cid e Pra. Vanuza, hoje">
-      <p>Com a Pra. Vanuza, hoje</p>
+      <p>ヴァヌーザ牧師夫人と、いま</p>
     </div>
   </div>
 </section>
 
 <section id="musica" class="musica">
   <div class="musica-inner">
-    <div class="eyebrow">Música</div>
-    <h2>Pastor Cid — cantor e compositor</h2>
-    <p class="musica-intro">A música de Pr. Cid nasce do encontro entre fé, a Palavra e experiências reais de vida — transitando entre o worship contemporâneo, o gospel brasileiro e a música pentecostal, com influências da MPB e do sertanejo. Mais do que estilo, a missão é levar a mensagem de Cristo além de fronteiras culturais e linguísticas, do Japão para as nações.</p>
+    <div class="eyebrow">音楽</div>
+    <h2>Cid牧師 — 歌い手・作曲家</h2>
+    <p class="musica-intro">シド牧師の音楽は、信仰、みことば、そして実際の人生経験の出会いから生まれます。コンテンポラリー・ワーシップ、ブラジルのゴスペル、ペンテコステ系の音楽を行き来し、MPBやセルタネージョの影響もあります。スタイル以上に、文化や言語の壁を越えて、日本から諸国民へキリストのメッセージを届けることが使命です。</p>
     <div class="musica-langs">
       <span>Português</span><span>Español</span><span>English</span><span>日本語</span>
     </div>
-    <div class="album-wall"><a href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi"><span class="aw-label">Ani Ledodi</span></a><a href="#musica"><img src="img/2b8b575b.jpg" alt="舞え、美しき踊り子"><span class="aw-label">舞え、美しき踊り子</span></a><a href="#musica"><img src="img/85ab8eb5.jpg" alt="Pescador Pescador"><span class="aw-label">Pescador Pescador</span></a><a href="#musica"><img src="img/5c200e66.jpg" alt="Preocupado por quê?"><span class="aw-label">Preocupado por quê?</span></a><a href="#musica"><img src="img/b13afef3.jpg" alt="Cuento Ligero"><span class="aw-label">Cuento Ligero</span></a></div>
+    <div class="album-wall"><a href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi"><span class="aw-label">Ani Ledodi</span></a><a href="#musica"><img src="img/2b8b575b.jpg" alt="舞え、美しき踊り子"><span class="aw-label">舞え、美しき踊り子</span></a><a href="#musica"><img src="img/85ab8eb5.jpg" alt="Pescador Pescador"><span class="aw-label">Pescador Pescador</span></a><a href="#musica"><img src="img/5c200e66.jpg" alt="Preocupado por quê?"><span class="aw-label">Preocupado por quê?（何を心配しているのか）</span></a><a href="#musica"><img src="img/b13afef3.jpg" alt="Cuento Ligero"><span class="aw-label">Cuento Ligero</span></a></div>
     <div class="stream-links">
-      <a href="https://open.spotify.com/artist/0ngpaHxI7NRQQQQvbm7o7a" target="_blank" rel="noopener">Ouvir no Spotify →</a>
-      <a class="outline" href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">Canal · Pastor Cid →</a>
-      <a class="outline" href="https://youtube.com/@cid347" target="_blank" rel="noopener">Canal · Pastor Cid &amp; Levi Luz →</a>
+      <a href="https://open.spotify.com/artist/0ngpaHxI7NRQQQQvbm7o7a" target="_blank" rel="noopener">Spotifyで聴く →</a>
+      <a class="outline" href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">チャンネル · Pastor Cid →</a>
+      <a class="outline" href="https://youtube.com/@cid347" target="_blank" rel="noopener">チャンネル · Pastor Cid &amp; Levi Luz →</a>
+    </div>
+
+    <div class="album-embed">
+      <h3>新アルバム</h3>
+      <p class="album-sub">¿Adónde me iré?（どこへ行けばよいのか）· 全10曲 · 2026年10月</p>
+      <iframe title="Álbum ¿Adónde me iré? no Spotify" src="https://open.spotify.com/embed/album/1GueH2iTmTjAdqSnc3jYDo?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
 
     <div class="yt-embed">
-      <h3>Últimos lançamentos</h3>
-      <div class="release"><span class="release-name">¿Adónde me iré? (em espanhol)</span><span class="release-year">2026</span></div>
-      <div class="release"><span class="release-name">Só Jesus Pode Curar</span><span class="release-year">2026</span></div>
-      <div class="release"><span class="release-name">Ani Ledodi — אֲנִי לְדוֹדִי (Cantares 6)</span><span class="release-year">2026</span></div>
+      <h3>最新リリース</h3>
+      <div class="release"><span class="release-name">¿Adónde me iré?（スペイン語）</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Só Jesus Pode Curar（イエスだけが癒やせる）</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Ani Ledodi — אֲנִי לְדוֹדִי（雅歌6章）</span><span class="release-year">2026</span></div>
       <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
-      <div class="release"><span class="release-name">Celebrando o Batismo nas Águas</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">水のバプテスマを祝う</span><span class="release-year">2026</span></div>
     </div>
 
     <div class="disco-cols">
       <div class="disco-col">
-        <h3>Álbuns</h3>
+        <h3>アルバム</h3>
         <div class="release"><span class="release-name">¿Adónde me iré?</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Só Jesus Pode Curar</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Ani Ledodi (Cantares 6)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Só Jesus Pode Curar（イエスだけが癒やせる）</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Ani Ledodi（雅歌6章）</span><span class="release-year">2026</span></div>
         <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Celebrando o Batismo nas Águas</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Revoada</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Pescador, Pescador</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">Preocupado por quê?</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">水のバプテスマを祝う</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Revoada（群れの飛翔）</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Pescador, Pescador（漁師よ、漁師よ）</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Preocupado por quê?（何を心配しているのか）</span><span class="release-year">2026</span></div>
         <div class="release"><span class="release-name">Do Not Be Anxious</span><span class="release-year">2026</span></div>
         <div class="release"><span class="release-name">Do Not Worry</span><span class="release-year">2026</span></div>
-        <div class="release"><span class="release-name">A Conquista</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">A Conquista（征服）</span><span class="release-year">2026</span></div>
         <div class="release"><span class="release-name">Cuento Ligero</span><span class="release-year">2025</span></div>
         <div class="release"><span class="release-name">Cante Salmos, Vol. 3</span><span class="release-year">2025</span></div>
         <div class="release"><span class="release-name">Cante Salmos, Vol. 2</span><span class="release-year">2025</span></div>
         <div class="release"><span class="release-name">Cante Salmos, Vol. 1</span><span class="release-year">2025</span></div>
       </div>
       <div class="disco-col">
-        <h3>Singles &amp; EPs</h3>
+        <h3>シングル &amp; EP</h3>
         <div class="release"><span class="release-name">P-BASE ドパダッシュ</span><span class="release-year">2026</span></div>
         <div class="release"><span class="release-name">Heart's Delight</span><span class="release-year">2025</span></div>
         <div class="release"><span class="release-name">Dopa Dash (EP)</span><span class="release-year">2025</span></div>
-        <div class="release"><span class="release-name">Lugar de Comunhão</span><span class="release-year">2025</span></div>
-        <div class="release"><span class="release-name">Marcha DP (Live)</span><span class="release-year">2025</span></div>
-        <div class="release"><span class="release-name">Espectro Solar</span><span class="release-year">2025</span></div>
-        <div class="release"><span class="release-name">Menina Moça</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Lugar de Comunhão（交わりの場所）</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Marcha DP（ライブ）</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Espectro Solar（太陽のスペクトル）</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Menina Moça（少女）</span><span class="release-year">2025</span></div>
       </div>
     </div>
   </div>
@@ -1041,63 +1071,162 @@
 
 <section id="livro">
   <div class="section-head">
-    <div class="eyebrow">Livros</div>
-    <h2>Palavra escrita</h2>
+    <div class="eyebrow">書籍</div>
+    <h2>書かれたことば</h2>
   </div>
   <div class="livros-grid">
     <article class="livro-card">
-      <img src="img/c4160089.jpg" alt="Capa: Didaskalos">
+      <img src="img/c4160089.jpg" alt="表紙：Didaskalos">
       <div class="livro-card-text">
-        <span class="tag ok">Publicado</span>
+        <span class="tag ok">刊行済み</span>
         <h3>Didaskalos</h3>
-        <p class="sub">Jesus e a formação dos Doze</p>
-        <p>Estudo psicossocial dos temperamentos dos apóstolos para a formação de líderes. Apoio Editorial. À venda na Amazon Japan.</p>
+        <p class="sub">イエスと十二弟子の形成</p>
+        <p>リーダー育成のための、使徒たちの気質に関する心理社会的研究。Apoio Editorial 刊。Amazon Japanで販売中。</p>
       </div>
     </article>
     <article class="livro-card">
-      <img src="img/09902517.jpg" alt="Capa: O Evangelho da Oração">
+      <img src="img/09902517.jpg" alt="表紙：祈りの福音">
       <div class="livro-card-text">
-        <span class="tag ">Em preparação</span>
-        <h3>O Evangelho da Oração</h3>
-        <p class="sub">21 devocionais no Evangelho de Lucas</p>
-        <p>Devocionais baseados no Evangelho de Lucas, escritos por Pr. Cid Carneiro. Publicação em andamento.</p>
+        <span class="tag ">準備中</span>
+        <h3>祈りの福音</h3>
+        <p class="sub">ルカの福音書による21の黙想</p>
+        <p>ルカの福音書に基づく黙想集。シド・カルネイロ牧師著。刊行に向けて準備中です。</p>
       </div>
     </article>
     <article class="livro-card">
-      <img src="img/7fbb3c44.jpg" alt="Capa: Mystērion">
+      <img src="img/7fbb3c44.jpg" alt="表紙：Mystērion">
       <div class="livro-card-text">
-        <span class="tag ">Em breve</span>
+        <span class="tag ">近日刊行</span>
         <h3>Mystērion</h3>
-        <p class="sub">O segredo revelado</p>
-        <p>O plano que Deus guardou em silêncio desde os tempos eternos — e decidiu contar. (Romanos 16:25)</p>
+        <p class="sub">明かされた奥義</p>
+        <p>神が永遠の昔から沈黙のうちに秘めておられた計画――そして語ることを決められた。（ローマ16:25）</p>
       </div>
     </article>
     <article class="livro-card">
-      <img src="img/a9401335.jpg" alt="Capa: Entre Uma Prosa e Outra">
+      <img src="img/a9401335.jpg" alt="表紙：Entre Uma Prosa e Outra">
       <div class="livro-card-text">
-        <span class="tag ">Crônicas</span>
+        <span class="tag ">コラム集</span>
         <h3>Entre Uma Prosa e Outra</h3>
-        <p class="sub">Histórias de fé e saudade de um pastor brasileiro no Japão</p>
-        <p>Crônicas da coluna “De Bem com a Vida”.</p>
+        <p class="sub">日本で暮らすブラジル人牧師の、信仰と郷愁の物語</p>
+        <p>コラム「De Bem com a Vida」より。</p>
       </div>
     </article>
   </div>
   <div class="livro-video">
-    <h3>Didaskalos — anúncio na Amazon Japan</h3>
+    <h3>Didaskalos — Amazon Japan 広告動画</h3>
     <video controls playsinline preload="none" poster="img/f98f647d.jpg">
       <source src="didaskalos-anuncio.mp4" type="video/mp4">
     </video>
   </div>
 </section>
 
+<section id="pregacoes" class="pregacoes">
+  <div class="section-head">
+    <div class="eyebrow">説教</div>
+    <h2>読んで、観て</h2>
+    <p>シド牧師のメッセージを、読みたい方のために要約し、観たい方のために動画へのリンクを添えました。</p>
+  </div>
+  <div class="sermons">
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/6O9WDF-Twvg/hqdefault.jpg" alt="動画：尊いことに用いられる器" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">テモテへの手紙 第二 2章20-21節 · MAC豊田（Match Jesus） · 2015年5月24日</div>
+      <h3>尊いことに用いられる器</h3>
+      <p>大きな家には、金や銀の器も、木や土の器もあります。尊い器になるかどうかは、材料ではなく、中に何を収めているか、聖別されているか、そして主人に用いられる心があるかで決まります。</p>
+      <ul><li>陶工は粘土を選び、こね、形づくり、火で焼きます。人生の困難もこの過程の一部であり、器を強くします。</li><li>釉薬が器を長持ちさせるように、信仰をまとっていない人は、最初の一撃でひびが入ってしまいます。</li><li>私たちは宝を納めた土の器です（コリント人への手紙 第二 4章7節）。すぐれた力は神のものであって、私たちのものではありません。教会の迫害者だったパウロも「選びの器」と呼ばれました。</li><li>尊い器は聖別され、主人のために取り分けられ、役に立ち、あらゆる良い働きに備えられています。器の価値を知っているのは持ち主だけです。世の中の評価で自分を決めつけないでください。</li><li>私たちは世に影響を与えるために世にいるのであって、世に影響されるためではありません。</li><li>最古の聖書写本は土の壺に保存されていました。神は、私たちが福音を守るだけでなく、分かち合うことも望んでおられます。</li><li>最後の招き：神に心をきよめていただき、神の栄光をまとわせていただきましょう。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener">YouTubeで観る · 41分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9-PoDqp_1XQ/hqdefault.jpg" alt="動画：目に見える信仰" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ヘブル人への手紙 11章1節 · MAC豊田（Match Jesus） · 2016年1月10日</div>
+      <h3>目に見える信仰</h3>
+      <p>ヘブル人への手紙11章1節は、信仰を望んでいる事柄の保証、目に見えないものの確証と定義します。信仰が見えないものを見るなら、信じる人の言葉と行いにも、その信仰が見えなければなりません。</p>
+      <ul><li>信仰は眼鏡のようなものです。自分の眼鏡でなければ見えず、隣の人のものは使えません。また望遠鏡のように、肉眼では届かないものを見せてくれます。</li><li>マタイ8章で、イエスは百人隊長の信仰に驚かれます。彼はイエスの権威を認め、ただ一言を願いました。奇跡を見ていた弟子たちは「信仰の薄い者たち」と呼ばれます。イエスは信仰が見られないとき、心を痛められます（マタイ17章）。</li><li>信仰は言葉に表れます。「私は信じた。それゆえに語った」。家のない一人の男性が、ただ祈りだけを求めて電話をかけてきました。翌日、彼は保護され、住まいと食事と仕事を得ました。</li><li>信仰は行いに表れます（ヤコブ2章14-18節）。私たちは行いではなく恵みによって救われますが、変えられた人生は外に現れます。信仰があると言いながら、無神論者のように振る舞う信者もいます。</li><li>善を行うのは自分が気持ちよくなるためではなく、相手がより良い状態になるためです。</li><li>信仰は成長します。叫び、へりくだり、訴え、あきらめなかった女性は「あなたの信仰は立派です」と言われました。祝福のバスは通り過ぎますが、乗り込む行動が必要です。ですから祈りましょう。「私たちの信仰を増してください」。</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener">YouTubeで観る · 36分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/7pgAN0YSvqE/hqdefault.jpg" alt="動画：損失と利益" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">マルコの福音書 5章14-20節 · MAC豊田（Match Jesus） · 2016年2月7日</div>
+      <h3>損失と利益</h3>
+      <p>誰もが自分の損得を計算します。シド牧師はマルコ5章の悪霊につかれた男を通して問いかけます。あなたの人生にとって、イエスは損失でしたか、それとも利益でしたか。</p>
+      <ul><li>マルコ5章の男には失うものしかありませんでした。「レギオン」に支配され、墓場に住み、鎖につながれていました。イエスは舟を降りて彼のもとへ行かれ、レギオンはその命令に従うほかありませんでした。</li><li>抑圧はどの国にもあり、解放できるのはイエスの力だけです。天にも地にも、イエスの上に立つ力はありません。</li><li>豚の持ち主たちは損得を計算しました。彼らが見たのは損害であって、回復された男ではなく、イエスに出て行ってほしいと願いました。</li><li>イエスに従うには代価が伴うことがあります（マタイ16章25節、ピリピ3章7-8節）。しかしキリストを得ることに比べられるものはありません。一つの命は全世界よりも尊く、神の小羊は私たちのために犠牲となられました。</li><li>イエスはその男に、家に帰って主がしてくださったことを伝えるよう言われました。彼はデカポリス中に語り伝え、その物語は2000年たった今も語り継がれています。</li><li>最後に二つの挑戦があります。家庭、経済、感情、個人の生活をイエスに治めていただくこと。そして「平和の家（カーザ・デ・パス）」のように、イエスがしてくださったことを人に伝えることです。</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener">YouTubeで観る · 37分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/sqIgglnhqQA/hqdefault.jpg" alt="動画：真のリバイバルの七つのしるし" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ハバクク書3章2節 · ミッション・アポイオ豊橋 23周年記念礼拝 · 2016年</div>
+      <h3>真のリバイバルの七つのしるし</h3>
+      <p>本物の紙幣に慣れた人は、偽の一万円札を手触りだけで見分けます。シド牧師はハバクク書3章2節をもとに、教会に神が本当におられるかを示す七つのしるしを語ります。</p>
+      <ol><li><strong>祈り。</strong> 神の声に耳を傾けること。礼拝は30分前から祈りと賛美で始まります。祈りとは、神の心の重荷を受け取ることでもあります。</li><li><strong>みことばを重んじること。</strong> 聞くだけでなく行うこと。「義人は信仰によって生きる」（ハバクク書2章4節）。口のために祈っていても、本当に必要なのは耳が開かれることだった、ということがあります。</li><li><strong>神を畏れること。</strong> 畏敬とは、静けさや音楽のスタイルのことではなく、神の聖さを認めることです。罪が見過ごされているところには、照明や音響はあっても、偽札のように本物ではありません。</li><li><strong>神の御業。</strong> 「主よ、あなたのみわざを生かしてください」。リバイバルは方法や組織から生まれるものではありません。神がかかわられるのは一人ひとりの人です。</li><li><strong>自発的で真実な賛美。</strong> 賛美は新しい必要はありません。心からのものであることが大切です。</li><li><strong>熱心な伝道。</strong> 地は主の栄光の知識で満ちる（ハバクク書2章14節）。神が教会でなさっていることは、町じゅうに届けられるべきです。</li><li><strong>あわれみと感謝。</strong> 「それでも、私は主にあって喜ぶ」（ハバクク書3章18節）。すべては神のあわれみの実であり、この働きは牧師のものではなく神のものです。</li></ol>
+      <div class="stream-links"><a href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener">YouTubeで観る · 56分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/DymeSXyE8Zk/hqdefault.jpg" alt="動画：御霊の賜物" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">テサロニケ人への手紙第一 4章13-18節 · MAC豊田（Match Jesus） · 2013年7月28日</div>
+      <h3>御霊の賜物</h3>
+      <p>パウロは二度「無知でいてほしくない」と語ります。御霊の賜物について、そしてキリストにあって眠った人々についてです。このメッセージは後者、復活とイエスの再臨の希望に焦点を当てています。</p>
+      <ul><li>キリストにあって死ぬ人は「眠って」います。意識がなくなるのではなく、安らいでいるのです。イエスは十字架の強盗に「今日、あなたはわたしとともにパラダイスにいる」と言われました。モーセはイエスと語り合い、キリストとともにいることは「はるかにまさる」ことです。</li><li>希望は信仰の問題です。イエスが死んで復活されたと信じるなら、神は眠った人々もイエスとともに連れて来られます。ほかにも生き返って再び死んだ人々がいますが、永遠に生きておられるのはイエスだけです。</li><li>出来事の順序：主は号令と御使いのかしらの声と神のラッパとともに天から下って来られ、まずキリストにあって死んだ人々がよみがえり、次に生き残っている者たちが「またたく間に」変えられて引き上げられます。</li><li>この確信の土台は、体験談ではなく聖書です。それによって死は絶望ではなく、永遠に主とともにいるための扉となります。</li><li>「互いに慰め合いなさい」。私たちが争うことのほとんどは過ぎ去るものです。牧師は長野での日本人牧師の通夜を思い起こします。蔵書とタイプライターを前に、人生で本当に大切なものは何かを問いかけます。</li><li>最後の招き：天に目を注ぎ、イエスの再臨を待ち望みつつ敬虔に生きること。今日、このテーマを語る牧師は多くありません。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener">YouTubeで観る · 47分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-wwMGEq3Q1A/hqdefault.jpg" alt="動画：戦うに値する大義" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ヨハネの福音書 20章19-30節 · MAC豊田（Match Jesus） · 2013年9月1日</div>
+      <h3>戦うに値する大義</h3>
+      <p>動物や、クジラや、路上の子どもたちに人生を捧げる人々がいます。シド牧師は、あなたの大義は何かと問い、懐疑から「わが主、わが神」へと進んだ弟子トマスの物語にその答えを探します。</p>
+      <ul><li>「双子」（ディディモ）と呼ばれるトマスは疑う弟子として知られていますが、私たちの中にも少しトマスがいます。彼は懐疑的で、答えが得られるまで安心できない真理の探求者でしたが、イエスはそんな彼を召されました。</li><li>ヨハネ11章16節のトマスは忠実な悲観主義者です。「私たちも行って、主とともに死のうではないか」。後ろ向きな性格でも、彼は主から離れませんでした。</li><li>ヨハネ14章5節のトマスは疑う人です。「どこへ行かれるのか私たちには分かりません。どうしてその道が分かるでしょうか」。イエスは忍耐強く答えられます。「わたしは道であり、真理であり、いのちなのです」。</li><li>復活の夜、トマスは十人の弟子たちとともにいませんでした。悲観的な人の悲しみは深く、彼は自分の夢が十字架に釘付けにされるのを見たのです。「釘の跡を見なければ、決して信じない」。</li><li>八日後、戸が閉ざされた部屋にイエスが来られます。「平安があなたがたにあるように」。イエスは手と脇腹に触れるよう促し、トマスはひざまずいて言います。「わが主、わが神」。「見ずに信じる人たちは幸いです」。</li><li>私たちがイエスに従うのは、牧師や美しい話のためではなく、イエスとの実際の出会いによります。伝承によれば、トマスはインドに福音を伝え、この大義のために命を捧げました。招きは、イエスに自分を明け渡すという個人的な決断への呼びかけです。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener">YouTubeで観る · 37分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/deRKm6koXkg/hqdefault.jpg" alt="動画：私たちは誇る" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ローマ人への手紙 5章1-11節 · MAC豊田（Match Jesus） · 2014年1月19日</div>
+      <h3>私たちは誇る</h3>
+      <p>人は自分が何者か、何を持っているか、何をしたかを誇ります。ローマ5章は、神が誇ることを許される三つのことを示します。栄光の望み、苦難、そして私たちを和解させてくださった神ご自身です。</p>
+      <ul><li>人の栄光はむなしいものです。新しい服を誇っても、雨の日に車に泥をはねられるかもしれません。「だれも神の御前で誇ることがないようにするためです」（エレミヤ9章23節、コリント第一1章26-29節）。</li><li>正しく誇るには、自分がどこから来たかを思い出す必要があります。私たちは弱く、不敬虔で、神の敵でした。しかし信仰によって義と認められ、和解させていただきました。神はまだ罪人であった私たちのためにキリストが死なれたことで、ご自身の愛を示されました。</li><li>第一に、私たちは神の栄光の望みを誇ります。住んでいる家や、自分の力や知恵ではありません。私たちの望みは、王の御顔を仰ぐことです。</li><li>第二に、私たちは苦難を誇ります。それは聖霊の「生産ライン」です。苦難は忍耐を、忍耐は練られた品性を、練られた品性は希望を生み出します。痛くても「ラインから出ない」ことです。日本人の行商人が牧師の家に持ってきた甘いりんごのように、神のよさを味わった人はもっと求めます。</li><li>ラインの終わりで、御霊は「愛の洗い」を与えてくださいます。神の愛が私たちの心に注がれるのです（ローマ5章5節）。牧師は、聖霊のバプテスマを求めて初めて実を結ぶようになった宣教師の話を紹介します。</li><li>第三に、私たちは神を誇ります。神によって和解を受けたからです。二人の兄弟が仲違いし、一人が大工に柵を頼みましたが、大工は橋を架けました。和解とは、橋を架け続けるわざです。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener">YouTubeで観る · 35分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Sb_FMQk8Oww/hqdefault.jpg" alt="動画：沈黙のうめき" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ローマ人への手紙 8章18-28節 · MAC豊田（Match Jesus） · 2014年2月16日</div>
+      <h3>沈黙のうめき</h3>
+      <p>うめきは長く続く痛みの表現です。ローマ8章には、嘆きと希望の交響曲のように互いを補い合う三つのうめきがあります。被造物のうめき、神の子どもたちのうめき、そして聖霊のうめきです。</p>
+      <ul><li>第一のうめきは被造物のうめきです（22節）。罪のために滅びへの束縛を受けています。牧師は、ヒヒの赤ちゃんを守るヒョウと、スラム街の火災で消防士や救急車を襲う強盗とを対比させます。いつかメシアが治め、狼は子羊とともに宿るようになります（イザヤ11章）。</li><li>第二のうめきは神の子どもたちのうめきです（23節）。御霊の初穂をいただき、からだの贖いを待ち望んでいます。神は癒やす力をお持ちですが、そのみこころは主権的であり、病床でうめきながら癒やされない聖徒たちもいます。</li><li>御霊の初穂を持つ者は、この世と調子を合わせません。私たちの望みは世の中が良くなることではなく、「不思議な助言者、力ある神、平和の君」であるキリストです。「目に見える望みは望みではありません」。</li><li>第三のうめきは聖霊のうめきです（26節）。聖霊は弱い私たちを助け、どう祈ればよいか分からないとき「言いようもないうめきをもって」とりなしてくださいます。外では嵐が続いていても、内では御霊が私たちを支えてくださいます。</li><li>ですから、神を愛する者たちには「すべてのことがともに働いて益となる」のです（28節）。痛みさえも、私たちをイエスへの渇望へと導きます。</li><li>最後の招きは、教会のうめきを御霊のうめきと合わせ、困難な人々、変わりそうにない親族、そして苦しむ世界のためにとりなすことです。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener">YouTubeで観る · 30分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/eFFIPeCIXGM/hqdefault.jpg" alt="動画：神の文化" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">マタイの福音書 5章21-26節 · MAC豊田（Match Jesus） · 2014年3月23日</div>
+      <h3>神の文化</h3>
+      <p>福音は神のカウンターカルチャー、世とは違う神の考え方です。山上の説教でイエスは、兄弟への怒りや侮辱は殺人と同じ重さをもち、和解は捧げ物よりも先だと教えられます。</p>
+      <ul><li>山上の説教の祝福の教えは、世の基準からすると奇妙に聞こえます。それが御国の文化です。マタイ5章21-26節では、「ばか者」「愚か者」という言葉が人を殺すことと同じように裁かれます。問題は心から始まるからです。</li><li>祭壇に捧げ物を持って行く前に、まず兄弟と和解しなさい。恨みを抱いたままの礼拝は受け入れられません。</li><li>マタイ18章32-35節では、赦されたのに赦さない僕が獄吏に引き渡されます。赦さない人は囚われたままになり、恨みは体と魂を病ませることがあります。</li><li>赦しの証し：八歳の息子を誘拐して殺した人々を、刑務所で赦した実業家。そして、息子を殺した男の妻を訪ね、その子どもたちを助けると申し出た未亡人の母親。</li><li>侮辱を受けたとき、反応は三つあります。攻撃、苦々しさ、そして赦しです。赦しは感情ではなく決断であり務めです。その模範は十字架のイエスです。「父よ、彼らをお赦しください」。</li><li>メッセージは、苦々しさからの解放を求める祈りと、和解の使者として解放者の軍勢に加わるようにとの招きで結ばれます。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener">YouTubeで観る · 40分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/yZgPvgnNeEA/hqdefault.jpg" alt="動画：血による救い" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ヘブル人への手紙 9章22節 · 復活祭総合礼拝 · 豊田 · 2015年4月5日</div>
+      <h3>血による救い</h3>
+      <p>豊田での復活祭総合礼拝のメッセージ。ヘブル人への手紙9章22節から、日本語とポルトガル語のバイリンガルでお届けします。</p>
+      
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener">YouTubeで観る · 60分 →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/h6wrNJeiXO4/hqdefault.jpg" alt="動画：前の雨と後の雨" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">ヤコブの手紙 5章7-8節 · MAC豊田（Match Jesus） · 2014年6月8日</div>
+      <h3>前の雨と後の雨</h3>
+      <p>三つの言語で行われた礼拝で、牧師は前の雨と後の雨を待つ農夫の忍耐、そしてイエスの再臨の前に神が教会に注ごうとしておられるものについて語ります。</p>
+      <ul><li>ヤコブはイエスの血で贖われた兄弟たちに書き送り、「忍耐」という言葉を繰り返します。地の貴重な実りを待つ農夫のように、信仰を失わずに待つことです。</li><li>農業には信仰が要ります。霜や害虫や痩せた土地が収穫を妨げることがあり、最も厳しいのは日照りです。申命記11章13-14節で、神は聞き従う者に時にかなった雨を約束されます。</li><li>前の雨は種まきの前に降り、土を柔らかくして種をまけるようにします。古い賛美歌「恵みの雨」が祈ったように、主のために働く力を与える雨です。</li><li>魂が渇く時があります。人生は循環でできています。種をまく時、芽が出るのを待つ時、刈り入れの時。多くの人が、忍耐できないために祝福を逃します。</li><li>後の雨は刈り入れの前に降ります。ホセア6章3節とヨエル2章23-29節では、すべての人に霊が注がれること、終わりの日に教会に与えられる大きな祝福です。</li><li>終わりの日の二つの姿：冷え込み信仰から離れていく制度的な教会と、主の雨に頼って待ち望む教会です。礼拝は、教会と若者と子どもたちに豊かな雨が降るようにとの祈りで締めくくられます。</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener">YouTubeで観る · 34分 →</a></div>
+    </article>
+  </div>
+  <p class="sermon-note">各動画の音声を書き起こしたものをもとに、要約を作成しました。</p>
+</section>
+
 <section id="contato" class="contato">
   <div class="section-head">
-    <div class="eyebrow">Contato</div>
-    <h2>Fale com Pr. Cid e Pra. Vanuza</h2>
+    <div class="eyebrow">お問い合わせ</div>
+    <h2>シド牧師とヴァヌーザ牧師夫人へのお問い合わせ</h2>
   </div>
   <div class="contato-grid contato-grid-3">
     <div class="igreja-card">
-      <h3>MAC Toyota <span class="card-alt">· também MatchJesus</span></h3>
+      <h3>MAC Toyota <span class="card-alt">· MatchJesusとも</span></h3>
       <p>〒471-0017 愛知県豊田市寺部町5丁目30-2</p>
       <p><a href="tel:+81565871341">(0565) 87-1341</a></p>
       <p><a href="https://www.facebook.com/share/1cnXTy7Gug/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
@@ -1107,19 +1236,19 @@
       <p><a href="https://www.facebook.com/share/19NNChY7o8/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
     </div>
     <div class="igreja-card">
-      <h3>MAC Toyota Hispana <span class="card-alt">· en español</span></h3>
+      <h3>MAC Toyota Hispana <span class="card-alt">· スペイン語</span></h3>
       <p><a href="https://www.facebook.com/share/1AwSet83dj/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
     </div>
   </div>
   <div class="social-row">
     <a href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">YouTube</a>
-    <a href="mailto:cidcarneiro@mac.com">E-mail</a>
+    <a href="mailto:cidcarneiro@mac.com">メール</a>
   </div>
 </section>
 
 <footer>
   <span>© 2026 Cid Carneiro · MAC Toyota</span>
-  <span>Toyota-shi, Aichi · Japão</span>
+  <span>愛知県豊田市 · 日本</span>
 </footer>
 
 <script>

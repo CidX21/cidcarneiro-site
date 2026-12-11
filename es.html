@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pastor Cid Carneiro — Pastor, Autor y Cantante</title>
 <meta name="description" content="Pastor, compositor y autor en Toyota, Japón. Ministerio trilingüe (portugués, español y japonés): música, libros e historia de MAC Toyota.">
-<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/">
+<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/">
+<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/pt.html">
 <link rel="alternate" hreflang="en" href="https://cidcarneiro.site/en.html">
 <link rel="alternate" hreflang="es" href="https://cidcarneiro.site/es.html">
-<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/ja.html">
 <link rel="alternate" hreflang="x-default" href="https://cidcarneiro.site/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -743,19 +743,41 @@
   @media(max-width:780px){ .album-wall{ grid-template-columns:repeat(3,1fr); } }
   @media(max-width:480px){ .album-wall{ grid-template-columns:repeat(2,1fr); } }
 
+  .hero{ max-width:none; margin:0; background:#0a0807; }
   .hero-photo{ background:#0a0807 !important; z-index:0; display:block; }
   .hero-portrait{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
   .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,8,7,.35) 0%, rgba(10,8,7,.1) 30%, rgba(10,8,7,.72) 62%, rgba(10,8,7,.96) 100%); pointer-events:none; }
   @media (min-width:900px){
-    .hero-portrait{ left:auto; right:0; width:58%; object-fit:cover; object-position:50% 20%; }
-    .hero-photo::after{ background:linear-gradient(90deg, #0a0807 0%, #0a0807 36%, rgba(10,8,7,.55) 52%, rgba(10,8,7,0) 72%), linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 70%, rgba(10,8,7,.9) 100%); }
+    .hero-portrait{ left:0; right:0; width:100%; object-fit:cover; object-position:78% 30%; }
+    .hero-photo::after{ background:linear-gradient(90deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.25) 40%, rgba(10,8,7,0) 62%), linear-gradient(180deg, rgba(10,8,7,.5) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 72%, rgba(10,8,7,.85) 100%); }
   }
 
   @media (max-width:899px){
-    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; object-position:50% 8%; }
-    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 38%, rgba(10,8,7,.85) 58%, #0a0807 72%); }
-    .hero-content{ padding-top:min(86vw, 520px); }
+    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:50% 0%; -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 45%, rgba(10,8,7,.85) 70%, #0a0807 82%); }
+    .hero-content{ padding-top:min(110vw, 660px); }
   }
+
+  /* ---------- Pregações ---------- */
+  .pregacoes{ background:var(--bg); }
+  .sermons{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:stretch; }
+  @media (max-width:860px){ .sermons{ grid-template-columns:1fr; } }
+  .sermon{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem 1.4rem 1.8rem; display:flex; flex-direction:column; gap:.9rem; box-shadow:0 20px 40px -26px rgba(0,0,0,.5); }
+  .sermon-thumb{ position:relative; display:block; border-radius:calc(var(--radius) - 4px); overflow:hidden; background:#16100d; aspect-ratio:16/9; }
+  .sermon-thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+  .sermon-thumb:hover img{ transform:scale(1.04); }
+  .sermon-thumb .play{ position:absolute; inset:0; margin:auto; width:3.6rem; height:3.6rem; border-radius:50%; background:rgba(10,8,7,.7); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.2rem; padding-left:.2rem; border:1px solid rgba(255,255,255,.5); }
+  .sermon-meta{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; line-height:1.5; }
+  .sermon h3{ margin:0; font-size:clamp(1.5rem,3vw,1.9rem); }
+  .sermon p{ margin:0; }
+  .sermon ul, .sermon ol{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.55rem; }
+  .sermon li::marker{ color:var(--accent); font-weight:700; }
+  .sermon .stream-links{ margin-top:auto; padding-top:.6rem; }
+  .sermon-note{ margin-top:1.6rem; font-size:.82rem; color:var(--text-faint); }
+  .album-embed{ margin-top:2.4rem; }
+  .album-embed h3{ margin:0 0 .3rem; }
+  .album-embed .album-sub{ margin:0 0 1rem; font-size:.9rem; color:var(--text-faint); }
+  .album-embed iframe{ width:100%; border:0; border-radius:12px; }
 
   .lang-switch{ display:flex; gap:.15rem; align-items:center; margin-left:.6rem; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.04em; }
   .lang-switch a{ padding:.28rem .5rem; border-radius:999px; color:#f1ece0; opacity:.7; text-decoration:none; border:1px solid transparent; }
@@ -788,9 +810,10 @@
     <a href="#missao">Misión</a>
     <a href="#vanuza">Pra. Vanuza</a>
     <a href="#galeria">Galería</a>
+    <a href="#pregacoes">Prédicas</a>
     <a href="#contato">Contacto</a>
   </nav>
-  <span class="lang-switch"><a href="index.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es" class="on" aria-current="true">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
+  <span class="lang-switch"><a href="index.html" hreflang="ja">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es" class="on" aria-current="true">ES</a></span>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -804,13 +827,14 @@
   <a href="#missao">Misión</a>
   <a href="#vanuza">Pra. Vanuza</a>
   <a href="#galeria">Galería</a>
+  <a href="#pregacoes">Prédicas</a>
   <a href="#contato">Contacto</a>
-  <span class="lang-switch-m"><a href="index.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es" class="on" aria-current="true">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
+  <span class="lang-switch-m"><a href="index.html" hreflang="ja">日本語</a> <a href="pt.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es" class="on" aria-current="true">ES</a></span>
 </nav>
 
 <section class="hero">
   <div class="hero-photo">
-    <img class="hero-portrait" src="img/hero-portrait.jpg" alt="Retrato del Pr. Cid Carneiro" fetchpriority="high">
+    <picture><source media="(min-width:900px)" srcset="img/hero-wide.jpg"><img class="hero-portrait" src="img/hero-portrait.jpg" alt="Retrato del Pr. Cid Carneiro" fetchpriority="high"></picture>
   </div>
   <div class="hero-kanji">祈</div>
   <div class="hero-content">
@@ -997,6 +1021,12 @@
       <a class="outline" href="https://youtube.com/@cid347" target="_blank" rel="noopener">Canal · Pastor Cid &amp; Levi Luz →</a>
     </div>
 
+    <div class="album-embed">
+      <h3>Nuevo álbum</h3>
+      <p class="album-sub">¿Adónde me iré? · 10 pistas · octubre de 2026</p>
+      <iframe title="Álbum ¿Adónde me iré? no Spotify" src="https://open.spotify.com/embed/album/1GueH2iTmTjAdqSnc3jYDo?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
     <div class="yt-embed">
       <h3>Últimos lanzamientos</h3>
       <div class="release"><span class="release-name">¿Adónde me iré? (en español)</span><span class="release-year">2026</span></div>
@@ -1088,6 +1118,105 @@
       <source src="didaskalos-anuncio.mp4" type="video/mp4">
     </video>
   </div>
+</section>
+
+<section id="pregacoes" class="pregacoes">
+  <div class="section-head">
+    <div class="eyebrow">Prédicas</div>
+    <h2>Para leer y para ver</h2>
+    <p>Mensajes del Pr. Cid, resumidos para quien prefiere leer, con el enlace al video para quien prefiere ver.</p>
+  </div>
+  <div class="sermons">
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/6O9WDF-Twvg/hqdefault.jpg" alt="Video: Vaso de Honra" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">2 Timoteo 2.20-21 · MAC Toyota (Match Jesus) · 24 de mayo de 2015</div>
+      <h3>Vaso de Honra</h3>
+      <p>En una casa grande hay vasos de oro, de plata, de madera y de barro. Lo que hace de alguien un vaso de honra no es el material del que está hecho, sino lo que lleva dentro, su santificación y su disposición a ser usado por su Dueño.</p>
+      <ul><li>El alfarero selecciona, amasa, modela y lleva al fuego. Las dificultades de la vida forman parte de ese proceso y dan firmeza al vaso.</li><li>El revestimiento da durabilidad. Quien no está revestido de fe se rompe al primer golpe.</li><li>Somos vasos de barro con un tesoro dentro (2 Corintios 4.7): la excelencia del poder es de Dios, no nuestra. Pablo, perseguidor de la Iglesia, fue llamado "vaso escogido".</li><li>El vaso de honra es santificado, separado para su Dueño, útil y preparado para toda buena obra. Solo el Dueño conoce el valor del vaso: no dejes que el mundo te ponga una etiqueta.</li><li>Estamos en el mundo para influir, no para ser influidos.</li><li>Los manuscritos más antiguos de la Biblia se conservaron en vasijas de barro. Dios quiere que conservemos el Evangelio, pero también que lo distribuyamos.</li><li>La invitación final: dejar que Dios purifique el corazón y lo revista de su gloria.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=6O9WDF-Twvg" target="_blank" rel="noopener">Ver en YouTube · 41 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9-PoDqp_1XQ/hqdefault.jpg" alt="Video: La fe que se ve" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Hebreos 11.1 · MAC Toyota (Match Jesus) · 10 de enero de 2016</div>
+      <h3>La fe que se ve</h3>
+      <p>Hebreos 11.1 define la fe como la certeza de lo que se espera y la convicción de lo que no se ve. Si la fe ve lo invisible, también necesita ser vista: en las palabras y en las obras de quien cree.</p>
+      <ul><li>La fe funciona como unos lentes: cada uno debe usar los suyos, no sirven los del vecino. Y como un telescopio, ve lo que los ojos no alcanzan.</li><li>En Mateo 8, Jesús se admira de la fe del centurión, que reconoce su autoridad y pide solo una palabra. Los discípulos, aun habiendo visto milagros, son llamados "hombres de poca fe". Jesús sufre cuando no encuentra fe (Mateo 17).</li><li>La fe se ve en las palabras: "Creí, por eso hablé". Un hombre sin hogar llamó pidiendo solo una oración y, al día siguiente, fue acogido y recibió casa, comida y trabajo.</li><li>La fe se ve en las obras (Santiago 2.14-18). Somos salvos por gracia, no por obras, pero una vida transformada se muestra. Hay creyentes que dicen tener fe y actúan como ateos.</li><li>Hacer el bien no es para sentirnos bien, sino para que el otro se sienta mejor.</li><li>La fe puede crecer. La mujer que clamó, se humilló, argumentó e insistió oyó: "Grande es tu fe". El autobús de las bendiciones pasa, pero hay que subir. Por eso pide: "Aumenta nuestra fe".</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/9-PoDqp_1XQ" target="_blank" rel="noopener">Ver en YouTube · 36 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/7pgAN0YSvqE/hqdefault.jpg" alt="Video: Pérdidas y ganancias" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Marcos 5.14-20 · MAC Toyota (Match Jesus) · 7 de febrero de 2016</div>
+      <h3>Pérdidas y ganancias</h3>
+      <p>Todos llevamos la cuenta de lo que ganamos y lo que perdemos. A través del endemoniado de Marcos 5, el Pr. Cid pregunta: ¿qué ha sido Jesús en tu historia, pérdida o ganancia?</p>
+      <ul><li>El hombre de Marcos 5 solo tenía pérdidas: dominado por una "legión", vivía entre los sepulcros, atado con cadenas. Jesús bajó de la barca para encontrarlo, y la Legión tuvo que someterse a su orden.</li><li>La opresión existe en cualquier país y solo el poder de Jesús libera. Ningún poder, en el cielo o en la tierra, está por encima de él.</li><li>Los dueños de los cerdos hicieron cuentas: vieron la pérdida, no al hombre restaurado, y pidieron a Jesús que se fuera.</li><li>Seguir a Jesús puede costar algo (Mateo 16.25; Filipenses 3.7-8), pero nada se compara con ganar a Cristo. Una vida vale más que el mundo entero, y el Cordero de Dios fue sacrificado por nosotros.</li><li>Jesús mandó al hombre volver a casa y contar lo que el Señor había hecho. Él lo anunció por toda la Decápolis, y su historia se sigue contando 2000 años después.</li><li>Dos desafíos finales: dejar que Jesús gobierne el hogar, las finanzas, las emociones y la vida personal; y contar a otros lo que él hizo, como en las Casas de Paz.</li></ul>
+      <div class="stream-links"><a href="https://youtu.be/7pgAN0YSvqE" target="_blank" rel="noopener">Ver en YouTube · 37 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/sqIgglnhqQA/hqdefault.jpg" alt="Video: Siete marcas de un genuino avivamiento" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Habacuc 3.2 · 23.º aniversario de la Misión Apoyo Toyohashi · 2016</div>
+      <h3>Siete marcas de un genuino avivamiento</h3>
+      <p>Quien está acostumbrado al dinero verdadero reconoce un billete falso de 10 mil yenes solo con tocarlo. Con base en Habacuc 3.2, el Pr. Cid señala siete marcas que muestran si Dios está realmente presente en una iglesia.</p>
+      <ol><li><strong>Oración.</strong> Oír a Dios. El culto comienza media hora antes, con oración y adoración. Orar es también recibir la carga del corazón de Dios.</li><li><strong>Valorar la Palabra.</strong> Oír y practicar: el justo por su fe vivirá (Habacuc 2.4). A veces oramos por la boca de alguien, cuando lo que necesita es que se le abran los oídos.</li><li><strong>Temor de Dios.</strong> Reverencia no es silencio ni estilo musical: es reconocer la santidad de Dios. Donde se tolera el pecado puede haber luces y sonido, pero el billete es falso.</li><li><strong>La acción de Dios.</strong> "Aviva, Señor, tu obra": el avivamiento no nace de métodos ni de instituciones. Dios tiene compromiso con las personas.</li><li><strong>Alabanza espontánea y verdadera.</strong> La alabanza no tiene que ser nueva, tiene que ser sincera.</li><li><strong>Difusión ferviente.</strong> La tierra se llenará del conocimiento de la gloria del Señor (Habacuc 2.14): lo que Dios hace en la iglesia debe oírse en toda la ciudad.</li><li><strong>Misericordia y gratitud.</strong> "Con todo, yo me alegraré en el Señor" (Habacuc 3.18). Todo es fruto de la misericordia de Dios, y la obra es suya, no del pastor.</li></ol>
+      <div class="stream-links"><a href="https://youtu.be/sqIgglnhqQA" target="_blank" rel="noopener">Ver en YouTube · 56 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/DymeSXyE8Zk/hqdefault.jpg" alt="Video: Dones espirituales" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">1 Tesalonicenses 4.13-18 · MAC Toyota (Match Jesus) · 28 de julio de 2013</div>
+      <h3>Dones espirituales</h3>
+      <p>Pablo dice dos veces "no quiero que ignoréis": sobre los dones espirituales y sobre los que ya duermen en Cristo. El mensaje se detiene en lo segundo, la esperanza de la resurrección y del regreso de Jesús.</p>
+      <ul><li>Quien muere en Cristo "duerme": no queda inconsciente, descansa. Jesús dijo al ladrón en la cruz: "Hoy estarás conmigo en el paraíso". Moisés aparece conversando con Jesús, y estar con Cristo es "muchísimo mejor".</li><li>La esperanza es cuestión de fe: si creemos que Jesús murió y resucitó, Dios traerá también con él a los que duermen. Otros resucitaron y volvieron a morir; solo Jesús resucitó para vivir para siempre.</li><li>El orden de los acontecimientos: el Señor descenderá con voz de mando, voz de arcángel y trompeta de Dios; los muertos en Cristo resucitan primero y después los vivos son arrebatados y transformados "en un abrir y cerrar de ojos".</li><li>La Biblia, y no los relatos de experiencias, es la base de esta certeza. Con ella, la muerte deja de ser desesperación y es solo una puerta para estar para siempre con el Señor.</li><li>"Consolaos unos a otros": casi todo por lo que discutimos es pasajero. El pastor recuerda el velorio de un pastor japonés en Nagano, con sus libros y su máquina de escribir, y pregunta qué importa realmente en la vida.</li><li>La invitación final: vivir con piedad y con los ojos en el cielo, esperando el regreso de Jesús, un tema que hoy pocos pastores predican.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=DymeSXyE8Zk" target="_blank" rel="noopener">Ver en YouTube · 47 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-wwMGEq3Q1A/hqdefault.jpg" alt="Video: Una causa por la cual luchar" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Juan 20.19-30 · MAC Toyota (Match Jesus) · 1 de septiembre de 2013</div>
+      <h3>Una causa por la cual luchar</h3>
+      <p>Hay quien dedica su vida a los animales, a las ballenas, a los niños de la calle. El Pr. Cid pregunta cuál es tu causa y la busca en la historia de Tomás, el discípulo que pasó del escepticismo al "Señor mío y Dios mío".</p>
+      <ul><li>Tomás, el "gemelo" (dídimo), es recordado como el discípulo incrédulo, pero hay algo de él en cada uno. Era un escéptico, alguien que busca la verdad y no descansa sin respuesta, y Jesús lo llamó igualmente.</li><li>En Juan 11.16 es el pesimista leal: "Vamos también nosotros, para que muramos con él". Ni su negativismo lo aparta del Maestro.</li><li>En Juan 14.5 es el dudoso: "No sabemos adónde vas; ¿cómo podemos saber el camino?" Jesús responde con paciencia: "Yo soy el camino, la verdad y la vida".</li><li>En la noche de la resurrección no estaba con los diez. El duelo del pesimista es mayor, porque vio sus sueños clavados en la cruz. "Si no veo las marcas de los clavos, no creeré."</li><li>Ocho días después, con las puertas cerradas, Jesús viene: "Paz a vosotros". Invita a Tomás a tocar sus manos y su costado, y él se arrodilla: "¡Señor mío y Dios mío!" "Bienaventurados los que no vieron y creyeron."</li><li>No seguimos a Jesús por un pastor ni por una linda historia, sino por un encuentro real con él. La tradición cuenta que Tomás llevó el Evangelio a la India y dio su vida por esta causa. El llamado es a una decisión personal de rendirse a Jesús.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=-wwMGEq3Q1A" target="_blank" rel="noopener">Ver en YouTube · 37 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/deRKm6koXkg/hqdefault.jpg" alt="Video: Nos gloriamos" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Romanos 5.1-11 · MAC Toyota (Match Jesus) · 19 de enero de 2014</div>
+      <h3>Nos gloriamos</h3>
+      <p>Las personas se glorían en lo que son, en lo que tienen y en lo que hacen. Romanos 5 muestra tres cosas en las que Dios permite que nos gloriemos: la esperanza de la gloria, las tribulaciones y el propio Dios que nos reconcilió.</p>
+      <ul><li>La gloria humana es vana. Quien se enorgullece de su ropa nueva puede verla salpicada por un carro bajo la lluvia. "Para que nadie se jacte delante de Dios" (Jeremías 9.23; 1 Corintios 1.26-29).</li><li>Para gloriarnos hay que recordar de dónde venimos: éramos débiles, impíos y enemigos de Dios. Fuimos justificados por la fe y reconciliados, y Dios prueba su amor en que Cristo murió por nosotros siendo aún pecadores.</li><li>Primero, nos gloriamos en la esperanza de la gloria de Dios, no en la casa donde vivimos ni en la fuerza o la sabiduría que tenemos. La esperanza es ver el rostro de nuestro Rey.</li><li>Segundo, nos gloriamos en las tribulaciones, la "línea de producción" del Espíritu Santo: la tribulación produce paciencia, la paciencia produce experiencia y la experiencia produce esperanza. "No salgas de la línea" cuando duela. Quien prueba la bondad de Dios, como las manzanas dulces que un vendedor japonés llevó a la casa del pastor, quiere más.</li><li>Al final de la línea, el Espíritu da un "baño de amor": el amor de Dios es derramado en nuestros corazones (Romanos 5.5). El pastor recuerda a un misionero que solo vio fruto al pedir el bautismo en el Espíritu Santo.</li><li>Tercero, nos gloriamos en Dios, por quien recibimos la reconciliación. Dos hermanos pelearon y uno pidió una cerca al carpintero, que construyó un puente. La reconciliación es una obra continua de construir puentes.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=deRKm6koXkg" target="_blank" rel="noopener">Ver en YouTube · 35 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Sb_FMQk8Oww/hqdefault.jpg" alt="Video: Gemidos del silencio" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Romanos 8.18-28 · MAC Toyota (Match Jesus) · 16 de febrero de 2014</div>
+      <h3>Gemidos del silencio</h3>
+      <p>El gemido expresa un dolor prolongado. Romanos 8 muestra tres gemidos que se completan como una sinfonía de lamento y esperanza: el de la creación, el de los hijos de Dios y el del Espíritu Santo.</p>
+      <ul><li>El primer gemido es el de la creación (v. 22), sujeta a corrupción por causa del pecado. El pastor contrasta un leopardo que protege a una cría de babuino con asaltantes que roban a bomberos y a una ambulancia en el incendio de una favela. Un día el Mesías reinará y el lobo morará con el cordero (Isaías 11).</li><li>El segundo es el gemido de los hijos de Dios (v. 23), que tienen las primicias del Espíritu y anhelan la redención del cuerpo. Dios tiene poder para sanar, pero su voluntad es soberana, y hay santos que gimen en el lecho sin recibir sanidad.</li><li>Quien tiene las primicias del Espíritu no se conforma con el mundo. Nuestra esperanza no es que el mundo mejore, sino Cristo, el Admirable Consejero, Dios fuerte, Príncipe de Paz. "La esperanza que se ve no es esperanza."</li><li>El tercero es el gemido del Espíritu Santo (v. 26), que nos ayuda en la debilidad e intercede "con gemidos indecibles" cuando no sabemos cómo orar. Afuera puede seguir la tormenta, pero dentro de nosotros el Espíritu nos sostiene.</li><li>Por eso "todas las cosas cooperan para bien" de los que aman a Dios (v. 28): incluso el dolor nos hace anhelar más a Jesús.</li><li>La invitación final es unir el gemido de la iglesia al del Espíritu, e interceder por las personas difíciles, por los parientes que parecen no cambiar y por el mundo que sufre.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=Sb_FMQk8Oww" target="_blank" rel="noopener">Ver en YouTube · 30 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/eFFIPeCIXGM/hqdefault.jpg" alt="Video: La cultura de Dios" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Mateo 5.21-26 · MAC Toyota (Match Jesus) · 23 de marzo de 2014</div>
+      <h3>La cultura de Dios</h3>
+      <p>El evangelio es la contracultura de Dios, la manera de pensar de Dios, distinta de la del mundo. En el Sermón del Monte, Jesús enseña que la ira y el desprecio al hermano pesan como un homicidio, y que la reconciliación va antes de la ofrenda.</p>
+      <ul><li>Las bienaventuranzas suenan extrañas según el criterio del mundo; es la cultura del Reino. En Mateo 5.21-26, "raca" y "necio" se juzgan como el acto de matar, porque el problema nace en el corazón.</li><li>Antes de llevar la ofrenda al altar, ve primero a reconciliarte con tu hermano. No hay adoración aceptada con rencor guardado.</li><li>En Mateo 18.32-35, el siervo perdonado que no perdona es entregado a los verdugos. Quien no perdona queda preso, y el resentimiento puede enfermar el cuerpo y el alma.</li><li>Testimonios de perdón: un empresario que perdonó, en la cárcel, a quienes secuestraron y mataron a su hijo de ocho años, y una madre viuda que visitó a la esposa del asesino de su hijo y se ofreció a ayudar a sus hijos.</li><li>Ante la ofensa hay tres respuestas: agresión, amargura o perdón. Perdonar es una decisión y un deber, no un sentimiento, y el ejemplo es Jesús en la cruz: "Padre, perdónalos".</li><li>El mensaje termina con una oración por liberación de la amargura y con el llamado a formar parte de un ejército de libertadores, ministros de la reconciliación.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=eFFIPeCIXGM" target="_blank" rel="noopener">Ver en YouTube · 40 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/yZgPvgnNeEA/hqdefault.jpg" alt="Video: Salvación por la sangre" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Hebreos 9.22 · Culto general de Pascua · Toyota · 5 de abril de 2015</div>
+      <h3>Salvación por la sangre</h3>
+      <p>Mensaje del culto general de Pascua en Toyota, a partir de Hebreos 9.22, en versión bilingüe (japonés y portugués).</p>
+      
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=yZgPvgnNeEA" target="_blank" rel="noopener">Ver en YouTube · 60 min →</a></div>
+    </article>
+    <article class="sermon">
+      <a class="sermon-thumb" href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/h6wrNJeiXO4/hqdefault.jpg" alt="Video: La lluvia temprana y la tardía" loading="lazy"><span class="play" aria-hidden="true">&#9654;</span></a>
+      <div class="sermon-meta">Santiago 5.7-8 · MAC Toyota (Match Jesus) · 8 de junio de 2014</div>
+      <h3>La lluvia temprana y la tardía</h3>
+      <p>En un culto en tres idiomas, el pastor habla de la paciencia del labrador que espera las primeras y las últimas lluvias, y de lo que Dios quiere derramar sobre la iglesia antes del regreso de Jesús.</p>
+      <ul><li>Santiago escribe a hermanos comprados con la sangre de Jesús y repite la palabra "paciencia": esperar sin perder la fe, como el labrador que aguarda el precioso fruto de la tierra.</li><li>La labranza exige fe: heladas, plagas y suelo infértil pueden frustrar la cosecha, y lo más difícil es la sequía. En Deuteronomio 11.13-14, Dios promete la lluvia a su tiempo a quien lo oye y obedece.</li><li>La lluvia temprana viene antes de la siembra, ablanda la tierra y permite plantar. Es la lluvia que nos capacita para trabajar para el Señor, como pedía el viejo himno "Lluvias de bendición".</li><li>Hay tiempos en que el alma está seca. La vida está hecha de ciclos: tiempo de plantar, de esperar que el fruto brote y de cosechar. Muchos pierden la bendición por impaciencia.</li><li>La lluvia tardía cae antes de la cosecha. En Oseas 6.3 y Joel 2.23-29, es el derramamiento del Espíritu sobre toda carne, la gran bendición para la iglesia en los últimos días.</li><li>Dos cuadros de los últimos días: la iglesia institucional que se enfría y se desvía de la fe, y la iglesia que espera y depende de la lluvia del Señor. El culto termina en oración pidiendo lluvia abundante sobre la iglesia, los jóvenes y los niños.</li></ul>
+      <div class="stream-links"><a href="https://www.youtube.com/watch?v=h6wrNJeiXO4" target="_blank" rel="noopener">Ver en YouTube · 34 min →</a></div>
+    </article>
+  </div>
+  <p class="sermon-note">Resúmenes elaborados a partir de la transcripción del audio de cada video.</p>
 </section>
 
 <section id="contato" class="contato">
