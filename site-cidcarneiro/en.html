@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastor Cid Carneiro — Pastor, Author and Singer</title>
+<meta name="description" content="Pastor, songwriter and author in Toyota, Japan. Trilingual ministry (Portuguese, Spanish, Japanese): music, books and the story of MAC Toyota.">
+<link rel="alternate" hreflang="pt-BR" href="https://cidcarneiro.site/">
+<link rel="alternate" hreflang="en" href="https://cidcarneiro.site/en.html">
+<link rel="alternate" hreflang="es" href="https://cidcarneiro.site/es.html">
+<link rel="alternate" hreflang="ja" href="https://cidcarneiro.site/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://cidcarneiro.site/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eee4cf;
+    --bg-soft:#f8f2e4;
+    --surface:#f4ecd8;
+    --surface-2:#ece0c8;
+    --text:#1c1712;
+    --text-dim:rgba(28,23,18,0.68);
+    --text-faint:rgba(28,23,18,0.46);
+    --line:rgba(28,23,18,0.14);
+    --accent:#b34430;
+    --accent-soft:rgba(179,68,48,0.12);
+    --accent-2:#1f3d52;
+    --accent-2-soft:rgba(31,61,82,0.10);
+    --gold:#ab8a4d;
+    --radius:20px;
+    --radius-sm:12px;
+    --max:1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope', sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--accent); color:#1a0f0a;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    background:var(--accent-soft);
+    border:1px solid rgba(255,122,77,0.28);
+    padding:0.4rem 0.85rem 0.4rem 0.7rem;
+    border-radius:999px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:0.4rem;
+    height:0.4rem;
+    border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .chamado .eyebrow, .musica .eyebrow, .mobile-nav .eyebrow{
+    color:var(--accent-2);
+    background:var(--accent-2-soft);
+    border-color:rgba(110,231,201,0.3);
+  }
+  .chamado .eyebrow::before, .musica .eyebrow::before, .mobile-nav .eyebrow::before{
+    background:var(--accent-2);
+  }
+  .hero-content .eyebrow{
+    color:var(--gold);
+    background:rgba(227,181,103,0.12);
+    border-color:rgba(227,181,103,0.32);
+  }
+  .hero-content .eyebrow::before{ background:var(--gold); }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--text);
+    letter-spacing:-0.01em;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Thread signature element ---------- */
+  #thread{
+    position:fixed;
+    top:0; left:1.6rem;
+    width:2px;
+    height:100vh;
+    z-index:5;
+    pointer-events:none;
+  }
+  #thread .track{
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 14px);
+  }
+  #thread .fill{
+    position:absolute; top:0; left:0; width:100%;
+    height:0%;
+    background:linear-gradient(to bottom, var(--accent), var(--accent-2));
+    transition:height 80ms linear;
+  }
+  #thread .bead{
+    position:absolute; left:50%;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg), 0 0 14px rgba(255,122,77,0.7);
+    transform:translate(-50%, -50%);
+    top:0%;
+    transition:top 80ms linear;
+  }
+  @media (max-width: 900px){
+    #thread{display:none;}
+  }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:fixed; top:1.1rem; left:1.1rem; right:1.1rem;
+    z-index:20;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.75rem 0.6rem 0.75rem 1.3rem;
+    background:rgba(33,21,16,0.66);
+    border:1px solid var(--line);
+    border-radius:999px;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    max-width:calc(var(--max) + 2.2rem);
+    margin:0 auto;
+  }
+  @media (min-width:900px){
+    header.site{ left:50%; right:auto; transform:translateX(-50%); width:calc(100% - 2.2rem); }
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+    color:#f4f2ec;
+  }
+  nav.site-nav{
+    display:flex; gap:0.3rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  nav.site-nav a{
+    text-decoration:none;
+    color:rgba(244,242,236,0.72);
+    padding:0.5rem 0.85rem;
+    border-radius:999px;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  nav.site-nav a:hover{ color:#f4f2ec; background:rgba(244,242,236,0.12); }
+  @media (max-width:900px){ nav.site-nav{display:none;} }
+
+  /* ---------- Mobile menu ---------- */
+  .menu-btn{
+    display:none;
+    width:2.5rem; height:2.5rem;
+    background:rgba(244,242,236,0.1);
+    border:1px solid rgba(244,242,236,0.3);
+    border-radius:50%;
+    padding:0; cursor:pointer;
+    align-items:center; justify-content:center;
+    flex-direction:column; gap:5px;
+  }
+  .menu-btn span{
+    display:block; width:1.05rem; height:1.5px;
+    background:#f4f2ec;
+    border-radius:2px;
+    transition:transform 0.25s ease, opacity 0.25s ease;
+  }
+  @media (max-width:900px){ .menu-btn{ display:flex; } }
+  body.menu-open .menu-btn span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2){ opacity:0; }
+  body.menu-open .menu-btn span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  body.menu-open{ overflow:hidden; }
+  .mobile-nav{
+    position:fixed; inset:0; z-index:15;
+    background:radial-gradient(circle at 85% 15%, rgba(255,122,77,0.14), transparent 55%), #211510;
+    display:flex; flex-direction:column; justify-content:center;
+    gap:1.5rem;
+    padding:2rem clamp(1.4rem, 8vw, 3rem);
+    opacity:0; visibility:hidden;
+    transform:translateY(-12px);
+    transition:opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  body.menu-open .mobile-nav{
+    opacity:1; visibility:visible; transform:translateY(0);
+  }
+  .mobile-nav a{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 8vw, 2.2rem);
+    color:#f4f2ec;
+    text-decoration:none;
+    border-bottom:1px solid rgba(244,242,236,0.15);
+    padding-bottom:0.9rem;
+    transition:color 0.2s ease;
+  }
+  .mobile-nav a:hover{ color:#ff8a5c; }
+  .mobile-nav .eyebrow{ margin-bottom:0.5rem; align-self:flex-start; color:#6ee7c9; background:rgba(110,231,201,0.14); border-color:rgba(110,231,201,0.32); }
+  .mobile-nav .eyebrow::before{ background:#6ee7c9; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex; align-items:flex-end;
+    background:var(--bg);
+    overflow:hidden;
+    padding:0 clamp(1.2rem, 5vw, 4rem) 0;
+  }
+  .hero-kanji{
+    position:absolute;
+    top:-6vw; right:-2vw;
+    font-family:'Fraunces', serif;
+    font-size:min(46vw, 620px);
+    color:rgba(255,122,77,0.06);
+    line-height:1;
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-photo{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      linear-gradient(180deg, rgba(33,21,16,0.15) 0%, rgba(33,21,16,0.48) 32%, rgba(33,21,16,0.86) 60%, rgba(33,21,16,0.98) 100%);
+  }
+  .photo-slot{
+    border:1px dashed var(--line);
+    color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0.5rem;
+    background:var(--surface);
+    border-radius:var(--radius);
+  }
+  .hero .photo-slot{
+    position:absolute; inset:0;
+    z-index:-1;
+    border-radius:0;
+  }
+  .photo-slot svg{ width:28px; height:28px; opacity:0.7; }
+
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%; max-width:var(--max);
+    margin:0 auto;
+    padding-top:7rem;
+    padding-bottom:clamp(2.4rem, 6vw, 4rem);
+    display:flex; flex-direction:column; gap:clamp(1.6rem, 4vw, 2.6rem);
+  }
+  .hero h1{
+    color:var(--text);
+    font-size:clamp(3.2rem, 10vw, 7rem);
+    line-height:0.94;
+    margin-top:1rem;
+    background:linear-gradient(100deg, var(--text) 40%, var(--gold) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero h1 .last-name{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.28em;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-top:0.5rem;
+    background:none;
+    -webkit-text-fill-color:var(--text-dim);
+    color:var(--text-dim);
+  }
+  .hero .role{
+    margin-top:0.9rem;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-style:normal;
+    color:var(--accent);
+    font-size:clamp(1.35rem, 3vw, 2rem);
+    letter-spacing:0.01em;
+  }
+  .hero .role-note{
+    margin-top:0.6rem;
+    font-family:'Manrope', sans-serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--text-faint);
+    font-size:0.92rem;
+  }
+  .hero-bottom{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:clamp(1.6rem, 4vw, 3rem);
+    align-items:end;
+    border-top:1px solid var(--line);
+    padding-top:clamp(1.4rem, 3vw, 2rem);
+  }
+  @media (max-width:780px){
+    .hero-bottom{ grid-template-columns:1fr; }
+  }
+  .hero .verse{
+    position:relative;
+    margin-top:0;
+    max-width:520px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.1rem;
+    color:var(--text-dim);
+    padding-left:1.4rem;
+    border-left:2px solid var(--accent-2);
+  }
+  .hero-facts{
+    list-style:none;
+    margin:0; padding:0;
+    display:flex; flex-wrap:wrap;
+    gap:0.9rem;
+  }
+  .hero-facts li{
+    min-width:118px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:0.8rem 1rem;
+  }
+  .hero-facts .num{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--text);
+  }
+  .hero-facts .label{
+    display:block;
+    margin-top:0.25rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.6rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+
+  /* O hero fica sempre sobre uma foto escura, então mantém texto claro
+     fixo, independente da paleta geral (clara) do restante do site. */
+  .hero-content .eyebrow{
+    color:#e3b567;
+    background:rgba(227,181,103,0.14);
+    border-color:rgba(227,181,103,0.35);
+  }
+  .hero-content .eyebrow::before{ background:#e3b567; }
+  .hero h1{
+    background:linear-gradient(100deg, #f4f2ec 40%, #e3b567 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero h1 .last-name{
+    -webkit-text-fill-color:rgba(244,242,236,0.72);
+    color:rgba(244,242,236,0.72);
+  }
+  .hero .role{ color:#e2734f; }
+  .hero .role-note{ color:rgba(244,242,236,0.6); }
+  .hero-bottom{ border-top-color:rgba(244,242,236,0.2); }
+  .hero .verse{ color:rgba(244,242,236,0.82); border-left-color:#6ee7c9; }
+  .hero-facts li{ background:rgba(244,242,236,0.09); border-color:rgba(244,242,236,0.18); }
+  .hero-facts .num{ color:#f4f2ec; }
+  .hero-facts .label{ color:rgba(244,242,236,0.58); }
+
+  /* ---------- Sections generic ---------- */
+  section{
+    position:relative;
+    padding:6.5rem clamp(1.2rem, 5vw, 4rem);
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  @media (max-width:600px){
+    section{ padding-top:4.5rem; padding-bottom:4.5rem; }
+  }
+  #sobre, #missao, #galeria, #contato{ background:var(--bg-soft); max-width:none; }
+  #sobre > *, #missao > *, #galeria > *, #contato > *{ max-width:var(--max); margin-left:auto; margin-right:auto; }
+  .section-head{ margin-bottom:2.8rem; max-width:640px; }
+  .section-head h2{ font-size:clamp(2rem, 4vw, 2.7rem); margin-top:1rem; }
+
+  /* ---------- Sobre ---------- */
+  .sobre-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:3.2rem;
+    align-items:start;
+  }
+  .sobre-grid .photo-slot{ aspect-ratio:4/5; border-radius:var(--radius); }
+  @media (max-width:780px){
+    .sobre-grid{ grid-template-columns:1fr; }
+  }
+  .sobre-text p{ margin:0 0 1.1rem; color:var(--text-dim); }
+  .sobre-facts{
+    margin-top:1.8rem;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    border-top:1px solid var(--line);
+    padding-top:1.6rem;
+  }
+  .sobre-facts > div{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:1rem 1.1rem;
+  }
+  .sobre-facts .fact-num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--accent);
+  }
+  .sobre-facts .fact-label{
+    margin-top:0.3rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--text-faint);
+  }
+  @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- Quote block (calling moment) ---------- */
+  .chamado{
+    background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
+    color:var(--text);
+    max-width:none;
+  }
+  .chamado-inner{ max-width:var(--max); margin:0 auto; }
+  .chamado h2{ max-width:680px; margin-top:1rem; }
+  .chamado-quote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,3vw,2.2rem);
+    max-width:760px;
+    margin:2.2rem 0;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent-2);
+    border-radius:var(--radius-sm);
+    padding:1.6rem 1.8rem;
+  }
+  .chamado-body p{ max-width:70ch; color:var(--text-dim); margin:0 0 1.1rem; }
+
+  /* ---------- Timeline (missão no Japão) ---------- */
+  .timeline{ position:relative; padding-left:1.4rem; border-left:2px solid var(--line); }
+  .tl-item{
+    position:relative;
+    display:grid;
+    grid-template-columns:7rem 1fr;
+    gap:1.6rem;
+    padding:0 0 2.2rem;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-1.55rem; top:0.35rem;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg-soft);
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--accent-2);
+    padding-top:0.2rem;
+  }
+  .tl-body h3{ font-size:1.2rem; }
+  .tl-body p{ margin:0.5rem 0 0; color:var(--text-dim); max-width:62ch; }
+  @media (max-width:560px){
+    .tl-item{ grid-template-columns:1fr; gap:0.4rem; }
+    .tl-item::before{ left:-1.5rem; }
+  }
+
+  /* ---------- Vanuza ---------- */
+  .vanuza-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:3.2rem;
+    align-items:start;
+  }
+  .vanuza-grid .photo-slot{ aspect-ratio:4/5; border-radius:var(--radius); }
+  @media (max-width:780px){ .vanuza-grid{ grid-template-columns:1fr; } .vanuza-grid .photo-slot{ order:-1; } }
+  .vanuza-text p{ margin:0 0 1.1rem; color:var(--text-dim); }
+
+  /* ---------- Música (destaque) ---------- */
+  .musica{
+    background:radial-gradient(circle at 88% 10%, rgba(255,122,77,0.12), transparent 45%), var(--bg-soft);
+    color:var(--text); max-width:none;
+  }
+  .musica-inner{ max-width:var(--max); margin:0 auto; }
+  .musica h2{ max-width:680px; margin-top:1rem; }
+  .musica-intro{ max-width:66ch; color:var(--text-dim); margin-top:1.2rem; }
+  .musica-langs{
+    display:flex; gap:0.6rem; flex-wrap:wrap;
+    margin:1.5rem 0 0.6rem;
+  }
+  .musica-langs span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase;
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:0.4rem 0.85rem;
+    border-radius:999px;
+    color:var(--text-dim);
+  }
+  .stream-links{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.8rem; }
+  .stream-links a{
+    display:inline-flex; align-items:center; gap:0.55rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase;
+    text-decoration:none;
+    color:#1a0f0a;
+    background:var(--accent);
+    padding:0.85rem 1.4rem;
+    border-radius:999px;
+    border:1px solid var(--accent);
+    transition:filter 0.2s ease, transform 0.2s ease;
+  }
+  .stream-links a:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .stream-links a.outline{
+    background:transparent; color:var(--text); border:1px solid var(--line);
+  }
+  .stream-links a.outline:hover{ background:var(--surface); border-color:var(--accent-2); }
+
+  .disco-cols{
+    margin-top:3.4rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.4rem;
+  }
+  @media (max-width:780px){ .disco-cols{ grid-template-columns:1fr; gap:1.2rem; } }
+
+  .yt-embed{ margin-top:3.4rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem 1.8rem 0.4rem; }
+  .yt-embed h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent-2); font-weight:500;
+    margin-bottom:0.4rem;
+  }
+  .disco-col{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem 1.8rem; }
+  .disco-col h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); font-weight:500;
+    margin-bottom:1rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:0.8rem;
+  }
+  .release{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+    padding:0.7rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .release:last-child{ border-bottom:none; }
+  .release-name{ font-family:'Fraunces', serif; font-weight:500; font-size:1rem; color:var(--text); }
+  .release-year{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-faint); white-space:nowrap; }
+
+  /* ---------- Livro (discreto) ---------- */
+  .livro-mini{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:2rem;
+    align-items:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:2rem;
+  }
+  .livro-mini img{
+    width:110px; height:auto;
+    border-radius:var(--radius-sm);
+    box-shadow:0 18px 36px -16px rgba(0,0,0,0.6);
+  }
+  .livro-mini-text h3{ font-size:1.2rem; }
+  .livro-mini-text p{ margin:0.5rem 0 0; color:var(--text-dim); font-size:0.94rem; max-width:60ch; }
+  .livro-mini-text .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:0.3rem 0.7rem; border-radius:999px;
+    margin-bottom:0.6rem;
+  }
+
+  .livros-lista{ display:grid; gap:1.2rem; }
+  .livro-mini.sem-capa{ grid-template-columns:1fr; }
+  .livro-mini .tag.ok{ color:#1f3d52; background:rgba(31,61,82,0.12); }
+  .livro-mini-text .autor{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:.04em; opacity:.7; margin-top:.5rem; }
+  @media (max-width:560px){ .livro-mini{ grid-template-columns:1fr; text-align:left; padding:1.6rem; } .livro-mini img{ width:90px; } }
+
+
+  .livros-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.4rem; }
+  .livro-card{ display:grid; grid-template-columns:120px 1fr; gap:1.2rem; align-items:start; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem; }
+  .livro-card img{ width:120px; height:auto; border-radius:6px; box-shadow:0 16px 30px -14px rgba(0,0,0,.6); }
+  .livro-card h3{ font-size:1.15rem; margin:.1rem 0 0; }
+  .livro-card .sub{ margin:.25rem 0 0; font-style:italic; color:var(--text-dim); font-size:.92rem; }
+  .livro-card p{ margin:.5rem 0 0; color:var(--text-dim); font-size:.9rem; }
+  .livro-card .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:999px; margin-bottom:.5rem; }
+  .livro-card .tag.ok{ color:#1f3d52; background:rgba(31,61,82,.12); }
+  .livro-video{ margin-top:2rem; }
+  .livro-video h3{ font-size:1.05rem; margin:0 0 .8rem; }
+  .livro-video video{ width:100%; max-width:760px; border-radius:var(--radius); background:#000; display:block; }
+  @media (max-width:860px){ .livros-grid{ grid-template-columns:1fr; } }
+  @media (max-width:420px){ .livro-card{ grid-template-columns:96px 1fr; padding:1.1rem; gap:.9rem; } .livro-card img{ width:96px; } }
+
+  /* ---------- Galeria ---------- */
+  .galeria-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;
+    margin-top:2rem;
+  }
+  .galeria-item{
+    overflow:hidden;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow:0 20px 40px -22px rgba(0,0,0,0.6);
+  }
+  .galeria-item img{
+    width:100%; aspect-ratio:4/5; object-fit:cover; display:block;
+    transition:transform 0.5s ease;
+  }
+  .galeria-item:hover img{ transform:scale(1.05); }
+  .galeria-item p{
+    margin:0; padding:0.9rem 1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem; letter-spacing:0.03em; color:var(--text-faint);
+    background:var(--surface);
+  }
+  @media (max-width:700px){ .galeria-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Contato ---------- */
+  .contato-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.6rem;
+  }
+  .contato-grid-3{
+    grid-template-columns:repeat(3, 1fr);
+  }
+  @media (max-width:900px){ .contato-grid-3{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:700px){ .contato-grid{ grid-template-columns:1fr; } }
+  .livro-card, .igreja-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.7rem;
+    background:var(--surface);
+  }
+  .igreja-card h3{ font-size:1.1rem; }
+  .igreja-card .card-alt{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem; letter-spacing:0.03em;
+    color:var(--accent); text-transform:none;
+  }
+  .igreja-card p{ margin:0.5rem 0 0; color:var(--text-dim); font-size:0.95rem; }
+  .igreja-card p a{
+    display:inline-flex;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--accent-2); text-decoration:none; border-bottom:1px solid transparent;
+  }
+  .igreja-card p a:hover{ border-color:var(--accent-2); }
+  .social-row{
+    display:flex; flex-wrap:wrap; gap:0.7rem;
+    margin-top:1.8rem;
+  }
+  .social-row a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;
+    text-decoration:none;
+    color:var(--text);
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:0.65rem 1.1rem;
+    border-radius:999px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-row a:hover{ border-color:var(--accent); color:var(--accent); }
+
+  footer{
+    padding:2.2rem clamp(1.2rem, 5vw, 4rem);
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
+    background:var(--bg);
+  }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .hero-release{ display:flex; align-items:center; gap:1rem; margin-top:1.6rem; padding:.7rem 1.1rem .7rem .7rem; border:1px solid rgba(244,242,236,.25); border-radius:14px; background:rgba(0,0,0,.28); backdrop-filter:blur(6px); max-width:430px; text-decoration:none; color:#f4f2ec; }
+  .hero-release img{ width:64px; height:64px; border-radius:8px; object-fit:cover; flex:none; }
+  .hero-release .hr-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+  .hero-release .hr-title{ font-family:'Fraunces',serif; font-size:1.2rem; line-height:1.2; }
+  .hero-release .hr-cta{ color:#d9b36a; font-weight:600; font-size:.85rem; }
+  .album-wall{ display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem; margin:1.6rem 0; }
+  .album-wall a{ display:block; text-decoration:none; color:inherit; }
+  .album-wall img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,.25); transition:transform .25s; }
+  .album-wall a:hover img{ transform:translateY(-4px); }
+  .album-wall .aw-label{ display:block; margin-top:.45rem; font-size:.78rem; line-height:1.25; }
+  @media(max-width:780px){ .album-wall{ grid-template-columns:repeat(3,1fr); } }
+  @media(max-width:480px){ .album-wall{ grid-template-columns:repeat(2,1fr); } }
+
+  .hero-photo{ background:#0a0807 !important; z-index:0; display:block; }
+  .hero-portrait{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+  .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,8,7,.35) 0%, rgba(10,8,7,.1) 30%, rgba(10,8,7,.72) 62%, rgba(10,8,7,.96) 100%); pointer-events:none; }
+  @media (min-width:900px){
+    .hero-portrait{ left:auto; right:0; width:58%; object-fit:cover; object-position:50% 20%; }
+    .hero-photo::after{ background:linear-gradient(90deg, #0a0807 0%, #0a0807 36%, rgba(10,8,7,.55) 52%, rgba(10,8,7,0) 72%), linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,0) 22%, rgba(10,8,7,0) 70%, rgba(10,8,7,.9) 100%); }
+  }
+
+  @media (max-width:899px){
+    .hero-portrait{ inset:0 0 auto 0; width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; object-position:50% 8%; }
+    .hero-photo::after{ background:linear-gradient(180deg, rgba(10,8,7,.45) 0%, rgba(10,8,7,0) 18%, rgba(10,8,7,0) 38%, rgba(10,8,7,.85) 58%, #0a0807 72%); }
+    .hero-content{ padding-top:min(86vw, 520px); }
+  }
+
+  .lang-switch{ display:flex; gap:.15rem; align-items:center; margin-left:.6rem; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.04em; }
+  .lang-switch a{ padding:.28rem .5rem; border-radius:999px; color:#f1ece0; opacity:.7; text-decoration:none; border:1px solid transparent; }
+  .lang-switch a:hover{ opacity:1; }
+  .lang-switch a.on{ opacity:1; border-color:currentColor; }
+  .lang-switch-m{ display:flex; gap:.6rem; margin-top:1.4rem; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
+  .lang-switch-m a{ color:#f1ece0; text-decoration:none; opacity:.7; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; }
+  .lang-switch-m a.on{ opacity:1; background:rgba(255,255,255,.15); }
+  @media (max-width:900px){ .lang-switch{ display:none; } }
+  html[lang="ja"] body, html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] p, html[lang="ja"] .role, html[lang="ja"] .brand, html[lang="ja"] .release-name, html[lang="ja"] a, html[lang="ja"] span, html[lang="ja"] em{ font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif; }
+  html[lang="ja"] body{ line-height:1.85; }
+  html[lang="ja"] h1, html[lang="ja"] h2{ letter-spacing:.02em; }
+</style>
+
+</head>
+<body>
+
+<div id="thread" aria-hidden="true">
+  <div class="track"></div>
+  <div class="fill"></div>
+  <div class="bead"></div>
+</div>
+
+<header class="site">
+  <span class="brand">Pastor Cid</span>
+  <nav class="site-nav">
+    <a href="#musica">Music</a>
+  <a href="#sobre">About</a>
+    <a href="#chamado">Calling</a>
+    <a href="#missao">Mission</a>
+    <a href="#vanuza">Pastor Vanuza</a>
+    <a href="#galeria">Gallery</a>
+    <a href="#contato">Contact</a>
+  </nav>
+  <span class="lang-switch"><a href="index.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en" class="on" aria-current="true">EN</a> <a href="es.html" hreflang="es">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <div class="eyebrow">Menu</div>
+  <a href="#musica">Music</a>
+  <a href="#sobre">About</a>
+  <a href="#chamado">Calling</a>
+  <a href="#missao">Mission</a>
+  <a href="#vanuza">Pastor Vanuza</a>
+  <a href="#galeria">Gallery</a>
+  <a href="#contato">Contact</a>
+  <span class="lang-switch-m"><a href="index.html" hreflang="pt-BR">PT</a> <a href="en.html" hreflang="en" class="on" aria-current="true">EN</a> <a href="es.html" hreflang="es">ES</a> <a href="ja.html" hreflang="ja">日本語</a></span>
+</nav>
+
+<section class="hero">
+  <div class="hero-photo">
+    <img class="hero-portrait" src="img/hero-portrait.jpg" alt="Portrait of Pastor Cid Carneiro" fetchpriority="high">
+  </div>
+  <div class="hero-kanji">祈</div>
+  <div class="hero-content">
+    <div>
+      <div class="eyebrow">MAC Toyota · MatchJesus · Japan</div>
+      <h1>Pastor Cid<span class="last-name">Carneiro</span></h1>
+      <p class="role">Pastor & Songwriter</p>
+      <p class="role-note">Author of <em>Didaskalos</em> · <em>The Gospel of Prayer</em> in preparation · <em>Mysterion</em> coming soon</p>
+    </div>
+    <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi cover"><span><span class="hr-eyebrow">Featured</span><br><span class="hr-title">Ani Ledodi — Song of Songs 6</span><br><span class="hr-cta">Listen now →</span></span></a>
+<div class="hero-bottom">
+      <p class="verse">"Cid, do you love Me? Then feed My sheep."</p>
+      <ul class="hero-facts">
+        <li><span class="num">1997</span><span class="label">In Japan since</span></li>
+        <li><span class="num">PT · ES · JP</span><span class="label">Trilingual ministry</span></li>
+        <li><span class="num">Toyota</span><span class="label">MAC · MatchJesus</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="photo-slot has-img">
+      <img src="img/sobre-cid.jpg" alt="Pastor Cid Carneiro">
+    </div>
+    <div class="sobre-text">
+      <div class="section-head" style="margin-bottom:1.4rem;">
+        <div class="eyebrow">About</div>
+        <h2>From São Vicente to a mission among Japanese descendants</h2>
+      </div>
+      <p>Born in Santos, São Paulo, Pastor Cid Carneiro grew up in the neighboring city of São Vicente, the cradle of Brazilian nationality. There he took his first steps toward the gospel as a boy, attending meetings in a makeshift little church affectionately nicknamed "the Manger" by its cheerful pastor, José dos Santos.</p>
+      <p>In 1978, at the age of 12, he was invited by the same pastor to join his new church in another neighborhood. After his baptism, his interest in the Holy Scriptures was renewed and he began reading them daily. Very early on he started teaching Sunday School to the youth class, where he learned to share the Word sincerely and passionately.</p>
+      <p>Five years later he enrolled in the Assemblies of God Bible Institute and College to deepen his knowledge, and later joined that denomination. Over the next ten years he served in many areas of leadership: youth leader, evangelism leader, new-convert leader, church secretary, band conductor, youth counselor and congregation leader.</p>
+      <div class="sobre-facts">
+        <div>
+          <div class="fact-num">1978</div>
+          <div class="fact-label">Conversion and baptism, at age 12</div>
+        </div>
+        <div>
+          <div class="fact-num">1997</div>
+          <div class="fact-label">Arrival in Japan, in Toyota</div>
+        </div>
+        <div>
+          <div class="fact-num">PT/ES/JP</div>
+          <div class="fact-label">Trilingual ministry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chamado" class="chamado">
+  <div class="chamado-inner">
+    <div class="eyebrow">The calling</div>
+    <h2>From a career in the Military Police to full-time ministry</h2>
+    <div class="chamado-body">
+      <p>Pastor Cid shared his time between ministry and a military career, until one working day, lost in thought and looking at the sky, he heard from the Lord:</p>
+    </div>
+    <div class="chamado-quote">"Cid, do you love Me? Then feed My sheep."</div>
+    <div class="chamado-body">
+      <p>He was never the same again. He immediately left a promising job at the São Paulo State Treasury Department, where he coordinated the duty roster for the Guard Company police officers, and resigned from the Military Police.</p>
+      <p>With his wife Vanuza and a baby, they joined Youth With A Mission (YWAM), traveling to different parts of Brazil and helping strengthen churches. In 1996 he returned to his hometown and was sent as a missionary to the United States, where he helped start works in Spanish, English and Portuguese. From there, his mission released him to serve the mission field among the descendants of Japanese immigrants.</p>
+    </div>
+  </div>
+</section>
+
+<section id="missao">
+  <div class="section-head">
+    <div class="eyebrow">Mission in Japan</div>
+    <h2>How it all began in Toyota</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">Aug 12, 1997</div>
+      <div class="tl-body">
+        <h3>Arrival of missionaries Cid and Vanuza</h3>
+        <p>A missionary family arrived from the United States to meet the needs of the church in Toyota. With Cid and Vanuza Carneiro, the work gained new momentum — but the planned stay was only three months, and they would have to leave the country.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Weeks later</div>
+      <div class="tl-body">
+        <h3>A request of faith — and the visa for the whole family</h3>
+        <p>Facing a farewell marked by tears and suffering, the small group declared that if the Lord was in this matter, the missionary visa would be granted to the whole family and they would return. What seemed bureaucratically complicated happened within weeks: the visa came through for the entire Carneiro family.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">4 months later</div>
+      <div class="tl-body">
+        <h3>Return to Japan</h3>
+        <p>Meanwhile, in Brazil, the pastors kept preaching from church to church to raise money for the tickets. Four months later, the beloved pastors returned to Japan.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">On arrival</div>
+      <div class="tl-body">
+        <h3>New losses, a new beginning</h3>
+        <p>When they arrived, the group had suffered further losses. To complicate matters, they had to leave Hope Chapel because the Japanese brothers were going to rebuild the building. Although the new place was hidden and unknown to foreigners, the church grew rapidly there and, in a little over a year, there were more than a hundred — no longer fitting in that place.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">—</div>
+      <div class="tl-body">
+        <h3>A new building in Terabe</h3>
+        <p>They decided to rent a building. That was when the Lord eased the entire negotiation for the premises in Terabe — giving rise to the motto that came to mark the work: "Toyota — winning the city for the glory of God!"</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1998</div>
+      <div class="tl-body">
+        <h3>The cell vision</h3>
+        <p>After a visit to Pastor Yonggi Cho's church in Korea, it was decided to introduce the cell vision in the church. The city was divided into 3 sectors, with workers assigned to the first cells. The first project was aborted because the workers were unprepared — which led to the first Workers' School, essential to implement cells in a new model, based on a passion for the lost.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Dec 19, 1999</div>
+      <div class="tl-body">
+        <h3>Dedication of the new church building</h3>
+        <p>The new building was dedicated with the verse: <em>"We went through fire and water, but You brought us to a place of abundance"</em> (Psalm 66:12). And the church kept growing, facing other challenges but trusting the promise: <em>"The least of them shall become a thousand, and the smallest a mighty nation; I, the LORD, will hasten it in its time"</em> (Isaiah 60:22).</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Today</div>
+      <div class="tl-body">
+        <h3>MAC Toyota</h3>
+        <p>Pastor Cid continues to lead the pastoral work in Toyota, also coordinating the ministry with other congregations in the region.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vanuza">
+  <div class="vanuza-grid">
+    <div class="vanuza-text">
+      <div class="section-head" style="margin-bottom:1.4rem;">
+        <div class="eyebrow">By his side</div>
+        <h2>Pastor Vanuza</h2>
+      </div>
+      <p>Born in São Vicente into a family of 4 sons and 7 daughters, Vanuza learned early to live among many people and without the constant presence of her parents, who were away most of the time providing for the family's needs.</p>
+      <p>As a teenager, at 14, she answered the invitation to salvation, receiving Christ as her personal Lord and Savior. She began attending services with her mother and sisters and, as she heard the Word of God, she also learned to serve. In 1987 she entered Bible Institute, where she later specialized in Children's Evangelism.</p>
+      <p>Alongside Pastor Cid, she walked through the call to ministry, the move to the United States and then to Japan — building with him the pastoral work among the Brazilian and Japanese-descendant community.</p>
+    </div>
+    <div class="photo-slot has-img">
+      <img src="img/a6d92ed4.jpg" alt="Pastor Vanuza Carneiro">
+    </div>
+  </div>
+</section>
+
+
+<section id="galeria" class="galeria">
+  <div class="section-head">
+    <div class="eyebrow">Along the way</div>
+    <h2>Almost three decades together, in Brazil, the US and Japan</h2>
+  </div>
+  <div class="galeria-grid">
+    <div class="galeria-item">
+      <img src="img/gal-sorriso.jpg" alt="Pr. Cid sorrindo">
+      <p>Among the people</p>
+    </div>
+    <div class="galeria-item">
+      <img src="img/gal-biblia.jpg" alt="Pr. Cid com a Bíblia">
+      <p>In the Word</p>
+    </div>
+    <div class="galeria-item">
+      <img src="img/gal-casal.jpg" alt="Pr. Cid e Pra. Vanuza, hoje">
+      <p>With Pra. Vanuza, today</p>
+    </div>
+  </div>
+</section>
+
+<section id="musica" class="musica">
+  <div class="musica-inner">
+    <div class="eyebrow">Music</div>
+    <h2>Pastor Cid — singer and songwriter</h2>
+    <p class="musica-intro">Pastor Cid's music is born from the meeting of faith, the Word and real-life experiences — moving between contemporary worship, Brazilian gospel and Pentecostal music, with influences from MPB and sertanejo. More than style, the mission is to carry the message of Christ beyond cultural and language borders, from Japan to the nations.</p>
+    <div class="musica-langs">
+      <span>Português</span><span>Español</span><span>English</span><span>日本語</span>
+    </div>
+    <div class="album-wall"><a href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi"><span class="aw-label">Ani Ledodi</span></a><a href="#musica"><img src="img/2b8b575b.jpg" alt="舞え、美しき踊り子"><span class="aw-label">舞え、美しき踊り子</span></a><a href="#musica"><img src="img/85ab8eb5.jpg" alt="Pescador Pescador"><span class="aw-label">Pescador Pescador</span></a><a href="#musica"><img src="img/5c200e66.jpg" alt="Preocupado por quê?"><span class="aw-label">Preocupado por quê? (Worried About What?)</span></a><a href="#musica"><img src="img/b13afef3.jpg" alt="Cuento Ligero"><span class="aw-label">Cuento Ligero</span></a></div>
+    <div class="stream-links">
+      <a href="https://open.spotify.com/artist/0ngpaHxI7NRQQQQvbm7o7a" target="_blank" rel="noopener">Listen on Spotify →</a>
+      <a class="outline" href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">Channel · Pastor Cid →</a>
+      <a class="outline" href="https://youtube.com/@cid347" target="_blank" rel="noopener">Channel · Pastor Cid &amp; Levi Luz →</a>
+    </div>
+
+    <div class="yt-embed">
+      <h3>Latest releases</h3>
+      <div class="release"><span class="release-name">¿Adónde me iré? (in Spanish)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Só Jesus Pode Curar (Only Jesus Can Heal)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Ani Ledodi — אֲנִי לְדוֹדִי (Song of Songs 6)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
+      <div class="release"><span class="release-name">Celebrating Baptism in the Waters</span><span class="release-year">2026</span></div>
+    </div>
+
+    <div class="disco-cols">
+      <div class="disco-col">
+        <h3>Albums</h3>
+        <div class="release"><span class="release-name">¿Adónde me iré?</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Só Jesus Pode Curar (Only Jesus Can Heal)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Ani Ledodi (Song of Songs 6)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">舞え、美しき踊り子 (Mae, Utsukushiki Odoriko)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Celebrating Baptism in the Waters</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Revoada (Flock in Flight)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Pescador, Pescador (Fisherman, Fisherman)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Preocupado por quê? (Worried About What?)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Do Not Be Anxious</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Do Not Worry</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">A Conquista (The Conquest)</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Cuento Ligero</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 3</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 2</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Cante Salmos, Vol. 1</span><span class="release-year">2025</span></div>
+      </div>
+      <div class="disco-col">
+        <h3>Singles &amp; EPs</h3>
+        <div class="release"><span class="release-name">P-BASE ドパダッシュ</span><span class="release-year">2026</span></div>
+        <div class="release"><span class="release-name">Heart's Delight</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Dopa Dash (EP)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Lugar de Comunhão (Place of Communion)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Marcha DP (Live)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Espectro Solar (Solar Spectrum)</span><span class="release-year">2025</span></div>
+        <div class="release"><span class="release-name">Menina Moça (Young Girl)</span><span class="release-year">2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="livro">
+  <div class="section-head">
+    <div class="eyebrow">Books</div>
+    <h2>The written Word</h2>
+  </div>
+  <div class="livros-grid">
+    <article class="livro-card">
+      <img src="img/c4160089.jpg" alt="Cover: Didaskalos">
+      <div class="livro-card-text">
+        <span class="tag ok">Published</span>
+        <h3>Didaskalos</h3>
+        <p class="sub">Jesus and the Formation of the Twelve</p>
+        <p>A psychosocial study of the apostles' temperaments for the formation of leaders. Apoio Editorial. Available on Amazon Japan.</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/09902517.jpg" alt="Cover: The Gospel of Prayer">
+      <div class="livro-card-text">
+        <span class="tag ">In preparation</span>
+        <h3>The Gospel of Prayer</h3>
+        <p class="sub">21 devotionals in the Gospel of Luke</p>
+        <p>Devotionals based on the Gospel of Luke, written by Pastor Cid Carneiro. Publication in progress.</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/7fbb3c44.jpg" alt="Cover: Mystērion">
+      <div class="livro-card-text">
+        <span class="tag ">Coming soon</span>
+        <h3>Mystērion</h3>
+        <p class="sub">The Secret Revealed</p>
+        <p>The plan God kept in silence since eternal times — and decided to tell. (Romans 16:25)</p>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/a9401335.jpg" alt="Cover: Entre Uma Prosa e Outra">
+      <div class="livro-card-text">
+        <span class="tag ">Chronicles</span>
+        <h3>Entre Uma Prosa e Outra</h3>
+        <p class="sub">Stories of faith and longing from a Brazilian pastor in Japan</p>
+        <p>Chronicles from the column "De Bem com a Vida".</p>
+      </div>
+    </article>
+  </div>
+  <div class="livro-video">
+    <h3>Didaskalos — Amazon Japan ad</h3>
+    <video controls playsinline preload="none" poster="img/f98f647d.jpg">
+      <source src="didaskalos-anuncio.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section id="contato" class="contato">
+  <div class="section-head">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch with Pastor Cid and Pastor Vanuza</h2>
+  </div>
+  <div class="contato-grid contato-grid-3">
+    <div class="igreja-card">
+      <h3>MAC Toyota <span class="card-alt">· also MatchJesus</span></h3>
+      <p>〒471-0017 愛知県豊田市寺部町5丁目30-2</p>
+      <p><a href="tel:+81565871341">(0565) 87-1341</a></p>
+      <p><a href="https://www.facebook.com/share/1cnXTy7Gug/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+    <div class="igreja-card">
+      <h3>Match Jesus House</h3>
+      <p><a href="https://www.facebook.com/share/19NNChY7o8/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+    <div class="igreja-card">
+      <h3>MAC Toyota Hispana <span class="card-alt">· in Spanish</span></h3>
+      <p><a href="https://www.facebook.com/share/1AwSet83dj/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook →</a></p>
+    </div>
+  </div>
+  <div class="social-row">
+    <a href="https://youtube.com/@pastorcidcarneiro" target="_blank" rel="noopener">YouTube</a>
+    <a href="mailto:cidcarneiro@mac.com">E-mail</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Cid Carneiro · MAC Toyota</span>
+  <span>Toyota, Aichi · Japan</span>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if(menuBtn && mobileNav){
+    menuBtn.addEventListener('click', () => {
+      const isOpen = document.body.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const fill = document.querySelector('#thread .fill');
+  const bead = document.querySelector('#thread .bead');
+  function updateThread(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    if(fill){ fill.style.height = pct + '%'; }
+    if(bead){ bead.style.top = pct + '%'; }
+  }
+  window.addEventListener('scroll', updateThread, { passive: true });
+  updateThread();
+
+  const revealTargets = document.querySelectorAll('.sobre-grid, .tl-item, .livro-mini, .disco-col, .igreja-card, .vanuza-grid, .chamado-inner');
+
+  const showAllReveals = () => {
+    revealTargets.forEach(el => el.classList.add('in'));
+  };
+
+  if('IntersectionObserver' in window){
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    try{
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      revealTargets.forEach(el => io.observe(el));
+    }catch(e){
+      showAllReveals();
+    }
+    // Rede de segurança: garante que nenhum texto fique invisível
+    // caso o observer não dispare (comum em telas pequenas com seções altas).
+    setTimeout(showAllReveals, 2500);
+  }
+  // Se o navegador não suporta IntersectionObserver, o conteúdo
+  // permanece visível normalmente (sem a classe .reveal).
+
+</script>
+
+</body>
+</html>
