@@ -459,6 +459,28 @@
   }
   @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
 
+
+  button.fact-btn{ all:unset; box-sizing:border-box; cursor:pointer; display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1rem 1.1rem; transition:border-color .2s, transform .2s; }
+  button.fact-btn:hover, button.fact-btn:focus-visible{ border-color:var(--accent); transform:translateY(-2px); }
+  button.fact-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button.fact-btn::after{ content:"+"; float:right; color:var(--accent); font-family:'JetBrains Mono',monospace; }
+  button.fact-btn .fact-num{ display:block; font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; color:var(--accent); }
+  button.fact-btn .fact-label{ display:block; margin-top:.3rem; font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); }
+  .sobre-facts{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+  dialog.fact-dlg{ border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg); color:var(--text); padding:0; width:min(640px,92vw); max-height:86vh; }
+  dialog.fact-dlg::backdrop{ background:rgba(8,6,4,.72); }
+  .fact-dlg-in{ padding:1.8rem 1.8rem 1.6rem; overflow:auto; max-height:86vh; }
+  .fact-dlg h3{ font-family:'Fraunces', serif; font-size:1.5rem; margin:.2rem 0 1rem; }
+  .fact-dlg p{ color:var(--text-dim); line-height:1.7; margin:0 0 1rem; }
+  .fact-dlg-num{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:.8rem; letter-spacing:.06em; }
+  .fact-x{ all:unset; cursor:pointer; position:absolute; right:.9rem; top:.6rem; font-size:1.8rem; line-height:1; color:var(--text-dim); padding:.2rem .5rem; }
+  .fact-x:hover{ color:var(--accent); }
+  .tl-list{ list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
+  .tl-list li{ position:relative; padding:0 0 1rem 1.2rem; color:var(--text-dim); line-height:1.65; font-size:.95rem; }
+  .tl-list li::before{ content:""; position:absolute; left:-4px; top:.55rem; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .tl-list b{ display:block; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.74rem; letter-spacing:.05em; font-weight:500; }
+
   /* ---------- Quote block (calling moment) ---------- */
   .chamado{
     background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
@@ -875,19 +897,15 @@
       <p>In 1978, at the age of 12, he was invited by the same pastor to join his new church in another neighborhood. After his baptism, his interest in the Holy Scriptures was renewed and he began reading them daily. Very early on he started teaching Sunday School to the youth class, where he learned to share the Word sincerely and passionately.</p>
       <p>Five years later he enrolled in the Assemblies of God Bible Institute and College to deepen his knowledge, and later joined that denomination. Over the next ten years he served in many areas of leadership: youth leader, evangelism leader, new-convert leader, church secretary, band conductor, youth counselor and congregation leader.</p>
       <div class="sobre-facts">
-        <div>
-          <div class="fact-num">1978</div>
-          <div class="fact-label">Conversion and baptism, at age 12</div>
-        </div>
-        <div>
-          <div class="fact-num">1997</div>
-          <div class="fact-label">Arrival in Japan, in Toyota</div>
-        </div>
-        <div>
-          <div class="fact-num">PT/ES/JP</div>
-          <div class="fact-label">Trilingual ministry</div>
-        </div>
-      </div>
+<button type="button" class="fact-btn" data-fact="f0" aria-haspopup="dialog"><span class="fact-num">1978</span><span class="fact-label">Conversion and baptism, at age 12</span></button>
+<button type="button" class="fact-btn" data-fact="f1" aria-haspopup="dialog"><span class="fact-num">1984~2026</span><span class="fact-label">Serving the community and expanding the Mission</span></button>
+<button type="button" class="fact-btn" data-fact="f2" aria-haspopup="dialog"><span class="fact-num">1997</span><span class="fact-label">Arrival in Japan, in Toyota</span></button>
+<button type="button" class="fact-btn" data-fact="f3" aria-haspopup="dialog"><span class="fact-num">PT/ES/JP</span><span class="fact-label">Trilingual ministry</span></button>
+</div>
+<dialog class="fact-dlg" id="f0" aria-labelledby="f0t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Close">×</button><div class="fact-dlg-num">1978</div><h3 id="f0t">Conversion and baptism</h3><p>He was converted in 1977 and baptized in November 1978, at the age of 12. With baptism his interest in the Scriptures was renewed, and he began to read them daily.</p><p>Very early he began teaching the youth class at Sunday School, where he learned to convey the Word sincerely and passionately.</p></div></dialog>
+<dialog class="fact-dlg" id="f1" aria-labelledby="f1t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Close">×</button><div class="fact-dlg-num">1984~2026</div><h3 id="f1t">Serving the community and expanding the Mission</h3><ul class="tl-list"><li><b>1984</b> Began his studies at the Alpha Theological College in Brazil. At that time he served as a Christian worker in a small Assembly of God congregation.</li><li><b>1985–1993</b> Collaborated in many church activities: pastor of teenagers and youth, director of Christian arts, youth choir conductor, Sunday School teacher and youth counselor.</li><li><b>1993–1995</b> Sent to watch over a church in São Vicente (SP) and later transferred to a larger church. Set apart as General Youth Pastor of the Assembly of God in Santos (SP), gathering more than five thousand young people.</li><li><b>1996</b> Sent to missionary improvement at the Discipleship Training School (DTS) of YWAM (Youth With A Mission), São Paulo base. Ordained as a full-time evangelical minister and enrolled in the Assemblies of God Ministers Convention of the State of São Paulo, Brazil.</li><li><b>1996–1997</b> Sent to the United States as a missionary to the Latin community, helping to establish the Alpha Project (church, ministry and school) and to plant churches with services in Spanish, Portuguese and English.</li><li><b>1997–2000</b> Sent to Japan to work with descendants of Japanese emigrants from Brazil. He began his ministry in Toyota City and, with unselfish effort, developed and expanded a multiethnic church. He helped organize a school program for Brazilian children in Homi Danchi, NECTAR (Toyota and Region Christian Educational Center), where he taught English.</li><li><b>2000–2003</b> Continued developing lectures on drug rehabilitation, focused on the social and family reintegration of young people. Visited prisoners and hospitals and set up support groups to strengthen immigrant families.</li><li><b>2003–2006</b> Prepared community leaders to help families in need, developing services in different languages and teaching people to integrate into Japanese society.</li><li><b>2006–2010</b> Opened new missionary churches in Peru and Bolivia, on short trips, through cell-group families.</li><li><b>2010–2013</b> While immigrants struggled with the effects of the economic crisis, the church looked for jobs for the unemployed and met basic needs with food baskets, including for tsunami survivors in Tohoku, where it sent trucks of supplies on several occasions.</li><li><b>2014–2017</b> Organized the Missão Apoio Church of Toyota in other cities such as Hekinan, Taketoyo and Toyoake, preparing the next generation of pastors with theological tools. During this time he remained at the head of Missão Apoio Toyota Church, with more than 500 members.</li><li><b>2018–2026</b> At the helm of Missão Apoio in Japan, he combined his administrative vision with the board's efforts to organize, strengthen and expand the institution. Under this leadership the denomination gained visibility and prominence, becoming a larger, more united church, fully aware of its mission in the country.</li></ul></div></dialog>
+<dialog class="fact-dlg" id="f2" aria-labelledby="f2t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Close">×</button><div class="fact-dlg-num">1997</div><h3 id="f2t">Arrival in Japan, in Toyota</h3><p>In 1996 he completed YWAM missionary training (DTS) and was ordained to full-time ministry. He then served in the United States as a missionary to the Latin community.</p><p>In 1997 he was sent to Japan to work with Brazilians of Japanese descent. He began in Toyota, where, with unselfish effort, he developed and expanded a multiethnic church and helped create NECTAR (Toyota and Region Christian Educational Center) for Brazilian children. Since then, Missão Apoio Toyota (MatchJesus) has been his home and his field.</p></div></dialog>
+<dialog class="fact-dlg" id="f3" aria-labelledby="f3t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Close">×</button><div class="fact-dlg-num">PT/ES/JP</div><h3 id="f3t">Trilingual ministry</h3><p>In the United States he helped plant churches with services in Spanish, Portuguese and English. In Japan he developed a multiethnic church in Toyota and, between 2003 and 2006, prepared leaders to serve families in different languages and help people integrate into Japanese society.</p><p>Between 2006 and 2010 he opened missionary churches in Peru and Bolivia. Today the ministry is carried out in Portuguese, Spanish and Japanese.</p></div></dialog>
     </div>
   </div>
 </section>
@@ -984,7 +1002,7 @@
       <p>Alongside Pastor Cid, she walked through the call to ministry, the move to the United States and then to Japan — building with him the pastoral work among the Brazilian and Japanese-descendant community.</p>
     </div>
     <div class="photo-slot has-img">
-      <img src="img/a6d92ed4.jpg" alt="Pastor Vanuza Carneiro">
+      <img src="img/vanuza-nome.jpg" alt="Pastor Vanuza Carneiro">
     </div>
   </div>
 </section>
@@ -993,16 +1011,16 @@
 <section id="galeria" class="galeria">
   <div class="section-head">
     <div class="eyebrow">Along the way</div>
-    <h2>Almost three decades together, in Brazil, the US and Japan</h2>
+    <h2>More than three decades together, in Brazil, the US and Japan</h2>
   </div>
   <div class="galeria-grid">
     <div class="galeria-item">
-      <img src="img/gal-sorriso.jpg" alt="Pr. Cid sorrindo">
-      <p>Among the people</p>
+      <img src="img/gal-familia.jpg" alt="Pr. Cid com a família">
+      <p>With family</p>
     </div>
     <div class="galeria-item">
-      <img src="img/gal-biblia.jpg" alt="Pr. Cid com a Bíblia">
-      <p>In the Word</p>
+      <img src="img/gal-vanuza-cid.jpg" alt="Pr. Cid e Pra. Vanuza ministrando juntos">
+      <p>Ministering together</p>
     </div>
     <div class="galeria-item">
       <img src="img/gal-casal.jpg" alt="Pr. Cid e Pra. Vanuza, hoje">
@@ -1314,5 +1332,16 @@
 
 </script>
 
+<script>
+(function(){
+  document.querySelectorAll('.fact-btn').forEach(function(b){
+    b.addEventListener('click',function(){ var d=document.getElementById(b.dataset.fact); if(d&&d.showModal) d.showModal(); });
+  });
+  document.querySelectorAll('dialog.fact-dlg').forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    var x=d.querySelector('.fact-x'); if(x) x.addEventListener('click',function(){ d.close(); });
+  });
+})();
+</script>
 </body>
 </html>

@@ -459,6 +459,28 @@
   }
   @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
 
+
+  button.fact-btn{ all:unset; box-sizing:border-box; cursor:pointer; display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1rem 1.1rem; transition:border-color .2s, transform .2s; }
+  button.fact-btn:hover, button.fact-btn:focus-visible{ border-color:var(--accent); transform:translateY(-2px); }
+  button.fact-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button.fact-btn::after{ content:"+"; float:right; color:var(--accent); font-family:'JetBrains Mono',monospace; }
+  button.fact-btn .fact-num{ display:block; font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; color:var(--accent); }
+  button.fact-btn .fact-label{ display:block; margin-top:.3rem; font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); }
+  .sobre-facts{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+  dialog.fact-dlg{ border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg); color:var(--text); padding:0; width:min(640px,92vw); max-height:86vh; }
+  dialog.fact-dlg::backdrop{ background:rgba(8,6,4,.72); }
+  .fact-dlg-in{ padding:1.8rem 1.8rem 1.6rem; overflow:auto; max-height:86vh; }
+  .fact-dlg h3{ font-family:'Fraunces', serif; font-size:1.5rem; margin:.2rem 0 1rem; }
+  .fact-dlg p{ color:var(--text-dim); line-height:1.7; margin:0 0 1rem; }
+  .fact-dlg-num{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:.8rem; letter-spacing:.06em; }
+  .fact-x{ all:unset; cursor:pointer; position:absolute; right:.9rem; top:.6rem; font-size:1.8rem; line-height:1; color:var(--text-dim); padding:.2rem .5rem; }
+  .fact-x:hover{ color:var(--accent); }
+  .tl-list{ list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
+  .tl-list li{ position:relative; padding:0 0 1rem 1.2rem; color:var(--text-dim); line-height:1.65; font-size:.95rem; }
+  .tl-list li::before{ content:""; position:absolute; left:-4px; top:.55rem; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .tl-list b{ display:block; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.74rem; letter-spacing:.05em; font-weight:500; }
+
   /* ---------- Quote block (calling moment) ---------- */
   .chamado{
     background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
@@ -875,19 +897,15 @@
       <p>En 1978, a los 12 años, recibió la invitación del mismo pastor para congregarse en su nueva iglesia, en otro barrio. Con el bautismo se renovó su interés por las Sagradas Escrituras y empezó a leerlas a diario. Muy pronto comenzó a enseñar en la Escuela Dominical a la clase de jóvenes, donde aprendió a transmitir la Palabra con sinceridad y pasión.</p>
       <p>Cinco años después ingresó en el Instituto Bíblico y Facultad de las Asambleas de Dios para perfeccionar sus conocimientos, y más tarde se unió a esa denominación. Durante los diez años siguientes ejerció diversas áreas de liderazgo: líder de jóvenes, de evangelismo, de nuevos convertidos, secretario de la iglesia, director de conjunto, consejero de jóvenes y director de congregación.</p>
       <div class="sobre-facts">
-        <div>
-          <div class="fact-num">1978</div>
-          <div class="fact-label">Conversión y bautismo, a los 12 años</div>
-        </div>
-        <div>
-          <div class="fact-num">1997</div>
-          <div class="fact-label">Llegada a Japón, en Toyota</div>
-        </div>
-        <div>
-          <div class="fact-num">PT/ES/JP</div>
-          <div class="fact-label">Ministerio trilingüe</div>
-        </div>
-      </div>
+<button type="button" class="fact-btn" data-fact="f0" aria-haspopup="dialog"><span class="fact-num">1978</span><span class="fact-label">Conversión y bautismo, a los 12 años</span></button>
+<button type="button" class="fact-btn" data-fact="f1" aria-haspopup="dialog"><span class="fact-num">1984~2026</span><span class="fact-label">Sirviendo a la comunidad y ampliando la Misión</span></button>
+<button type="button" class="fact-btn" data-fact="f2" aria-haspopup="dialog"><span class="fact-num">1997</span><span class="fact-label">Llegada a Japón, en Toyota</span></button>
+<button type="button" class="fact-btn" data-fact="f3" aria-haspopup="dialog"><span class="fact-num">PT/ES/JP</span><span class="fact-label">Ministerio trilingüe</span></button>
+</div>
+<dialog class="fact-dlg" id="f0" aria-labelledby="f0t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Cerrar">×</button><div class="fact-dlg-num">1978</div><h3 id="f0t">Conversión y bautismo</h3><p>Se convirtió en 1977 y fue bautizado en noviembre de 1978, a los 12 años de edad. Con el bautismo, su interés por las Escrituras se renovó y empezó a leerlas a diario.</p><p>Muy pronto comenzó a enseñar en la Escuela Dominical a la clase de jóvenes, donde aprendió a transmitir la Palabra de forma sincera y apasionada.</p></div></dialog>
+<dialog class="fact-dlg" id="f1" aria-labelledby="f1t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Cerrar">×</button><div class="fact-dlg-num">1984~2026</div><h3 id="f1t">Sirviendo a la comunidad y ampliando la Misión</h3><ul class="tl-list"><li><b>1984</b> Inició sus estudios en la Facultad Teológica Alpha, en Brasil. En aquella época servía como obrero cristiano en una pequeña congregación de la Asamblea de Dios.</li><li><b>1985–1993</b> Colaboró en muchas actividades de la iglesia: pastor de adolescentes y jóvenes, director de artes cristianas, director del coro juvenil, maestro de Escuela Dominical y consejero de jóvenes.</li><li><b>1993–1995</b> Fue enviado a cuidar una iglesia en São Vicente (SP) y posteriormente trasladado a una iglesia mayor. Fue apartado como pastor general de jóvenes de la Asamblea de Dios en Santos (SP), reuniendo a más de cinco mil jóvenes.</li><li><b>1996</b> Fue enviado a perfeccionamiento misionero en la Escuela de Entrenamiento y Discipulado (ETED) de JUCUM (Juventud con una Misión), en la base de São Paulo. Fue ordenado ministro evangélico de tiempo completo y afiliado a la Convención de Ministros de las Asambleas de Dios del Estado de São Paulo.</li><li><b>1996–1997</b> Fue enviado a Estados Unidos como misionero a la comunidad latina, colaborando en el establecimiento y desarrollo del Proyecto Alpha (iglesia, ministerio y escuela) y ayudando a plantar iglesias con diferentes cultos para hablantes de español, portugués e inglés.</li><li><b>1997–2000</b> Fue enviado a Japón para trabajar con descendientes de japoneses venidos de Brasil. Inició su ministerio en la ciudad de Toyota y, con esfuerzo abnegado, desarrolló y amplió una iglesia multiétnica. Ayudó a organizar un programa escolar para niños brasileños en Homi Danchi, NECTAR (Núcleo Educativo Cristiano de Toyota y Región), donde enseñó inglés.</li><li><b>2000–2003</b> Dio continuidad al desarrollo de charlas sobre rehabilitación de dependientes de drogas, con énfasis en la reintegración social y familiar de los jóvenes. Visitó presos y hospitales e implantó grupos de apoyo para fortalecer a las familias inmigrantes.</li><li><b>2003–2006</b> Preparó líderes de la comunidad para ayudar a familias necesitadas, organizando cultos en diferentes idiomas y enseñando a las personas a integrarse en la sociedad japonesa.</li><li><b>2006–2010</b> Abrió nuevas iglesias misioneras en Perú y Bolivia, en viajes cortos, por medio de familias en células.</li><li><b>2010–2013</b> En medio de la crisis económica que golpeó a los inmigrantes, la iglesia buscó empleo para los desempleados y cubrió necesidades básicas con canastas de alimentos, incluso para los sobrevivientes del tsunami en Tohoku, adonde envió camiones con suministros en varias ocasiones.</li><li><b>2014–2017</b> Organizó la Iglesia Misión Apoyo de Toyota en otras ciudades, como Hekinan, Taketoyo y Toyoake, preparando a la próxima generación de pastores con herramientas teológicas. En ese período siguió al frente de la Iglesia Misión Apoyo Toyota, con más de 500 miembros.</li><li><b>2018–2026</b> Al frente de la Misión Apoyo en Japón, unió su visión administrativa al esfuerzo de la directiva para organizar, fortalecer y expandir la institución. Bajo este liderazgo, la denominación ganó visibilidad y relevancia, consolidándose como una iglesia mayor, más unida y plenamente consciente de su misión en el país.</li></ul></div></dialog>
+<dialog class="fact-dlg" id="f2" aria-labelledby="f2t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Cerrar">×</button><div class="fact-dlg-num">1997</div><h3 id="f2t">Llegada a Japón, en Toyota</h3><p>En 1996 hizo el entrenamiento misionero (DTS) de JUCUM y fue consagrado al ministerio de tiempo completo. Pasó entonces por Estados Unidos como misionero a la comunidad latina.</p><p>En 1997 fue enviado a Japón para trabajar con los descendientes de japoneses brasileños. Comenzó en Toyota, donde, con esfuerzo desinteresado, desarrolló y amplió una iglesia multiétnica y ayudó a crear NECTAR (Núcleo Educativo Cristiano de Toyota y Región), dirigido a niños brasileños. Desde entonces, la Misión Apoyo Toyota (MatchJesus) es su casa y su campo.</p></div></dialog>
+<dialog class="fact-dlg" id="f3" aria-labelledby="f3t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Cerrar">×</button><div class="fact-dlg-num">PT/ES/JP</div><h3 id="f3t">Ministerio trilingüe</h3><p>En Estados Unidos ayudó a plantar iglesias con cultos en español, portugués e inglés. En Japón desarrolló una iglesia multiétnica en Toyota y, entre 2003 y 2006, preparó líderes para atender a familias en diferentes idiomas y ayudar a las personas a integrarse en la sociedad japonesa.</p><p>Entre 2006 y 2010 abrió iglesias misioneras en Perú y Bolivia. Hoy el ministerio se realiza en portugués, español y japonés.</p></div></dialog>
     </div>
   </div>
 </section>
@@ -984,7 +1002,7 @@
       <p>Al lado del Pr. Cid, atravesó el llamado ministerial, la mudanza a Estados Unidos y luego a Japón, construyendo junto con él la obra pastoral entre la comunidad brasileña y de descendientes de japoneses.</p>
     </div>
     <div class="photo-slot has-img">
-      <img src="img/a6d92ed4.jpg" alt="Pra. Vanuza Carneiro">
+      <img src="img/vanuza-nome.jpg" alt="Pra. Vanuza Carneiro">
     </div>
   </div>
 </section>
@@ -993,16 +1011,16 @@
 <section id="galeria" class="galeria">
   <div class="section-head">
     <div class="eyebrow">A lo largo del camino</div>
-    <h2>Casi tres décadas juntos, en Brasil, EE. UU. y Japón</h2>
+    <h2>Más de tres décadas juntos, en Brasil, EE. UU. y Japón</h2>
   </div>
   <div class="galeria-grid">
     <div class="galeria-item">
-      <img src="img/gal-sorriso.jpg" alt="Pr. Cid sorrindo">
-      <p>Entre el pueblo</p>
+      <img src="img/gal-familia.jpg" alt="Pr. Cid com a família">
+      <p>En familia</p>
     </div>
     <div class="galeria-item">
-      <img src="img/gal-biblia.jpg" alt="Pr. Cid com a Bíblia">
-      <p>En la Palabra</p>
+      <img src="img/gal-vanuza-cid.jpg" alt="Pr. Cid e Pra. Vanuza ministrando juntos">
+      <p>Ministrando juntos</p>
     </div>
     <div class="galeria-item">
       <img src="img/gal-casal.jpg" alt="Pr. Cid e Pra. Vanuza, hoje">
@@ -1314,5 +1332,16 @@
 
 </script>
 
+<script>
+(function(){
+  document.querySelectorAll('.fact-btn').forEach(function(b){
+    b.addEventListener('click',function(){ var d=document.getElementById(b.dataset.fact); if(d&&d.showModal) d.showModal(); });
+  });
+  document.querySelectorAll('dialog.fact-dlg').forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    var x=d.querySelector('.fact-x'); if(x) x.addEventListener('click',function(){ d.close(); });
+  });
+})();
+</script>
 </body>
 </html>
