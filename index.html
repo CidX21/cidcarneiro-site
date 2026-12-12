@@ -459,6 +459,28 @@
   }
   @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
 
+
+  button.fact-btn{ all:unset; box-sizing:border-box; cursor:pointer; display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1rem 1.1rem; transition:border-color .2s, transform .2s; }
+  button.fact-btn:hover, button.fact-btn:focus-visible{ border-color:var(--accent); transform:translateY(-2px); }
+  button.fact-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button.fact-btn::after{ content:"+"; float:right; color:var(--accent); font-family:'JetBrains Mono',monospace; }
+  button.fact-btn .fact-num{ display:block; font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; color:var(--accent); }
+  button.fact-btn .fact-label{ display:block; margin-top:.3rem; font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); }
+  .sobre-facts{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+  dialog.fact-dlg{ border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg); color:var(--text); padding:0; width:min(640px,92vw); max-height:86vh; }
+  dialog.fact-dlg::backdrop{ background:rgba(8,6,4,.72); }
+  .fact-dlg-in{ padding:1.8rem 1.8rem 1.6rem; overflow:auto; max-height:86vh; }
+  .fact-dlg h3{ font-family:'Fraunces', serif; font-size:1.5rem; margin:.2rem 0 1rem; }
+  .fact-dlg p{ color:var(--text-dim); line-height:1.7; margin:0 0 1rem; }
+  .fact-dlg-num{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:.8rem; letter-spacing:.06em; }
+  .fact-x{ all:unset; cursor:pointer; position:absolute; right:.9rem; top:.6rem; font-size:1.8rem; line-height:1; color:var(--text-dim); padding:.2rem .5rem; }
+  .fact-x:hover{ color:var(--accent); }
+  .tl-list{ list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
+  .tl-list li{ position:relative; padding:0 0 1rem 1.2rem; color:var(--text-dim); line-height:1.65; font-size:.95rem; }
+  .tl-list li::before{ content:""; position:absolute; left:-4px; top:.55rem; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .tl-list b{ display:block; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.74rem; letter-spacing:.05em; font-weight:500; }
+
   /* ---------- Quote block (calling moment) ---------- */
   .chamado{
     background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
@@ -875,19 +897,15 @@
       <p>Em 1978, aos 12 anos de idade, recebeu convite do mesmo pastor para congregar em sua nova igreja, em outro bairro. Com o batismo, seu interesse pelas Escrituras Sagradas se renovou, e passou a lê-las diariamente. Muito cedo começou a lecionar na Escola Dominical para a classe de jovens, onde aprendeu a transmitir a Palavra de forma sincera e apaixonada.</p>
       <p>Cinco anos depois, ingressou no Instituto Bíblico e Faculdade das Assembleias de Deus para aperfeiçoar seus conhecimentos, transferindo-se mais tarde para aquela denominação. Durante os dez anos seguintes, atuou em diversas áreas de liderança: líder de mocidade, de evangelismo, de novos convertidos, secretário da igreja, regente de conjunto, conselheiro de jovens e dirigente de congregação.</p>
       <div class="sobre-facts">
-        <div>
-          <div class="fact-num">1978</div>
-          <div class="fact-label">Conversão e batismo, aos 12 anos</div>
-        </div>
-        <div>
-          <div class="fact-num">1997</div>
-          <div class="fact-label">Chegada ao Japão, em Toyota</div>
-        </div>
-        <div>
-          <div class="fact-num">PT/ES/JP</div>
-          <div class="fact-label">Ministério trilíngue</div>
-        </div>
-      </div>
+<button type="button" class="fact-btn" data-fact="f0" aria-haspopup="dialog"><span class="fact-num">1978</span><span class="fact-label">Conversão e batismo, aos 12 anos</span></button>
+<button type="button" class="fact-btn" data-fact="f1" aria-haspopup="dialog"><span class="fact-num">1984~2026</span><span class="fact-label">Servindo a comunidade e ampliando a Missão</span></button>
+<button type="button" class="fact-btn" data-fact="f2" aria-haspopup="dialog"><span class="fact-num">1997</span><span class="fact-label">Chegada ao Japão, em Toyota</span></button>
+<button type="button" class="fact-btn" data-fact="f3" aria-haspopup="dialog"><span class="fact-num">PT/ES/JP</span><span class="fact-label">Ministério trilíngue</span></button>
+</div>
+<dialog class="fact-dlg" id="f0" aria-labelledby="f0t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Fechar">×</button><div class="fact-dlg-num">1978</div><h3 id="f0t">Conversão e batismo</h3><p>Converteu-se em 1977 e foi batizado em novembro de 1978, aos 12 anos de idade. Com o batismo, seu interesse pelas Escrituras se renovou e ele passou a lê-las diariamente.</p><p>Muito cedo começou a lecionar na Escola Dominical para a classe de jovens, onde aprendeu a transmitir a Palavra de forma sincera e apaixonada.</p></div></dialog>
+<dialog class="fact-dlg" id="f1" aria-labelledby="f1t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Fechar">×</button><div class="fact-dlg-num">1984~2026</div><h3 id="f1t">Servindo a comunidade e ampliando a Missão</h3><ul class="tl-list"><li><b>1984</b> Iniciou seus estudos na Faculdade Teológica Alpha, no Brasil. Naquela época, atuava como obreiro cristão em uma pequena congregação da Assembleia de Deus.</li><li><b>1985–1993</b> Colaborou em diversas atividades eclesiásticas: pastor de adolescentes e jovens, diretor de artes cristãs, regente de coral jovem, professor da Escola Bíblica Dominical e conselheiro de jovens.</li><li><b>1993–1995</b> Foi enviado para cuidar de uma igreja em São Vicente (SP) e, posteriormente, transferido para atuar em uma igreja maior. Foi separado como pastor geral de jovens da Assembleia de Deus em Santos (SP), reunindo mais de cinco mil jovens.</li><li><b>1996</b> Foi enviado para aperfeiçoamento missionário na Escola de Treinamento e Discipulado (ETED) da JOCUM (Jovens Com Uma Missão), na base de São Paulo. Foi ordenado ministro evangélico em tempo integral e filiado à Convenção de Ministros das Assembleias de Deus no Estado de São Paulo.</li><li><b>1996–1997</b> Foi enviado aos Estados Unidos como missionário para a comunidade latina, colaborando no estabelecimento e desenvolvimento do Projeto Alpha (igreja, ministério e escola), além de auxiliar na plantação de igrejas com diferentes cultos voltados para falantes de espanhol, português e inglês.</li><li><b>1997–2000</b> Foi enviado ao Japão para trabalhar com descendentes de japoneses vindos do Brasil. Iniciou seu ministério na cidade de Toyota e, com esforço abnegado, desenvolveu e ampliou uma igreja multiétnica. Ajudou a organizar um programa escolar para crianças brasileiras em Homi Danchi, o NECTAR (Núcleo Educacional Cristão de Toyota e Região), onde lecionou inglês.</li><li><b>2000–2003</b> Deu continuidade ao desenvolvimento de palestras sobre reabilitação de dependentes químicos, com foco na reintegração social e familiar de jovens. Atuou na visitação a presídios e hospitais, implantando grupos de apoio para fortalecer famílias de imigrantes.</li><li><b>2003–2006</b> Preparou líderes comunitários para auxiliar famílias necessitadas, desenvolvendo cultos em diferentes idiomas na igreja e ensinando as pessoas a se integrarem à sociedade japonesa.</li><li><b>2006–2010</b> Abriu novas igrejas missionárias no Peru e na Bolívia durante viagens de curta duração, por meio de grupos de células familiares nesses países.</li><li><b>2010–2013</b> Durante esse período, os imigrantes enfrentavam os efeitos da crise econômica, e a igreja atuou na busca de empregos para desempregados e no atendimento às suas necessidades básicas, distribuindo cestas básicas, inclusive para os sobreviventes do tsunami na região de Tohoku, enviando caminhões com mantimentos em diversas ocasiões.</li><li><b>2014–2017</b> Organizou a Igreja Missão Apoio de Toyota em outras cidades, como Hekinan, Taketoyo e Toyoake, preparando a próxima geração de pastores com ferramentas teológicas. Nesse período, continuou à frente da Igreja Missão Apoio Toyota, com mais de 500 membros.</li><li><b>2018–2026</b> À frente da Missão Apoio no Japão, uniu sua visão administrativa ao trabalho da diretoria para organizar, fortalecer e expandir a instituição. Sob essa liderança, a denominação ganhou visibilidade e relevância, consolidando-se como uma igreja maior, mais unida e plenamente consciente de sua missão no país.</li></ul></div></dialog>
+<dialog class="fact-dlg" id="f2" aria-labelledby="f2t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Fechar">×</button><div class="fact-dlg-num">1997</div><h3 id="f2t">Chegada ao Japão, em Toyota</h3><p>Em 1996 fez o treinamento missionário (DTS) da JOCUM e foi consagrado ao ministério em tempo integral. Passou então pelos Estados Unidos, como missionário à comunidade latina.</p><p>Em 1997 foi enviado ao Japão para trabalhar com os descendentes de japoneses brasileiros. Começou em Toyota, onde, com esforço desinteressado, desenvolveu e ampliou uma igreja multiétnica e ajudou a criar o NECTAR (Núcleo Educacional Cristão de Toyota e Região), voltado às crianças brasileiras. Desde então, a Missão Apoio Toyota (MatchJesus) é a sua casa e o seu campo.</p></div></dialog>
+<dialog class="fact-dlg" id="f3" aria-labelledby="f3t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="Fechar">×</button><div class="fact-dlg-num">PT/ES/JP</div><h3 id="f3t">Ministério trilíngue</h3><p>Nos Estados Unidos, ajudou a plantar igrejas com cultos em espanhol, português e inglês. No Japão, desenvolveu uma igreja multiétnica em Toyota e, entre 2003 e 2006, preparou líderes para atender famílias em diferentes idiomas e ajudar as pessoas a se integrarem à sociedade japonesa.</p><p>Entre 2006 e 2010 abriu igrejas missionárias no Peru e na Bolívia. Hoje o ministério se faz em português, espanhol e japonês.</p></div></dialog>
     </div>
   </div>
 </section>
@@ -1314,5 +1332,16 @@
 
 </script>
 
+<script>
+(function(){
+  document.querySelectorAll('.fact-btn').forEach(function(b){
+    b.addEventListener('click',function(){ var d=document.getElementById(b.dataset.fact); if(d&&d.showModal) d.showModal(); });
+  });
+  document.querySelectorAll('dialog.fact-dlg').forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    var x=d.querySelector('.fact-x'); if(x) x.addEventListener('click',function(){ d.close(); });
+  });
+})();
+</script>
 </body>
 </html>

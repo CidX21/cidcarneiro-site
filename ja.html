@@ -459,6 +459,28 @@
   }
   @media (max-width:520px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
 
+
+  button.fact-btn{ all:unset; box-sizing:border-box; cursor:pointer; display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1rem 1.1rem; transition:border-color .2s, transform .2s; }
+  button.fact-btn:hover, button.fact-btn:focus-visible{ border-color:var(--accent); transform:translateY(-2px); }
+  button.fact-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button.fact-btn::after{ content:"+"; float:right; color:var(--accent); font-family:'JetBrains Mono',monospace; }
+  button.fact-btn .fact-num{ display:block; font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; color:var(--accent); }
+  button.fact-btn .fact-label{ display:block; margin-top:.3rem; font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); }
+  .sobre-facts{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .sobre-facts{ grid-template-columns:1fr 1fr; } }
+  dialog.fact-dlg{ border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg); color:var(--text); padding:0; width:min(640px,92vw); max-height:86vh; }
+  dialog.fact-dlg::backdrop{ background:rgba(8,6,4,.72); }
+  .fact-dlg-in{ padding:1.8rem 1.8rem 1.6rem; overflow:auto; max-height:86vh; }
+  .fact-dlg h3{ font-family:'Fraunces', serif; font-size:1.5rem; margin:.2rem 0 1rem; }
+  .fact-dlg p{ color:var(--text-dim); line-height:1.7; margin:0 0 1rem; }
+  .fact-dlg-num{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:.8rem; letter-spacing:.06em; }
+  .fact-x{ all:unset; cursor:pointer; position:absolute; right:.9rem; top:.6rem; font-size:1.8rem; line-height:1; color:var(--text-dim); padding:.2rem .5rem; }
+  .fact-x:hover{ color:var(--accent); }
+  .tl-list{ list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
+  .tl-list li{ position:relative; padding:0 0 1rem 1.2rem; color:var(--text-dim); line-height:1.65; font-size:.95rem; }
+  .tl-list li::before{ content:""; position:absolute; left:-4px; top:.55rem; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .tl-list b{ display:block; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.74rem; letter-spacing:.05em; font-weight:500; }
+
   /* ---------- Quote block (calling moment) ---------- */
   .chamado{
     background:radial-gradient(circle at 12% 8%, rgba(110,231,201,0.10), transparent 45%), var(--bg);
@@ -875,19 +897,15 @@
       <p>1978年、12歳のとき、同じ牧師から別の地区にある新しい教会へ招かれました。洗礼を受けて聖書への関心があらたまり、毎日読むようになります。ごく若いうちから日曜学校の青年クラスで教え、みことばを誠実に、情熱をもって伝えることを学びました。</p>
       <p>その5年後、知識を深めるためアッセンブリーズ・オブ・ゴッドの聖書学院・神学校に入学し、のちにその教団に移りました。続く10年間、青年部リーダー、伝道リーダー、新信者リーダー、教会書記、バンド指揮者、青年カウンセラー、教会堂責任者など、さまざまな奉仕を担いました。</p>
       <div class="sobre-facts">
-        <div>
-          <div class="fact-num">1978</div>
-          <div class="fact-label">12歳で回心・受洗</div>
-        </div>
-        <div>
-          <div class="fact-num">1997</div>
-          <div class="fact-label">来日、豊田市へ</div>
-        </div>
-        <div>
-          <div class="fact-num">PT/ES/JP</div>
-          <div class="fact-label">三言語での働き</div>
-        </div>
-      </div>
+<button type="button" class="fact-btn" data-fact="f0" aria-haspopup="dialog"><span class="fact-num">1978</span><span class="fact-label">12歳で回心し、バプテスマを受ける</span></button>
+<button type="button" class="fact-btn" data-fact="f1" aria-haspopup="dialog"><span class="fact-num">1984~2026</span><span class="fact-label">地域に仕え、宣教を広げて</span></button>
+<button type="button" class="fact-btn" data-fact="f2" aria-haspopup="dialog"><span class="fact-num">1997</span><span class="fact-label">来日、豊田市へ</span></button>
+<button type="button" class="fact-btn" data-fact="f3" aria-haspopup="dialog"><span class="fact-num">PT/ES/JP</span><span class="fact-label">三言語の働き</span></button>
+</div>
+<dialog class="fact-dlg" id="f0" aria-labelledby="f0t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="閉じる">×</button><div class="fact-dlg-num">1978</div><h3 id="f0t">回心とバプテスマ</h3><p>1977年に回心し、1978年11月、12歳でバプテスマを受けました。バプテスマを機に聖書への関心が新たになり、毎日読むようになりました。</p><p>ごく早い時期から日曜学校で青年クラスを教え、御言葉を誠実に、情熱をもって伝えることを学びました。</p></div></dialog>
+<dialog class="fact-dlg" id="f1" aria-labelledby="f1t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="閉じる">×</button><div class="fact-dlg-num">1984~2026</div><h3 id="f1t">地域に仕え、宣教を広げて</h3><ul class="tl-list"><li><b>1984</b> ブラジルのアルファ神学校で学び始める。当時は、アッセンブリーズ・オブ・ゴッドの小さな教会で奉仕者として働いていた。</li><li><b>1985–1993</b> ティーンエイジャーと青年の牧師、クリスチャン・アーツの責任者、青年聖歌隊の指揮者、日曜学校教師、青年カウンセラーなど、教会の多くの働きに携わる。</li><li><b>1993–1995</b> サン・ヴィセンテ（SP）の教会を預かるよう派遣され、その後、より大きな教会へ移る。サントス（SP）のアッセンブリーズ・オブ・ゴッドで青年総括牧師に任命され、5千人以上の青年を集める。</li><li><b>1996</b> サンパウロ拠点のYWAM（ユース・ウィズ・ア・ミッション）の弟子訓練学校（DTS）に宣教訓練のため派遣される。専任の福音派教職者として按手を受け、ブラジル・サンパウロ州のアッセンブリーズ・オブ・ゴッド教職者連盟に加入。</li><li><b>1996–1997</b> ラテン系コミュニティへの宣教師としてアメリカに派遣され、アルファ・プロジェクト（教会・宣教・学校）の設立と、スペイン語・ポルトガル語・英語の礼拝による教会開拓に協力。</li><li><b>1997–2000</b> 日系人のために日本へ派遣される。豊田市で働きを始め、私心のない努力で多民族教会を発展・拡大させる。保見団地のブラジル人の子どもたちのための学校プログラム「NECTAR」（豊田地域キリスト教教育センター）の設立に協力し、英語を教える。</li><li><b>2000–2003</b> 引き続き、薬物依存からの回復をテーマに講演を行い、若者の社会復帰と家庭復帰に取り組む。受刑者や入院患者を訪問し、移住者の家庭を支えるサポートグループを立ち上げる。</li><li><b>2003–2006</b> 困窮する家庭を助ける地域のリーダーを育成。多言語での礼拝を整え、日本社会に溶け込むための支援を行う。</li><li><b>2006–2010</b> 短期の訪問とセル（家庭）グループを通して、ペルーとボリビアに新しい宣教教会を開く。</li><li><b>2010–2013</b> 経済危機で移住者が苦しむなか、失業者の仕事を探し、食料品の配布で基本的な必要を支える。東北の津波被災者にも、何度も支援物資をトラックで送る。</li><li><b>2014–2017</b> 碧南、武豊、豊明など他の都市にもミッション・アポイオ豊田を広げ、神学的な訓練を通して次世代の牧師を育てる。この期間も引き続きミッション・アポイオ豊田を率い、500人以上が集う。</li><li><b>2018–2026</b> 日本のミッション・アポイオの舵取りを担い、行政的な視点と役員会の努力を結び合わせて、組織を整え、強め、拡大。この指導のもと、教団は知名度と存在感を高め、より大きく、より一致し、国における使命を十分に自覚した教会となった。</li></ul></div></dialog>
+<dialog class="fact-dlg" id="f2" aria-labelledby="f2t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="閉じる">×</button><div class="fact-dlg-num">1997</div><h3 id="f2t">来日、豊田市へ</h3><p>1996年にYWAMの宣教訓練（DTS）を受け、専任の教職者として按手を受けました。その後、ラテン系コミュニティへの宣教師としてアメリカで奉仕しました。</p><p>1997年、日系ブラジル人のために日本へ派遣されました。豊田市で、私心のない努力によって多民族教会を発展・拡大させ、ブラジル人の子どものためのキリスト教教育センター「NECTAR」（豊田地域キリスト教教育センター）の設立に協力しました。以来、ミッション・アポイオ豊田（MatchJesus）が、その家であり宣教の場です。</p></div></dialog>
+<dialog class="fact-dlg" id="f3" aria-labelledby="f3t"><div class="fact-dlg-in"><button type="button" class="fact-x" aria-label="閉じる">×</button><div class="fact-dlg-num">PT/ES/JP</div><h3 id="f3t">三言語の働き</h3><p>アメリカではスペイン語・ポルトガル語・英語の礼拝をもつ教会の開拓に協力しました。日本では豊田市で多民族教会を育て、2003年から2006年にかけては、さまざまな言語で家庭を支え、日本社会に溶け込む手助けをするリーダーを育成しました。</p><p>2006年から2010年にはペルーとボリビアに宣教教会を開きました。現在の働きは、ポルトガル語・スペイン語・日本語で行われています。</p></div></dialog>
     </div>
   </div>
 </section>
@@ -1314,5 +1332,16 @@
 
 </script>
 
+<script>
+(function(){
+  document.querySelectorAll('.fact-btn').forEach(function(b){
+    b.addEventListener('click',function(){ var d=document.getElementById(b.dataset.fact); if(d&&d.showModal) d.showModal(); });
+  });
+  document.querySelectorAll('dialog.fact-dlg').forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    var x=d.querySelector('.fact-x'); if(x) x.addEventListener('click',function(){ d.close(); });
+  });
+})();
+</script>
 </body>
 </html>
