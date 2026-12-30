@@ -640,6 +640,24 @@
   .livro-card p{ margin:.5rem 0 0; color:var(--text-dim); font-size:.9rem; }
   .livro-card .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:999px; margin-bottom:.5rem; }
   .livro-card .tag.ok{ color:#1f3d52; background:rgba(31,61,82,.12); }
+  .livro-ed{ display:grid; grid-template-columns:64px 1fr; gap:.9rem; align-items:start; margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+  .livro-card .livro-ed img{ width:64px; }
+  .livro-ed h4{ margin:0; font-family:'Fraunces',serif; font-weight:500; font-size:1rem; line-height:1.3; }
+  .colecao{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:2rem; align-items:start; margin-top:1.4rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem; }
+  .colecao-arte img{ width:100%; height:auto; display:block; border-radius:12px; }
+  .colecao .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:999px; margin-bottom:.5rem; }
+  .colecao h3{ font-size:1.5rem; margin:.1rem 0 0; }
+  .colecao p{ margin:.7rem 0 0; color:var(--text-dim); font-size:.94rem; }
+  .colecao .sub{ margin-top:.25rem; font-style:italic; }
+  .colecao .quando{ color:var(--text); font-weight:600; }
+  .colecao ol{ list-style:none; counter-reset:v; display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0 0; padding:0; }
+  .colecao li{ counter-increment:v; font-size:.82rem; padding:.3rem .7rem; border:1px solid var(--line); border-radius:999px; }
+  .colecao li::before{ content:counter(v) " · "; color:var(--accent); }
+  .colecao h4{ margin:1.4rem 0 .6rem; font-family:'Fraunces',serif; font-weight:500; font-size:1.05rem; }
+  .colecao video{ width:100%; height:auto; aspect-ratio:8/5; display:block; border-radius:12px; background:#0b1930; }
+  .livro-card:last-child:nth-child(odd){ grid-column:1/-1; }
+  @media (max-width:480px){ .livro-card .livro-ed{ margin-left:calc(-96px - .9rem); } }
+  @media (max-width:860px){ .colecao{ grid-template-columns:1fr; gap:1.4rem; padding:1.1rem; } }
   .livro-video{ margin-top:2rem; }
   .livro-video h3{ font-size:1.05rem; margin:0 0 .8rem; }
   .livro-video video{ width:100%; max-width:760px; border-radius:var(--radius); background:#000; display:block; }
@@ -847,7 +865,7 @@
       <div class="eyebrow">MAC Toyota · MatchJesus · Japão</div>
       <h1>Pastor Cid<span class="last-name">Carneiro<span class="lang-switch-h"><a href="index.html" hreflang="ja">日本語</a> <a href="pt.html" hreflang="pt-BR" class="on" aria-current="true">PT</a> <a href="en.html" hreflang="en">EN</a> <a href="es.html" hreflang="es">ES</a></span></span></h1>
       <p class="role">Pastor e Compositor</p>
-      <p class="role-note">Autor de <em>Didaskalos</em> · <em>O Evangelho da Oração</em> em preparação · <em>Mysterion</em> em breve</p>
+      <p class="role-note">Autor de <em>O Evangelho da Oração</em> · <em>Mysterion</em> · <em>Didaskalos</em></p>
     </div>
     <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Capa Ani Ledodi"><span><span class="hr-eyebrow">Em destaque</span><br><span class="hr-title">Ani Ledodi — Cantares 6</span><br><span class="hr-cta">Ouvir agora →</span></span></a>
 <div class="hero-bottom">
@@ -1081,30 +1099,72 @@
   </div>
   <div class="livros-grid">
     <article class="livro-card">
+      <img src="img/evangelho-oracao.jpg" alt="Capa: O Evangelho da Oração">
+      <div class="livro-card-text">
+        <span class="tag ok">Publicado</span>
+        <h3>O Evangelho da Oração</h3>
+        <p class="sub">21 devocionais sobre oração no Evangelho de Lucas</p>
+        <p>Lucas é o evangelho que mais mostra Jesus orando. Em 21 devocionais curtos, o livro acompanha esses momentos para aprender a orar com o Mestre, um dia de cada vez.</p>
+        <p class="buy-label">Disponível na Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/03Gtp9qJ" target="_blank" rel="noopener">Japão</a>
+          <a href="https://a.co/d/02shb4nK" target="_blank" rel="noopener">Brasil</a>
+          <a href="https://a.co/d/08RRKTpR" target="_blank" rel="noopener">EUA</a>
+          <a href="https://amzn.eu/d/019a064v" target="_blank" rel="noopener">Espanha e Portugal</a>
+        </div>
+        <div class="livro-ed">
+          <img src="img/evangelho-oracao-es.jpg" alt="Capa: El Evangelio de la Oración">
+          <div><span class="tag">Muy pronto</span><h4>El Evangelio de la Oración</h4><p>Edição em espanhol, em breve.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/mysterion.jpg" alt="Capa: Mystērion">
+      <div class="livro-card-text">
+        <span class="tag ok">Publicado</span>
+        <h3>Mystērion</h3>
+        <p class="sub">O segredo revelado</p>
+        <p>O plano que Deus guardou em silêncio desde os tempos eternos — e decidiu contar. (Romanos 16:25)</p>
+        <p class="buy-label">Disponível na Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/07inOHT8" target="_blank" rel="noopener">Japão</a>
+          <a href="https://a.co/d/0cZtlDW2" target="_blank" rel="noopener">Brasil (digital)</a>
+          <a href="https://a.co/d/09hYKaS8" target="_blank" rel="noopener">EUA (capa dura)</a>
+          <a href="https://amzn.eu/d/05iZP8ge" target="_blank" rel="noopener">Espanha</a>
+        </div>
+        <div class="livro-ed">
+          <img src="img/mysterion-es.jpg" alt="Capa: Mystērion: el secreto revelado">
+          <div><span class="tag ok">Agora em espanhol</span><h4>Mystērion: el secreto revelado</h4>
+        <p class="buy-label">Disponível na Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/03QEeikQ" target="_blank" rel="noopener">Japão</a>
+          <a href="https://a.co/d/0cvlHi17" target="_blank" rel="noopener">Brasil</a>
+          <a href="https://a.co/d/0fm61Uv8" target="_blank" rel="noopener">EUA</a>
+          <a href="https://amzn.eu/d/05MXi0wY" target="_blank" rel="noopener">Espanha e Portugal</a>
+        </div></div>
+        </div>
+      </div>
+    </article>
+    <article class="livro-card">
       <img src="img/c4160089.jpg" alt="Capa: Didaskalos">
       <div class="livro-card-text">
         <span class="tag ok">Publicado</span>
         <h3>Didaskalos</h3>
         <p class="sub">Jesus e a formação dos Doze</p>
         <p>Estudo psicossocial dos temperamentos dos apóstolos para a formação de líderes. Apoio Editorial. À venda na Amazon Japan.</p>
+        <p class="buy-label">Disponível na Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/05tiztcW" target="_blank" rel="noopener">Japão</a>
+        </div>
       </div>
     </article>
     <article class="livro-card">
-      <img src="img/09902517.jpg" alt="Capa: O Evangelho da Oração">
+      <img src="img/missiologia-niponica.jpg" alt="Capa: Manual de Missiologia Nipônica">
       <div class="livro-card-text">
-        <span class="tag ">Em preparação</span>
-        <h3>O Evangelho da Oração</h3>
-        <p class="sub">21 devocionais no Evangelho de Lucas</p>
-        <p>Devocionais baseados no Evangelho de Lucas, escritos por Pr. Cid Carneiro. Publicação em andamento.</p>
-      </div>
-    </article>
-    <article class="livro-card">
-      <img src="img/7fbb3c44.jpg" alt="Capa: Mystērion">
-      <div class="livro-card-text">
-        <span class="tag ">Em breve</span>
-        <h3>Mystērion</h3>
-        <p class="sub">O segredo revelado</p>
-        <p>O plano que Deus guardou em silêncio desde os tempos eternos — e decidiu contar. (Romanos 16:25)</p>
+        <span class="tag ">Missiologia</span>
+        <h3>Manual de Missiologia Nipônica</h3>
+        <p class="sub">História, Cultura e Caminhos da Missão</p>
+        <p>Um guia para quem quer anunciar o Evangelho no Japão: a história do cristianismo no país, a cultura e a religiosidade japonesas e os caminhos práticos da missão hoje. Uma obra do MAC Mission Lab · AMEM.</p>
       </div>
     </article>
     <article class="livro-card">
@@ -1117,6 +1177,19 @@
       </div>
     </article>
   </div>
+  <article class="colecao" id="do-pulpito-para-a-vida">
+    <a class="colecao-arte" href="img/do-pulpito-colecao.jpg" target="_blank" rel="noopener" title="Ver a imagem em tamanho grande"><img src="img/do-pulpito-colecao.jpg" width="1400" height="1750" loading="lazy" alt="Do Púlpito para a Vida: Graça, Jesus, Esperança, Presença, Poder, Fé, Santidade, Vitória, Família, Missão"></a>
+    <div>
+      <span class="tag">Em breve</span>
+      <h3>Do Púlpito para a Vida</h3>
+      <p class="sub">Coleção em 10 volumes · português e espanhol</p>
+      <p>As melhores pregações do Pastor Cid, de 2014 a 2025, reunidas em uma coletânea de 10 volumes. Cada livro traz 20 mensagens sobre um mesmo tema, cada uma por um ângulo diferente, para não apenas ler, mas levar para a vida.</p>
+      <p class="quando">Um volume por mês a partir de janeiro de 2027, em português e espanhol.</p>
+      <ol><li>Graça</li><li>Jesus</li><li>Esperança</li><li>Presença</li><li>Poder</li><li>Fé</li><li>Santidade</li><li>Vitória</li><li>Família</li><li>Missão</li></ol>
+      <h4>Conheça a coleção</h4>
+      <video controls playsinline muted preload="none" poster="img/do-pulpito-poster.jpg"><source src="do-pulpito-colecao.mp4" type="video/mp4"></video>
+    </div>
+  </article>
   <div class="livro-video">
     <h3>Didaskalos — anúncio na Amazon Japan</h3>
     <video controls playsinline preload="none" poster="img/f98f647d.jpg">

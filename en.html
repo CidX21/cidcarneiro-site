@@ -666,6 +666,24 @@
   .buy-links{ display:flex; flex-wrap:wrap; gap:.45rem; }
   .buy-links a{ font-size:.82rem; padding:.4rem .85rem; border:1px solid var(--accent); border-radius:999px; color:var(--accent); text-decoration:none; transition:background .2s,color .2s; }
   .buy-links a:hover{ background:var(--accent); color:var(--bg,#fff); }
+  .livro-ed{ display:grid; grid-template-columns:64px 1fr; gap:.9rem; align-items:start; margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+  .livro-card .livro-ed img{ width:64px; }
+  .livro-ed h4{ margin:0; font-family:'Fraunces',serif; font-weight:500; font-size:1rem; line-height:1.3; }
+  .colecao{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:2rem; align-items:start; margin-top:1.4rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.6rem; }
+  .colecao-arte img{ width:100%; height:auto; display:block; border-radius:12px; }
+  .colecao .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:999px; margin-bottom:.5rem; }
+  .colecao h3{ font-size:1.5rem; margin:.1rem 0 0; }
+  .colecao p{ margin:.7rem 0 0; color:var(--text-dim); font-size:.94rem; }
+  .colecao .sub{ margin-top:.25rem; font-style:italic; }
+  .colecao .quando{ color:var(--text); font-weight:600; }
+  .colecao ol{ list-style:none; counter-reset:v; display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0 0; padding:0; }
+  .colecao li{ counter-increment:v; font-size:.82rem; padding:.3rem .7rem; border:1px solid var(--line); border-radius:999px; }
+  .colecao li::before{ content:counter(v) " · "; color:var(--accent); }
+  .colecao h4{ margin:1.4rem 0 .6rem; font-family:'Fraunces',serif; font-weight:500; font-size:1.05rem; }
+  .colecao video{ width:100%; height:auto; aspect-ratio:8/5; display:block; border-radius:12px; background:#0b1930; }
+  .livro-card:last-child:nth-child(odd){ grid-column:1/-1; }
+  @media (max-width:480px){ .livro-card .livro-ed{ margin-left:calc(-96px - .9rem); } }
+  @media (max-width:860px){ .colecao{ grid-template-columns:1fr; gap:1.4rem; padding:1.1rem; } }
   .livro-video{ margin-top:2rem; }
   .livro-video h3{ font-size:1.05rem; margin:0 0 .8rem; }
   .livro-video video{ width:100%; max-width:760px; border-radius:var(--radius); background:#000; display:block; }
@@ -873,7 +891,7 @@
       <div class="eyebrow">MAC Toyota · MatchJesus · Japan</div>
       <h1>Pastor Cid<span class="last-name">Carneiro<span class="lang-switch-h"><a href="index.html" hreflang="pt-BR">PT</a> <a href="es.html" hreflang="es">ES</a> <a href="en.html" hreflang="en" class="on" aria-current="true">EN</a> <a href="ja.html" hreflang="ja">日本語</a></span></span></h1>
       <p class="role">Pastor & Songwriter</p>
-      <p class="role-note">Author of <em>Didaskalos</em> · <em>Mysterion</em> · <em>The Gospel of Prayer</em> in preparation</p>
+      <p class="role-note">Author of <em>The Gospel of Prayer</em> · <em>Mysterion</em> · <em>Didaskalos</em></p>
     </div>
     <a class="hero-release" href="#musica"><img src="img/0e73014d.jpg" alt="Ani Ledodi cover"><span><span class="hr-eyebrow">Featured</span><br><span class="hr-title">Ani Ledodi — Song of Songs 6</span><br><span class="hr-cta">Listen now →</span></span></a>
 <div class="hero-bottom">
@@ -1103,25 +1121,27 @@
   </div>
   <div class="livros-grid">
     <article class="livro-card">
-      <img src="img/c4160089.jpg" alt="Cover: Didaskalos">
+      <img src="img/evangelho-oracao.jpg" alt="Cover: The Gospel of Prayer">
       <div class="livro-card-text">
         <span class="tag ok">Published</span>
-        <h3>Didaskalos</h3>
-        <p class="sub">Jesus and the Formation of the Twelve</p>
-        <p>A psychosocial study of the apostles' temperaments for the formation of leaders. Apoio Editorial. Available on Amazon Japan.</p>
-      </div>
-    </article>
-    <article class="livro-card">
-      <img src="img/09902517.jpg" alt="Cover: The Gospel of Prayer">
-      <div class="livro-card-text">
-        <span class="tag ">In preparation</span>
         <h3>The Gospel of Prayer</h3>
-        <p class="sub">21 devotionals in the Gospel of Luke</p>
-        <p>Devotionals based on the Gospel of Luke, written by Pastor Cid Carneiro. Publication in progress.</p>
+        <p class="sub">O Evangelho da Oração · 21 devotionals on prayer in the Gospel of Luke · in Portuguese</p>
+        <p>Luke is the Gospel that most often shows Jesus praying. In 21 short devotionals, the book walks through those moments to learn to pray with the Master, one day at a time.</p>
+        <p class="buy-label">Available on Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/03Gtp9qJ" target="_blank" rel="noopener">Japan</a>
+          <a href="https://a.co/d/02shb4nK" target="_blank" rel="noopener">Brazil</a>
+          <a href="https://a.co/d/08RRKTpR" target="_blank" rel="noopener">USA</a>
+          <a href="https://amzn.eu/d/019a064v" target="_blank" rel="noopener">Spain and Portugal</a>
+        </div>
+        <div class="livro-ed">
+          <img src="img/evangelho-oracao-es.jpg" alt="Cover: El Evangelio de la Oración">
+          <div><span class="tag">Coming soon</span><h4>El Evangelio de la Oración</h4><p>Spanish edition, coming soon.</p></div>
+        </div>
       </div>
     </article>
     <article class="livro-card">
-      <img src="img/7fbb3c44.jpg" alt="Cover: Mystērion">
+      <img src="img/mysterion.jpg" alt="Cover: Mystērion">
       <div class="livro-card-text">
         <span class="tag ok">Published</span>
         <h3>Mystērion</h3>
@@ -1134,6 +1154,39 @@
           <a href="https://a.co/d/09hYKaS8" target="_blank" rel="noopener">USA (hardcover)</a>
           <a href="https://amzn.eu/d/05iZP8ge" target="_blank" rel="noopener">Spain</a>
         </div>
+        <div class="livro-ed">
+          <img src="img/mysterion-es.jpg" alt="Cover: Mystērion: el secreto revelado">
+          <div><span class="tag ok">Now in Spanish</span><h4>Mystērion: el secreto revelado</h4>
+        <p class="buy-label">Available on Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/03QEeikQ" target="_blank" rel="noopener">Japan</a>
+          <a href="https://a.co/d/0cvlHi17" target="_blank" rel="noopener">Brazil</a>
+          <a href="https://a.co/d/0fm61Uv8" target="_blank" rel="noopener">USA</a>
+          <a href="https://amzn.eu/d/05MXi0wY" target="_blank" rel="noopener">Spain and Portugal</a>
+        </div></div>
+        </div>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/c4160089.jpg" alt="Cover: Didaskalos">
+      <div class="livro-card-text">
+        <span class="tag ok">Published</span>
+        <h3>Didaskalos</h3>
+        <p class="sub">Jesus and the Formation of the Twelve</p>
+        <p>A psychosocial study of the apostles' temperaments for the formation of leaders. Apoio Editorial. Available on Amazon Japan.</p>
+        <p class="buy-label">Available on Amazon</p>
+        <div class="buy-links">
+          <a href="https://amzn.asia/d/05tiztcW" target="_blank" rel="noopener">Japan</a>
+        </div>
+      </div>
+    </article>
+    <article class="livro-card">
+      <img src="img/missiologia-niponica-en.jpg" alt="Cover: A Manual of Japanese Missiology">
+      <div class="livro-card-text">
+        <span class="tag ">Missiology</span>
+        <h3>A Manual of Japanese Missiology</h3>
+        <p class="sub">History, Culture and the Paths of Mission</p>
+        <p>A guide for anyone who wants to share the Gospel in Japan: the history of Christianity in the country, Japanese culture and religiosity, and practical paths for mission today. A MAC Mission Lab · AMEM work.</p>
       </div>
     </article>
     <article class="livro-card">
@@ -1146,6 +1199,19 @@
       </div>
     </article>
   </div>
+  <article class="colecao" id="do-pulpito-para-a-vida">
+    <a class="colecao-arte" href="img/do-pulpito-colecao.jpg" target="_blank" rel="noopener" title="See the image full size"><img src="img/do-pulpito-colecao.jpg" width="1400" height="1750" loading="lazy" alt="Do Púlpito para a Vida: Grace, Jesus, Hope, Presence, Power, Faith, Holiness, Victory, Family, Mission"></a>
+    <div>
+      <span class="tag">Coming soon</span>
+      <h3>Do Púlpito para a Vida</h3>
+      <p class="sub">From the Pulpit to Life · a 10-volume collection in Portuguese and Spanish</p>
+      <p>Pastor Cid’s best sermons from 2014 to 2025, gathered in a 10-volume collection. Each book holds 20 messages on one theme, each from a different angle, not just to read but to take into life.</p>
+      <p class="quando">One volume a month from January 2027, in Portuguese and Spanish.</p>
+      <ol><li>Grace</li><li>Jesus</li><li>Hope</li><li>Presence</li><li>Power</li><li>Faith</li><li>Holiness</li><li>Victory</li><li>Family</li><li>Mission</li></ol>
+      <h4>Meet the collection</h4>
+      <video controls playsinline muted preload="none" poster="img/do-pulpito-poster.jpg"><source src="do-pulpito-colecao.mp4" type="video/mp4"></video>
+    </div>
+  </article>
   <div class="livro-video">
     <h3>Didaskalos — Amazon Japan ad</h3>
     <video controls playsinline preload="none" poster="img/f98f647d.jpg">
